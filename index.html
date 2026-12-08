@@ -1020,7 +1020,12 @@
            { code: "SWSTARWATFDQT", region: "Australian", isPromo: true, img: "images/SWSTARWATFDQT.jpg", name_en: "Starward Two Fold Double Grain Whisky", name_zh: "星世Two Fold雙穀物威士忌", glass: "MOP10", bottle: "MOP430", promoBottle: "MOP240", style_en: "Wheat & malt double grain aged in Australian red wine casks.", style_zh: "小麥與麥芽雙穀物，全數於澳洲在地紅酒桶熟成，極具果香。", tags_en: ["Red Berries", "Vanilla", "Banana Bread", "Red Wine"], tags_zh: ["紅莓果", "香草", "香蕉麵包", "紅酒單寧"], notes_en: { nose: "Bright tropical fruits, mixed red berries, vanilla, cereal.", palate: "Balanced red fruit and vanilla with a nice cereal backbone.", finish: "Delicate and long with mild wine tannins." }, notes_zh: { nose: "鮮豔紅莓、香草、香蕉麵包與烘烤橡木。", palate: "紅果實與香草平衡，帶有烤穀物骨架。", finish: "乾爽平衡，帶有柔和紅酒單寧感與辛香。" } }
         ];
 
-        const regions = {
+        const tastingRegions = {
+            en: { All: "All Regions", Scotch: "Scotch", Japanese: "Japanese", Taiwanese: "Taiwanese" },
+            zh: { All: "全部產區", Scotch: "蘇格蘭", Japanese: "日本", Taiwanese: "台灣" }
+        };
+
+        const allRegions = {
             en: { All: "All Regions", Scotch: "Scotch", Japanese: "Japanese", Taiwanese: "Taiwanese", Irish: "Irish", Australian: "Australian" },
             zh: { All: "全部產區", Scotch: "蘇格蘭", Japanese: "日本", Taiwanese: "台灣", Irish: "愛爾蘭", Australian: "澳洲" }
         };
@@ -1102,10 +1107,14 @@
             const brandTabsContainer = document.getElementById("brandCategoryTabs");
             brandTabsContainer.innerHTML = "";
 
-            Object.keys(regions[currentLang]).forEach(key => {
+            if (!tastingRegions[currentLang][currentRegion]) {
+                currentRegion = "All";
+            }
+
+            Object.keys(tastingRegions[currentLang]).forEach(key => {
                 const btn = document.createElement("button");
                 btn.className = `tab-btn ${currentRegion === key ? 'active' : ''}`;
-                btn.innerText = regions[currentLang][key];
+                btn.innerText = tastingRegions[currentLang][key];
                 btn.onclick = () => {
                     currentRegion = key;
                     renderTabs();
@@ -1113,10 +1122,12 @@
                     renderBrands();
                 };
                 tabsContainer.appendChild(btn);
+            });
 
+            Object.keys(allRegions[currentLang]).forEach(key => {
                 const brandBtn = document.createElement("button");
                 brandBtn.className = `tab-btn ${currentRegion === key ? 'active' : ''}`;
-                brandBtn.innerText = regions[currentLang][key];
+                brandBtn.innerText = allRegions[currentLang][key];
                 brandBtn.onclick = () => {
                     currentRegion = key;
                     renderTabs();
@@ -1135,7 +1146,7 @@
             promoRegions.forEach(key => {
                 const btn = document.createElement("button");
                 btn.className = `tab-btn ${currentPromoRegion === key ? 'active' : ''}`;
-                btn.innerText = regions[currentLang][key];
+                btn.innerText = allRegions[currentLang][key];
                 btn.onclick = () => {
                     currentPromoRegion = key;
                     renderPromoTabs();
@@ -1210,6 +1221,7 @@
 
             const filtered = whiskies.filter(item => {
                 if (item.isPromo) return false;
+                if (item.region === "Irish" || item.region === "Australian") return false;
                 const matchRegion = currentRegion === "All" || item.region === currentRegion;
                 const nameEn = item.name_en.toLowerCase();
                 const nameZh = item.name_zh.toLowerCase();
