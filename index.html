@@ -1264,6 +1264,169 @@
             transform: translateY(-2px);
         }
 
+        /* Age Verification Gate */
+        .age-gate-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 24, 27, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.25s ease;
+        }
+
+        .age-gate-overlay.hidden {
+            display: none;
+        }
+
+        .age-gate-card {
+            background: #ffffff;
+            border-top: 4px solid var(--brand-red);
+            border-radius: 18px;
+            max-width: 430px;
+            width: 100%;
+            padding: 30px 26px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .age-gate-logo {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+            margin: 0 auto 14px;
+            display: block;
+        }
+
+        .age-gate-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--brand-red);
+            margin-bottom: 6px;
+        }
+
+        .age-gate-title {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 0 0 12px 0;
+            line-height: 1.3;
+        }
+
+        .age-gate-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0 0 22px 0;
+        }
+
+        .age-gate-text span {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .age-gate-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .age-btn-confirm {
+            background: var(--brand-red);
+            color: #ffffff;
+            border: 1.5px solid var(--brand-red);
+            padding: 13px 18px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .age-btn-confirm:hover {
+            background: var(--brand-red-dark);
+            border-color: var(--brand-red-dark);
+        }
+
+        .age-btn-confirm:active {
+            transform: scale(0.985);
+        }
+
+        .age-btn-deny {
+            background: #ffffff;
+            color: var(--text-secondary);
+            border: 1.5px solid var(--border-color);
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .age-btn-deny:hover {
+            border-color: var(--text-muted);
+            color: var(--text-primary);
+            background: var(--bg-color);
+        }
+
+        .age-gate-denied {
+            display: none;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
+        }
+
+        .age-gate-denied p {
+            margin: 0 0 10px 0;
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        .age-gate-denied .en-sub {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .age-gate-back-link {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .age-gate-back-link:hover {
+            color: var(--text-primary);
+        }
+
+        .age-gate-legal {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 14px;
+        }
+
         /* Footer */
         footer {
             background-color: #ffffff;
@@ -1310,6 +1473,37 @@
     </style>
 </head>
 <body>
+
+    <!-- 18+ Age Verification Gate -->
+    <div class="age-gate-overlay" id="ageGateOverlay" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+        <div class="age-gate-card">
+            <img src="logo_web/logo.webp" alt="Seapower Logo" class="age-gate-logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 160 48\'><rect width=\'160\' height=\'48\' rx=\'6\' fill=\'%23b8122b\'/><text x=\'80\' y=\'30\' fill=\'%23ffffff\' font-family=\'Arial\' font-size=\'16\' font-weight=\'bold\' text-anchor=\'middle\'>SEAPOWER</text></svg>';">
+            <div class="age-gate-eyebrow">WHISKY SHINE 2026</div>
+            <h2 class="age-gate-title" id="ageGateTitle">年齡確認 · Age Verification</h2>
+
+            <div id="ageGatePrompt">
+                <p class="age-gate-text">
+                    請確認您是否已年滿 18 歲，方可進入瀏覽本活動網站。
+                    <span>Please confirm that you are 18 years of age or older to enter this site.</span>
+                </p>
+                <div class="age-gate-actions">
+                    <button type="button" class="age-btn-confirm" onclick="confirmAge(true)">我已年滿 18 歲 · Yes, I am 18+</button>
+                    <button type="button" class="age-btn-deny" onclick="confirmAge(false)">未滿 18 歲 · Under 18</button>
+                </div>
+            </div>
+
+            <div class="age-gate-denied" id="ageGateDenied">
+                <p>抱歉，根據法律規定，本網站僅供年滿 18 歲人士瀏覽。</p>
+                <p class="en-sub">Sorry, you must be 18 years of age or older to access this website.</p>
+                <button type="button" class="age-gate-back-link" onclick="resetAgeGate()">返回重新確認 / Go Back</button>
+            </div>
+
+            <div class="age-gate-legal">
+                禁止向未滿十八歲人士銷售或提供酒精飲料 · 過量飲酒危害健康<br>
+                THE SALE OR SUPPLY OF ALCOHOLIC BEVERAGES TO ANYONE UNDER THE AGE OF 18 IS PROHIBITED.
+            </div>
+        </div>
+    </div>
 
     <header>
         <div class="header-left">
@@ -1919,7 +2113,45 @@
             promoSort.value = prVal;
         }
 
+        function initAgeGate() {
+            const overlay = document.getElementById("ageGateOverlay");
+            let verified = false;
+            try {
+                verified = sessionStorage.getItem("whiskyShine2026AgeVerified") === "true";
+            } catch (e) {}
+            if (verified) {
+                overlay.classList.add("hidden");
+            } else {
+                overlay.classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+            }
+        }
+
+        function confirmAge(isAdult) {
+            if (isAdult) {
+                try {
+                    sessionStorage.setItem("whiskyShine2026AgeVerified", "true");
+                } catch (e) {}
+                const overlay = document.getElementById("ageGateOverlay");
+                overlay.style.opacity = "0";
+                setTimeout(() => {
+                    overlay.classList.add("hidden");
+                    overlay.style.opacity = "";
+                    document.body.style.overflow = "auto";
+                }, 220);
+            } else {
+                document.getElementById("ageGatePrompt").style.display = "none";
+                document.getElementById("ageGateDenied").style.display = "block";
+            }
+        }
+
+        function resetAgeGate() {
+            document.getElementById("ageGateDenied").style.display = "none";
+            document.getElementById("ageGatePrompt").style.display = "block";
+        }
+
         window.onload = () => {
+            initAgeGate();
             const regularCount = whiskies.filter(w => !w.isPromo).length;
             const promoCount = whiskies.filter(w => w.isPromo).length;
             document.getElementById("navCountProducts").innerText = regularCount;
@@ -2154,7 +2386,7 @@
                     <button class="fav-btn ${favActive}" onclick="toggleFavorite('${item.code}', event)" aria-label="Toggle favorite">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                     </button>
-                    <img src="${item.img}" alt="${item.name_en}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${defaultBottleSVG}';">
+                    <img src="${item.img}" alt="${item.name_en}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src=defaultBottleSVG;">
                 </div>
                 <div class="card-body">
                     <div>
@@ -2336,7 +2568,7 @@
                     <div>
                         <div class="brand-card-header">
                             <div class="brand-card-logo-wrap">
-                                <img src="${b.logo}" alt="${b.name_en} Logo" class="brand-card-logo" loading="lazy" onerror="this.onerror=null; this.src='${defaultLogoSVG}';">
+                                <img src="${b.logo}" alt="${b.name_en} Logo" class="brand-card-logo" loading="lazy" onerror="this.onerror=null; this.src=defaultLogoSVG;">
                             </div>
                             <div class="brand-card-title-group">
                                 <h3 class="brand-card-name">${name}</h3>
@@ -2546,7 +2778,7 @@
 
                 row.innerHTML = `
                     <div class="fav-item-thumb">
-                        <img src="${item.img}" alt="${item.name_en}" onerror="this.onerror=null; this.src='${defaultBottleSVG}';">
+                        <img src="${item.img}" alt="${item.name_en}" onerror="this.onerror=null; this.src=defaultBottleSVG;">
                     </div>
                     <div class="fav-item-info">
                         <div class="fav-item-title">${currentLang === "en" ? item.name_en : item.name_zh}</div>
