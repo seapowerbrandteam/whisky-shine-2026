@@ -1264,6 +1264,248 @@
             transform: translateY(-2px);
         }
 
+        /* Whisky Finder Quiz Trigger & Modal */
+        .quiz-trigger-wrap {
+            margin-top: 12px;
+        }
+
+        .quiz-trigger-btn {
+            background: var(--brand-red);
+            color: #ffffff;
+            border: 1.5px solid var(--brand-red);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(184, 18, 43, 0.2);
+        }
+
+        .quiz-trigger-btn:hover {
+            background: var(--brand-red-dark);
+            border-color: var(--brand-red-dark);
+            transform: translateY(-1px);
+        }
+
+        .quiz-trigger-btn.promo-style {
+            background: var(--promo-gold);
+            border-color: var(--promo-gold);
+            box-shadow: 0 2px 8px rgba(143, 92, 26, 0.2);
+        }
+
+        .quiz-trigger-btn.promo-style:hover {
+            background: #744914;
+            border-color: #744914;
+        }
+
+        .quiz-progress-track {
+            width: 100%;
+            height: 5px;
+            background: var(--bg-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 10px 0 18px;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: var(--brand-red);
+            border-radius: 999px;
+            transition: width 0.28s ease;
+        }
+
+        .quiz-step-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--brand-red);
+        }
+
+        .quiz-question-title {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 6px 0 16px;
+            line-height: 1.35;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option-btn {
+            text-align: left;
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 13px 15px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .quiz-option-btn:hover {
+            border-color: var(--brand-red);
+            background: var(--brand-red-light);
+        }
+
+        .quiz-option-btn:active {
+            transform: scale(0.99);
+        }
+
+        .quiz-opt-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .quiz-opt-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .quiz-footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .quiz-back-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-back-btn:hover {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+        }
+
+        .quiz-results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .quiz-result-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .quiz-result-card:hover {
+            border-color: var(--brand-red);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quiz-result-thumb {
+            width: 58px;
+            height: 74px;
+            background: #ffffff;
+            border: 1px solid #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .quiz-result-thumb img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .quiz-result-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .quiz-result-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 4px;
+        }
+
+        .quiz-glass-pill {
+            background: var(--brand-red-light);
+            color: var(--brand-red);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        .quiz-glass-pill.promo {
+            background: var(--promo-bg-deep);
+            color: var(--promo-gold);
+        }
+
+        .quiz-result-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 3px 0;
+            line-height: 1.3;
+        }
+
+        .quiz-result-reason {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .quiz-result-fav {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-result-fav.active {
+            background: var(--brand-red);
+            border-color: var(--brand-red);
+            color: #ffffff;
+        }
+
         /* Age Verification Gate */
         .age-gate-overlay {
             position: fixed;
@@ -1529,11 +1771,11 @@
             </button>
             <button class="view-nav-btn promo-nav-btn" id="btnViewPromo" onclick="switchView('promo')">
                 <span id="navTextPromo">Special Offers</span>
-                <span class="nav-badge" id="navCountPromo">16</span>
+                <span class="nav-badge" id="navCountPromo">14</span>
             </button>
             <button class="view-nav-btn" id="btnViewBrands" onclick="switchView('brands')">
                 <span id="navTextBrands">Brand Introductions</span>
-                <span class="nav-badge" id="navCountBrands">19</span>
+                <span class="nav-badge" id="navCountBrands">18</span>
             </button>
         </div>
     </nav>
@@ -1545,6 +1787,12 @@
                 <span class="hero-eyebrow" id="productsEyebrow">SEAPOWER CURATED SHOWCASE</span>
                 <h1 class="main-title" id="productsTitle">Whisky Shine 2026</h1>
                 <p class="hero-desc" id="productsSubtitle">Explore rare single malts and iconic blends from Scotland, Japan, and Taiwan. Tap any bottle for full tasting notes.</p>
+                <div class="quiz-trigger-wrap">
+                    <button type="button" class="quiz-trigger-btn" id="quizTriggerProducts" onclick="openQuizModal()">
+                        <span>✦</span>
+                        <span id="quizTriggerTextProducts">Not sure what to pick? 15s Whisky Finder</span>
+                    </button>
+                </div>
             </div>
             <div class="hero-stats">
                 <div class="hero-stat-pill">
@@ -1591,6 +1839,12 @@
                 <span class="hero-eyebrow" id="promoEyebrow">★ EVENT EXCLUSIVE OFFERS</span>
                 <h1 class="main-title" id="promoTitle">Special Offers</h1>
                 <p class="hero-desc" id="promoBannerNote">Enjoy special event-only full bottle prices alongside MOP10 tasting pours!</p>
+                <div class="quiz-trigger-wrap">
+                    <button type="button" class="quiz-trigger-btn promo-style" id="quizTriggerPromo" onclick="openQuizModal()">
+                        <span>✦</span>
+                        <span id="quizTriggerTextPromo">Not sure what to pick? 15s Whisky Finder</span>
+                    </button>
+                </div>
             </div>
             <div class="hero-stats">
                 <div class="hero-stat-pill">
@@ -1598,7 +1852,7 @@
                     <span class="hero-stat-label" id="statPromoGlassLabel">Per 15ml Glass</span>
                 </div>
                 <div class="hero-stat-pill">
-                    <span class="hero-stat-num" id="statPromoCount">16</span>
+                    <span class="hero-stat-num" id="statPromoCount">14</span>
                     <span class="hero-stat-label" id="statPromoLabel">Promo Bottles</span>
                 </div>
             </div>
@@ -1639,7 +1893,7 @@
             </div>
             <div class="hero-stats">
                 <div class="hero-stat-pill">
-                    <span class="hero-stat-num" id="statBrandCount">19</span>
+                    <span class="hero-stat-num" id="statBrandCount">18</span>
                     <span class="hero-stat-label" id="statBrandLabel">Brands</span>
                 </div>
                 <div class="hero-stat-pill">
@@ -1703,6 +1957,16 @@
             <h2 id="favModalTitle" style="font-family: var(--serif); color: var(--brand-red); margin: 0 0 4px 0; font-size: 1.25rem;">My Tasting List</h2>
             <p id="favModalSub" style="color: var(--text-secondary); margin: 0 0 12px 0; font-size: 0.82rem;">Bookmark whiskies you want to taste or purchase at the event.</p>
             <div id="favListContainer" class="fav-list"></div>
+        </div>
+    </div>
+
+    <!-- Whisky Finder Quiz Modal -->
+    <div class="modal" id="quizModal" onclick="closeQuizModalOnOverlay(event)" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-top-actions">
+                <button class="close-btn" onclick="closeQuizModal()" aria-label="Close whisky finder">&times;</button>
+            </div>
+            <div id="quizBody"></div>
         </div>
     </div>
 
@@ -1841,17 +2105,6 @@
                 desc_en: "Pioneering Taiwanese single malt whisky in Yilan since 2005, Kavalan draws pure meltwater from Snow Mountain and harnesses Taiwan’s warm, humid subtropical climate to accelerate spirit-to-wood interaction. Through bold cask craftsmanship spanning Oloroso sherry and shaved-toasted-recharred wine barriques, Kavalan delivers opulent tropical fruit and award-winning richness."
             },
             {
-                id: "Ballantine",
-                region: "Scotch",
-                logo: "logo_web/ballantines.webp",
-                name_en: "Ballantine’s",
-                name_zh: "百齡罈 (Ballantine’s)",
-                region_en: "Scotland",
-                region_zh: "蘇格蘭",
-                desc_zh: "Ballantine’s 以蘇格蘭調和威士忌工藝為核心，透過精選原酒與細膩調配，展現和諧而富層次的風格。從 12 年的蜂蜜、花香與柔和橡木氣息，到 17 年更豐富的香草、蜂蜜及淡淡煙燻，系列呈現時間與調和藝術交織的細緻變化。",
-                desc_en: "Ballantine’s celebrates the craft of blended Scotch whisky, bringing carefully selected whiskies together to create harmony and depth. From the honey, floral notes and creamy oak of its 12 Year Old to the richer vanilla, honey and subtle smoke of its 17 Year Old, the range explores the interplay between maturation and the art of blending."
-            },
-            {
                 id: "Benriach",
                 region: "Scotch",
                 logo: "logo_web/benriach.webp",
@@ -1964,9 +2217,7 @@
            { code: "SMKAVSVBSCSQT", region: "Taiwanese", isPromo: false, img: "images_web/SMKAVSVBSCSQT.webp", name_en: "Kavalan Solist Vinho Barrique Cask Strength Single Malt Whisky", name_zh: "噶瑪蘭經典獨奏VINHO酒桶威士忌原酒單一麥芽威士忌", glass: "MOP70", bottle: "MOP1,290", promoBottle: null, style_en: "World’s Best Single Malt winner matured in shaved, toasted, and recharred (STR) American oak wine barriques.", style_zh: "曾榮膺世界最佳單一麥芽威士忌殊榮，以獨家 STR 刨桶烘烤葡萄酒桶熟成，果香濃烈且層次非凡。", tags_en: ["Vanilla", "Ripe Blackberry", "Dark Chocolate", "Toasted Oak"], tags_zh: ["濃郁香草", "熟成黑莓", "黑朱古力", "焦香橡木"], notes_en: { nose: "Expressive fusion of vanilla, caramelized sugars, toasted nuts, ripe melon, mango, and dark blackberry.", palate: "Rich, lush, and intense with dark chocolate, smoked cherry, cinnamon spice, and deeply toasted oak.", finish: "Long, warm, and velvety with crisp fruit tannins and lingering sweet wood spice." }, notes_zh: { nose: "香草、焦糖與烤堅果香氣交織成熟哈密瓜、芒果及濃郁黑莓果香。", palate: "酒體濃郁飽滿，展現黑朱古力、煙燻櫻桃、肉桂辛香與深烘烤橡木質感。", finish: "溫暖悠長且絲滑，收尾伴隨細緻果香單寧與甜美木質辛香。" } },
            { code: "SMKAV15YOQT", region: "Taiwanese", isPromo: false, img: "images_web/SMKAV15YOQT.webp", name_en: "Kavalan 15YO Single Malt Whisky (2025 Edition)", name_zh: "噶瑪蘭15年單一麥芽威士忌(2025版)", glass: "MOP70", bottle: "MOP1,300", promoBottle: null, style_en: "Rare 15-year subtropical maturation marrying four cask types—extraordinary maturity, elegance, and complexity.", style_zh: "極為珍罕的 15 年亞熱帶高年份陳釀，融合四種精選桶型熟成，展現圓潤深邃的頂級成熟韻味。", tags_en: ["Caramel Apple", "Cinnamon Roll", "Dried Longan", "Dark Chocolate"], tags_zh: ["焦糖蘋果", "肉桂捲", "龍眼乾", "黑朱古力"], notes_en: { nose: "Rich and patisserie-like with caramel apple mousse, dark chocolate, warm cinnamon roll, and buttered toffee.", palate: "Silky and intricate, unfolding bergamot, dried cranberry, sweet longan, and dark chocolate gelato.", finish: "Monumentally long and refined with tropical dried fruit, roasted espresso, and polished oak." }, notes_zh: { nose: "宛如精緻法式甜點，散發焦糖蘋果慕斯、黑朱古力、暖香肉桂捲與奶油太妃糖氣息。", palate: "細滑繁複，層層展現佛手柑、蔓越莓乾、香甜龍眼乾與濃郁黑朱古力雪糕風味。", finish: "極致悠長而優雅，伴隨熱帶果乾、烘焙咖啡與溫潤橡木餘韻。" } },
 
-           // 21-36: Special Offers / 活動優惠推介區 (All MOP10 glass + Original Bottle + Promo Bottle)
-           { code: "SWBAL12QT-BT", region: "Scotch", isPromo: true, img: "images_web/SWBAL12QT-BT.webp", name_en: "Ballantine's 12 Year Old Whisky (Qt.) (Booktin Edition)", name_zh: "百齡罈金璽12年威士忌 (大號) (Booktin特別版)", glass: "MOP10", bottle: "MOP230", promoBottle: "MOP100", style_en: "Ballantine's launched an inventive festive gift box for Ballantine's 12 to bring your bookshelf to life this holiday season. This limited-edition box contains one bottle of Ballantine's 12 and uses variations of Ballantine's signature blue, cleverly designed as a three-dimensional set of four hardcover books on a bookshelf—each telling the story of Ballantine's 12 Year Old whisky.", style_zh: "百齡罈12年限量版禮盒，採用標誌性藍色變化設計成書架上四本精裝書立體造型，訴說百齡罈12年威士忌的歷史。", tags_en: ["Sweet Honey", "Vanilla & Toasted Oak", "Sherry & Floral-Fruit", "Creamy & Mocha"], tags_zh: ["蜂蜜甜香", "香草與烤橡木", "雪莉氣息", "花香與果香"], notes_en: { nose: "Led by sweet honey, accompanied by vanilla, toasted oak, sherry notes, and hints of floral and fruit.", palate: "Round and smooth with honey and floral sweetness, featuring a creamy texture and layers of mocha, baked pastry or subtle spice.", finish: "Medium to long, finishing with sweet oak, toffee or vanilla, with some tastings noting very faint charred wood, smoke or gentle salinity." }, notes_zh: { nose: "以蜂蜜甜香為主軸，伴隨香草、烤橡木、雪莉氣息，以及淡淡花香與果香。", palate: "酒體圓潤柔順，帶有蜂蜜與花香交織的甜感，並有奶油般綿密質地與摩卡、烘焙糕點或輕微辛香料層次。", finish: "中等至悠長，收尾帶有橡木甜味、太妃糖或香草餘韻，部分評測提及極輕微的木桶焦香／煙燻或微鹹感。" } },
-           { code: "SWBAL17SCAEQT", region: "Scotch", isPromo: true, img: "images_web/SWBAL17SCAEQT.webp", name_en: "Ballantine's 17 Year Old Whisky (Scapa Distillery Edition)", name_zh: "百齡罈17年威士忌(史加伯酒廠典藏系列)", glass: "MOP10", bottle: "MOP540", promoBottle: "MOP250", style_en: "Ballantine's 17 Year Old has repeatedly earned the highest score of 97.5 points in the Whisky Bible and is one of the brand's standout aged blended whiskies. Ballantine's 17YO Scapa Distillery Edition retains the original elegance and mellow balance while highlighting bright floral-fruit and a light maritime note from Orkney's Scapa distillery.", style_zh: "百齡罈17年典藏酒廠系列—史加伯酒廠，保留百齡罈17年原有的優雅均衡與溫潤口感，並突顯來自奧克尼群島史加伯酒廠的明亮花果與淡淡海洋氣息。", tags_en: ["Vanilla & Pineapple", "Coconut & Heather", "Citrus & Peach", "Maritime Breeze"], tags_zh: ["香草與鳳梨", "椰子與石楠花", "柑橘與水蜜桃", "海洋氣息"], notes_en: { nose: "Blends vanilla, pineapple, coconut, heather, citrus and peach into rich floral-fruit aromas with tropical fruit and exotic character.", palate: "Continues Ballantine's 17YO's warm, balanced body with Scapa's signature bright vitality and smooth texture.", finish: "Finishes with a light maritime breeze, revealing an open island character." }, notes_zh: { nose: "融合香草、鳳梨、椰子、石楠花、柑橘與水蜜桃等濃郁花果香氣，帶有熱帶果香與異國風情。", palate: "延續百齡罈17年溫潤、均衡的酒體，並增添史加伯酒廠特有的明亮活力與滑順感。", finish: "收尾帶有淡淡的海洋氣息，呈現開闊的海島風格。" } },
+           // Special Offers / 活動優惠推介區 (All MOP10 glass + Original Bottle + Promo Bottle)
            { code: "SWBTOTS10YOQT", region: "Scotch", isPromo: true, img: "images_web/SWBTOTS10YOQT.webp", name_en: "Benriach The Original Ten 10YO Speyside Single Malt Whisky", name_zh: "班瑞克10年單一麥芽威士忌", glass: "MOP10", bottle: "MOP430", promoBottle: "MOP290", style_en: "Three-cask matured in Bourbon, Sherry, and Virgin Oak—bright orchard fruit, luscious honey, and toasted oak.", style_zh: "於波本桶、雪莉桶與全新橡木桶三桶熟成，展現明亮果園水果、濃醇蜂蜜與烘烤橡木平衡風味。", tags_en: ["Orchard Fruit", "Rich Honey", "Ripe Pear", "Toasted Oak"], tags_zh: ["果園水果", "濃醇蜂蜜", "熟梨", "烘烤橡木"], notes_en: { nose: "Lush orchard fruit, golden honey, and delicate toasted oak spice.", palate: "Smooth and vibrant with ripe pear, sweet nectarine, and malted barley over warm oak.", finish: "Soft and lingering with toasted almond, spiced vanilla, and a faint whisper of smoke." }, notes_zh: { nose: "豐沛果園水果與金黃蜂蜜香氣，伴隨細緻烘烤橡木辛香。", palate: "口感滑順明亮，綻放熟梨、油桃與麥芽甘甜，層次溫潤協調。", finish: "柔和綿長，收尾帶有烘烤杏仁、香料香草與極細微煙燻韻味。" } },
            { code: "SWBTSTSQT", region: "Scotch", isPromo: true, img: "images_web/SWBTSTSQT.webp", name_en: "Benriach The Smoky Ten Speyside 10YO Single Malt Scotch Whisky", name_zh: "班瑞克10年泥煤單一麥芽威士忌", glass: "MOP10", bottle: "MOP430", promoBottle: "MOP320", style_en: "Peated Speyside single malt matured in Bourbon, Jamaican Rum, and Virgin Oak casks—sweet, tropical, and smoky.", style_zh: "結合泥煤與無泥煤原酒，於波本桶、牙買加朗姆酒桶及全新橡木桶三桶熟成，展現甜美果香與芳香煙燻。", tags_en: ["Aromatic Smoke", "Smoked Applewood", "Honey Maple", "Spiced Pear"], tags_zh: ["芳香煙燻", "煙燻蘋果木", "蜂蜜楓糖", "香料洋梨"], notes_en: { nose: "Ripe orchard fruit syrup, smoked honey glaze, and warm toasted oak spice.", palate: "Layered and inviting with smoked applewood, honey maple, spiced pear, and sweet woodsmoke.", finish: "Lingering fruit sweetness balanced by toasted oak and gentle aromatic smoke." }, notes_zh: { nose: "熟成果園水果糖漿、煙燻蜂蜜糖霜與烘烤橡木辛香交織。", palate: "層次豐富迷人，呈現煙燻蘋果木、蜂蜜楓糖、香料洋梨與甜美木煙風味。", finish: "果香甘甜持久，伴隨烘烤橡木與溫潤芳香煙燻尾韻。" } },
            { code: "SWBTTS12YOQT", region: "Scotch", isPromo: true, img: "images_web/SWBTTS12YOQT.webp", name_en: "Benriach The Twelve 12YO Speyside Single Malt Whisky", name_zh: "班瑞克12年單一麥芽威士忌", glass: "MOP10", bottle: "MOP500", promoBottle: "MOP360", style_en: "Three-cask matured in Sherry, Bourbon, and Port casks—sumptuous baked fruit, maple honey, and spiced mocha.", style_zh: "於雪莉桶、波本桶與波特酒桶三桶熟成，盡顯烘焙果香、楓糖蜂蜜與香料摩卡的豐厚層次。", tags_en: ["Baked Fruit", "Maple Honey", "Rich Cocoa", "Spiced Mocha"], tags_zh: ["烘焙果香", "楓糖蜂蜜", "濃郁可可", "香料摩卡"], notes_en: { nose: "Sumptuous maple honey, rich cocoa, and warm baked orchard fruit.", palate: "Velvety layers of maraschino cherry, baked orange, and roasted hazelnut with spiced mocha.", finish: "Long and indulgent with lingering sultana sweetness and warm mocha spice." }, notes_zh: { nose: "濃郁楓糖蜂蜜、醇厚可可與溫暖烘焙果園水果香氣撲鼻。", palate: "絲滑豐潤，交織黑櫻桃、烤香橙、烘烤榛果與香料摩卡層次。", finish: "餘韻悠長迷人，葡萄乾甘甜與溫暖摩卡辛香久久不散。" } },
@@ -2184,6 +2435,7 @@
             if (e.key === "Escape") {
                 closeModal();
                 closeFavModal();
+                closeQuizModal();
             }
         });
 
@@ -2261,6 +2513,13 @@
             document.getElementById("favModalSub").innerText = currentLang === "en"
                 ? "Bookmark whiskies you want to taste or purchase at the event."
                 : "收藏您想在現場品鑑或選購的心水威士忌。";
+
+            const quizBtnLabel = currentLang === "en" ? "Not sure what to pick? 15s Whisky Finder" : "唔知點揀？15 秒幫你配對心水威士忌";
+            document.getElementById("quizTriggerTextProducts").innerText = quizBtnLabel;
+            document.getElementById("quizTriggerTextPromo").innerText = quizBtnLabel;
+            if (document.getElementById("quizModal").style.display === "flex") {
+                renderQuizStep();
+            }
 
             updateSortOptions();
             renderTabs();
@@ -2719,7 +2978,7 @@
 
         function closeModal() {
             document.getElementById("detailModal").style.display = "none";
-            if (document.getElementById("favModal").style.display !== "flex") {
+            if (document.getElementById("favModal").style.display !== "flex" && document.getElementById("quizModal").style.display !== "flex") {
                 document.body.style.overflow = "auto";
             }
         }
@@ -2738,9 +2997,324 @@
 
         function closeFavModal() {
             document.getElementById("favModal").style.display = "none";
-            if (document.getElementById("detailModal").style.display !== "flex") {
+            if (document.getElementById("detailModal").style.display !== "flex" && document.getElementById("quizModal").style.display !== "flex") {
                 document.body.style.overflow = "auto";
             }
+        }
+
+        // --- 4-Question Whisky Finder Quiz ---
+        const whiskyProfiles = {
+            SMTHEABER12QT: { level: "beginner", flavors: ["sherry", "fresh", "balanced"] },
+            SMTHEABER16QT: { level: "mid", flavors: ["sherry", "balanced"] },
+            SMTHEABER18QT: { level: "expert", flavors: ["sherry"] },
+            SMTHEABERABQT: { level: "expert", flavors: ["sherry"] },
+            SWCPDN18QT: { level: "expert", flavors: ["smoky", "fresh"] },
+            SWCPDN21QT: { level: "expert", flavors: ["smoky"] },
+            SMGLENGR18QT: { level: "mid", flavors: ["fresh", "balanced"] },
+            SMGLENGR21QT: { level: "expert", flavors: ["fresh", "sherry"] },
+            "SMGLENGR801602QT-06": { level: "expert", flavors: ["sherry", "balanced"] },
+            SWNIKFBHL: { level: "mid", flavors: ["balanced", "sherry"] },
+            SMTAKPMQT: { level: "mid", flavors: ["balanced", "smoky", "fresh"] },
+            SMYOISMQT: { level: "mid", flavors: ["smoky"] },
+            SMYOI10QT: { level: "expert", flavors: ["smoky", "balanced"] },
+            SMMIYSMQT: { level: "beginner", flavors: ["fresh", "balanced"] },
+            SWHIBABW100QT: { level: "expert", flavors: ["fresh", "balanced"] },
+            SWHIBIJHQT: { level: "beginner", flavors: ["fresh", "balanced"] },
+            SWHAKDRQT: { level: "beginner", flavors: ["fresh", "smoky"] },
+            SMKAVSOSCSQT: { level: "expert", flavors: ["sherry"] },
+            SMKAVSVBSCSQT: { level: "expert", flavors: ["sherry", "fresh"] },
+            SMKAV15YOQT: { level: "expert", flavors: ["sherry", "balanced"] },
+            SWBTOTS10YOQT: { level: "beginner", flavors: ["fresh", "balanced"] },
+            SWBTSTSQT: { level: "mid", flavors: ["smoky", "fresh"] },
+            SWBTTS12YOQT: { level: "mid", flavors: ["sherry", "balanced"] },
+            SWBTST12YOQT: { level: "mid", flavors: ["smoky", "sherry"] },
+            SWCHIJJQT: { level: "beginner", flavors: ["fresh", "balanced"] },
+            SMCRAYSMSWQT: { level: "beginner", flavors: ["fresh", "balanced"] },
+            SWGLEN12YOQT: { level: "mid", flavors: ["fresh", "sherry"] },
+            SWGLENPHQT: { level: "expert", flavors: ["smoky", "sherry"] },
+            SMGLENAL8QT: { level: "mid", flavors: ["sherry", "balanced"] },
+            SMGLENAL13QT: { level: "expert", flavors: ["sherry"] },
+            SWBUSHMIORIGQT: { level: "beginner", flavors: ["fresh", "balanced"] },
+            SMTHEPSMIWQT: { level: "mid", flavors: ["balanced", "sherry"] },
+            SWTHEPIWQT: { level: "beginner", flavors: ["balanced", "fresh"] },
+            SWSTARWATFDQT: { level: "beginner", flavors: ["sherry", "fresh"] }
+        };
+
+        const quizQuestions = [
+            {
+                key: "level",
+                title_zh: "你平時飲威士忌多唔多？",
+                title_en: "What's your whisky experience?",
+                options: [
+                    { value: "beginner", title_zh: "新手／少接觸", sub_zh: "想搵順口柔和、易入口唔嗆喉嘅款式", title_en: "New / Occasional Drinker", sub_en: "Smooth, approachable, and easy to enjoy" },
+                    { value: "mid", title_zh: "間中會飲", sub_zh: "想試風味鮮明、有特色桶味與層次嘅威士忌", title_en: "Casual Enthusiast", sub_en: "Expressive single malts with distinct cask character" },
+                    { value: "expert", title_zh: "資深愛好者", sub_zh: "鍾意酒體濃厚、高年份或原桶強度", title_en: "Seasoned Whisky Lover", sub_en: "Rich body, older age statements, or cask strength" }
+                ]
+            },
+            {
+                key: "flavor",
+                title_zh: "你較鍾意邊一種味道感覺？",
+                title_en: "Which flavor profile appeals to you most?",
+                options: [
+                    { value: "fresh", title_zh: "清新花果與蜂蜜", sub_zh: "青蘋果、西洋梨、白花、香草、柑橘", title_en: "Fresh Fruit, Floral & Honey", sub_en: "Green apple, pear, blossoms, vanilla, citrus" },
+                    { value: "sherry", title_zh: "濃郁果乾、朱古力與紅果甜香", sub_zh: "葡萄乾、紅莓、太妃糖、黑朱古力、雪莉／紅酒桶", title_en: "Rich Dried Fruit, Chocolate & Berries", sub_en: "Raisins, red berries, toffee, dark chocolate, sherry/wine cask" },
+                    { value: "smoky", title_zh: "煙燻泥煤與海岸個性", sub_zh: "營火木煙、海風微鹹、烤木辛香", title_en: "Smoky, Peated & Maritime", sub_en: "Campfire smoke, sea breeze, roasted oak spice" },
+                    { value: "balanced", title_zh: "冇特定偏好，想搵平衡順口／驚喜推薦", sub_zh: "由系統按其他喜好幫你挑選出眾酒款", title_en: "Open to Anything / Balanced", sub_en: "Surprise me with harmonious, crowd-pleasing picks" }
+                ]
+            },
+            {
+                key: "budget",
+                title_zh: "今日單杯品鑑（15ml）嘅預算偏好？",
+                title_en: "What's your 15ml tasting glass preference?",
+                options: [
+                    { value: "mop10", title_zh: "輕鬆試飲（MOP10 / 杯）", sub_zh: "優先配對活動優惠品鑑區嘅 MOP10 精選", title_en: "Easy Tasting (MOP10 / glass)", sub_en: "Prioritize our MOP10 Special Offers tasting lineup" },
+                    { value: "mid", title_zh: "進階品鑑（MOP15–60 / 杯）", sub_zh: "經典 12–18 年、人氣日威與原桶強度", title_en: "Classic Discovery (MOP15–60 / glass)", sub_en: "12–18YO single malts, Japanese icons & cask strength" },
+                    { value: "premium", title_zh: "珍稀高年份體驗（MOP65+ / 杯）", sub_zh: "21 年高年份、已消逝酒廠及限量單桶", title_en: "Rare & Aged (MOP65+ / glass)", sub_en: "21YO, vanished distilleries & single-cask editions" },
+                    { value: "any", title_zh: "不限預算，最緊要啱口味", sub_zh: "跨價位配對最貼合你風味偏好嘅酒款", title_en: "No Preference — Best Flavor Match", sub_en: "Focus purely on the best taste match across all tiers" }
+                ]
+            },
+            {
+                key: "region",
+                title_zh: "有冇心儀嘅產區？",
+                title_en: "Any preferred whisky region?",
+                options: [
+                    { value: "Scotch", title_zh: "蘇格蘭（Scotch）", sub_zh: "經典斯佩賽與高地單一麥芽及調和工藝", title_en: "Scotch", sub_en: "Classic Speyside & Highland craftsmanship" },
+                    { value: "Japanese", title_zh: "日本（Japanese）", sub_zh: "細膩優雅、森林清新或北海道泥煤風格", title_en: "Japanese", sub_en: "Refined harmony, forest freshness & Hokkaido peat" },
+                    { value: "World", title_zh: "台灣／愛爾蘭／澳洲", sub_zh: "台灣亞熱帶原酒、愛爾蘭三次蒸餾、澳洲紅酒桶", title_en: "Taiwanese / Irish / Australian", sub_en: "Subtropical single malts, smooth Irish & Aussie red wine casks" },
+                    { value: "Any", title_zh: "不限產區，按口味推薦", sub_zh: "放開產區限制，探索全場最適合你嘅佳釀", title_en: "Any Region", sub_en: "Explore the best matches from all 5 regions" }
+                ]
+            }
+        ];
+
+        let quizStep = 0;
+        let quizAnswers = {};
+
+        function openQuizModal() {
+            quizStep = 0;
+            quizAnswers = {};
+            renderQuizStep();
+            document.getElementById("quizModal").style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeQuizModal() {
+            document.getElementById("quizModal").style.display = "none";
+            if (document.getElementById("detailModal").style.display !== "flex" && document.getElementById("favModal").style.display !== "flex") {
+                document.body.style.overflow = "auto";
+            }
+        }
+
+        function closeQuizModalOnOverlay(e) {
+            if (e.target.id === "quizModal") {
+                closeQuizModal();
+            }
+        }
+
+        function selectQuizOption(key, value) {
+            quizAnswers[key] = value;
+            quizStep++;
+            renderQuizStep();
+        }
+
+        function prevQuizStep() {
+            if (quizStep > 0) {
+                quizStep--;
+                renderQuizStep();
+            }
+        }
+
+        function computeQuizRecommendations() {
+            const { level, flavor, budget, region } = quizAnswers;
+            const candidates = whiskies.filter(w => w.glass !== "-");
+
+            const scored = candidates.map(item => {
+                const prof = whiskyProfiles[item.code] || { level: "mid", flavors: ["balanced"] };
+                const glassPrice = parsePrice(item.glass);
+                let score = 0;
+                const reasons_zh = [];
+                const reasons_en = [];
+
+                // Flavor match (highest weight)
+                if (flavor === "balanced") {
+                    if (prof.flavors.includes("balanced")) {
+                        score += 28;
+                        reasons_zh.push("口感平衡順口");
+                        reasons_en.push("Balanced & approachable");
+                    } else {
+                        score += 14;
+                    }
+                } else if (prof.flavors[0] === flavor) {
+                    score += 42;
+                    if (flavor === "fresh") { reasons_zh.push("主打清新花果蜂蜜"); reasons_en.push("Fresh fruit & honey focus"); }
+                    if (flavor === "sherry") { reasons_zh.push("濃郁果乾雪莉／紅果韻味"); reasons_en.push("Rich sherry / berry notes"); }
+                    if (flavor === "smoky") { reasons_zh.push("鮮明泥煤煙燻個性"); reasons_en.push("Distinct smoky peat"); }
+                } else if (prof.flavors.includes(flavor)) {
+                    score += 26;
+                    if (flavor === "fresh") { reasons_zh.push("帶有清甜果香層次"); reasons_en.push("Fruity & bright accents"); }
+                    if (flavor === "sherry") { reasons_zh.push("揉合甜美果乾與朱古力"); reasons_en.push("Sweet dried fruit & cocoa"); }
+                    if (flavor === "smoky") { reasons_zh.push("帶淡雅煙燻尾韻"); reasons_en.push("Hint of gentle smoke"); }
+                }
+
+                // Budget match
+                if (budget === "any") {
+                    score += 15;
+                } else if (budget === "mop10") {
+                    if (glassPrice <= 10) {
+                        score += 36;
+                        reasons_zh.push("MOP10 輕鬆試飲");
+                        reasons_en.push("MOP10 easy tasting");
+                    } else if (glassPrice <= 25) {
+                        score += 10;
+                    }
+                } else if (budget === "mid") {
+                    if (glassPrice >= 15 && glassPrice <= 60) {
+                        score += 34;
+                        reasons_zh.push("進階單杯精選");
+                        reasons_en.push("Classic tasting tier");
+                    } else if (glassPrice === 10) {
+                        score += 10;
+                    }
+                } else if (budget === "premium") {
+                    if (glassPrice >= 65) {
+                        score += 38;
+                        reasons_zh.push("珍稀高年份體驗");
+                        reasons_en.push("Rare & aged selection");
+                    } else if (glassPrice >= 45) {
+                        score += 18;
+                    }
+                }
+
+                // Experience level match
+                if (prof.level === level) {
+                    score += 22;
+                    if (level === "beginner") { reasons_zh.push("順口易入口"); reasons_en.push("Easy to sip"); }
+                    if (level === "expert") { reasons_zh.push("層次深邃飽滿"); reasons_en.push("Complex & bold"); }
+                } else if (
+                    (level === "mid" && (prof.level === "beginner" || prof.level === "expert")) ||
+                    (level === "beginner" && prof.level === "mid")
+                ) {
+                    score += 8;
+                }
+
+                // Region match
+                if (region === "Any") {
+                    score += 10;
+                } else if (region === "World") {
+                    if (["Taiwanese", "Irish", "Australian"].includes(item.region)) {
+                        score += 26;
+                        reasons_zh.push(allRegions.zh[item.region] + "特色風格");
+                        reasons_en.push(allRegions.en[item.region] + " character");
+                    }
+                } else if (item.region === region) {
+                    score += 26;
+                    reasons_zh.push(allRegions.zh[item.region] + "產區");
+                    reasons_en.push(allRegions.en[item.region] + " origin");
+                }
+
+                return {
+                    item,
+                    score,
+                    reason_zh: reasons_zh.slice(0, 2).join(" · ") || "人氣平衡推薦",
+                    reason_en: reasons_en.slice(0, 2).join(" · ") || "Popular balanced pick"
+                };
+            });
+
+            scored.sort((a, b) => b.score - a.score);
+            return scored.slice(0, 4);
+        }
+
+        function renderQuizStep() {
+            const body = document.getElementById("quizBody");
+
+            if (quizStep < quizQuestions.length) {
+                const q = quizQuestions[quizStep];
+                const pct = Math.round(((quizStep + 1) / quizQuestions.length) * 100);
+                const stepText = currentLang === "en"
+                    ? `Question ${quizStep + 1} of ${quizQuestions.length}`
+                    : `第 ${quizStep + 1} / ${quizQuestions.length} 題`;
+                const title = currentLang === "en" ? q.title_en : q.title_zh;
+
+                const optionsHTML = q.options.map(opt => `
+                    <button type="button" class="quiz-option-btn" onclick="selectQuizOption('${q.key}', '${opt.value}')">
+                        <span class="quiz-opt-title">${currentLang === "en" ? opt.title_en : opt.title_zh}</span>
+                        <span class="quiz-opt-sub">${currentLang === "en" ? opt.sub_en : opt.sub_zh}</span>
+                    </button>
+                `).join("");
+
+                const backHTML = quizStep > 0
+                    ? `<button type="button" class="quiz-back-btn" onclick="prevQuizStep()">${currentLang === "en" ? "← Back" : "← 上一題"}</button>`
+                    : `<span></span>`;
+
+                body.innerHTML = `
+                    <div class="quiz-step-label">${stepText}</div>
+                    <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+                    <h2 class="quiz-question-title">${title}</h2>
+                    <div class="quiz-options">${optionsHTML}</div>
+                    <div class="quiz-footer-nav">
+                        ${backHTML}
+                        <span style="font-size:0.74rem;color:var(--text-muted);">${currentLang === "en" ? "Tap an option to continue" : "點擊選項即時進入下一題"}</span>
+                    </div>
+                `;
+                return;
+            }
+
+            // Render Top 4 Results
+            const recs = computeQuizRecommendations();
+            const heading = currentLang === "en" ? "Your Personalized Tasting Picks" : "為你配對嘅專屬品鑑推薦";
+            const sub = currentLang === "en"
+                ? "Tap any whisky to read full tasting notes, or tap ❤️ to save it to your Tasting List."
+                : "點擊任何酒款查看完整品飲筆記，或按 ❤️ 加入品鑑清單拎去攤位試飲。";
+
+            const cardsHTML = recs.map(({ item, reason_zh, reason_en }) => {
+                const name = currentLang === "en" ? item.name_en : item.name_zh;
+                const regionLabel = allRegions[currentLang][item.region] || item.region;
+                const reason = currentLang === "en" ? reason_en : reason_zh;
+                const favActive = isFavorite(item.code) ? "active" : "";
+                const glassLabel = currentLang === "en" ? `15ml ${item.glass}` : `單杯 15ml ${item.glass}`;
+
+                return `
+                    <div class="quiz-result-card" onclick="openWhiskyFromQuiz('${item.code}')">
+                        <div class="quiz-result-thumb">
+                            <img src="${item.img}" alt="${item.name_en}" onerror="this.onerror=null; this.src=defaultBottleSVG;">
+                        </div>
+                        <div class="quiz-result-info">
+                            <div class="quiz-result-badges">
+                                <span class="quiz-glass-pill ${item.isPromo ? 'promo' : ''}">${glassLabel}</span>
+                                <span class="brand-count-pill">${regionLabel}</span>
+                            </div>
+                            <div class="quiz-result-name">${name}</div>
+                            <div class="quiz-result-reason">${reason}</div>
+                        </div>
+                        <button type="button" class="quiz-result-fav ${favActive}" onclick="toggleFavFromQuiz('${item.code}', event)" aria-label="Save to tasting list">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            body.innerHTML = `
+                <div class="quiz-step-label">${currentLang === "en" ? "✦ MATCH COMPLETE" : "✦ 配對完成"}</div>
+                <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:100%"></div></div>
+                <h2 class="quiz-question-title" style="margin-bottom:4px;">${heading}</h2>
+                <p style="font-size:0.8rem;color:var(--text-secondary);margin:0 0 12px;line-height:1.45;">${sub}</p>
+                <div class="quiz-results-list">${cardsHTML}</div>
+                <div class="quiz-footer-nav">
+                    <button type="button" class="quiz-back-btn" onclick="openQuizModal()">${currentLang === "en" ? "↻ Retake Quiz" : "↻ 重新測驗"}</button>
+                    <button type="button" class="reset-btn" onclick="closeQuizModal()">${currentLang === "en" ? "Browse All" : "返回瀏覽"}</button>
+                </div>
+            `;
+        }
+
+        function openWhiskyFromQuiz(code) {
+            const item = whiskies.find(w => w.code === code);
+            if (!item) return;
+            closeQuizModal();
+            openModal(item);
+        }
+
+        function toggleFavFromQuiz(code, event) {
+            toggleFavorite(code, event);
+            renderQuizStep();
         }
 
         function closeFavModalOnOverlay(e) {
