@@ -2,22 +2,35 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Whisky Shine 2026 - Seapower Trading Co., Ltd. 凱權貿易有限公司</title>
     <style>
         :root {
-            --bg-color: #f8f9fa;
+            --bg-color: #f8f8f8;
+            --bg-subtle: #f1f1f1;
             --card-bg: #ffffff;
-            --brand-red: #C8102E;
-            --brand-red-light: #fff0f2;
-            --promo-gold: #b45309;
-            --promo-bg: #fffbeb;
-            --promo-border: rgba(217, 119, 6, 0.35);
-            --text-primary: #1f2937;
-            --text-secondary: #6b7280;
-            --border-color: #e5e7eb;
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
-            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --brand-red: #b8122b;
+            --brand-red-dark: #930e22;
+            --brand-red-light: #fcf4f5;
+            --brand-red-border: rgba(184, 18, 43, 0.16);
+            --promo-gold: #8f5c1a;
+            --promo-gold-bright: #a66c1e;
+            --promo-bg: #fcfaf6;
+            --promo-bg-deep: #f6efe2;
+            --promo-border: #e7dcc8;
+            --text-primary: #18181b;
+            --text-secondary: #52525b;
+            --text-muted: #71717a;
+            --border-color: #e6e6e6;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.14);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 18px;
+            --serif: "Georgia", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
         * {
@@ -25,8 +38,12 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: var(--sans);
             background-color: var(--bg-color);
             color: var(--text-primary);
             margin: 0;
@@ -35,48 +52,100 @@
             flex-direction: column;
             min-height: 100vh;
             touch-action: manipulation;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Header Optimization for Mobile */
+        /* Sticky Header */
         header {
-            background-color: #ffffff;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 120;
             border-bottom: 2px solid var(--brand-red);
             padding: 10px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: var(--shadow-sm);
+            gap: 12px;
+            box-shadow: var(--shadow-xs);
         }
 
         .header-left {
             display: flex;
             align-items: center;
             gap: 12px;
-            height: 40px;
+            height: 38px;
+            min-width: 0;
         }
 
         .company-logo {
             height: 100%;
             width: auto;
             object-fit: contain;
+            flex-shrink: 0;
         }
 
         .company-sub {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--text-secondary);
             font-weight: 600;
             display: flex;
             align-items: center;
             line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .header-actions {
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .fav-header-btn {
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .fav-header-btn:hover {
+            border-color: var(--brand-red);
+            color: var(--brand-red);
+            background: var(--brand-red-light);
+        }
+
+        .fav-header-btn.has-items {
+            border-color: rgba(184, 18, 43, 0.35);
+            background: var(--brand-red-light);
+            color: var(--brand-red);
+        }
+
+        .fav-count-pill {
+            background: var(--brand-red);
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 800;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .lang-btn {
@@ -84,7 +153,7 @@
             border: 1.5px solid var(--brand-red);
             color: var(--brand-red);
             padding: 6px 14px;
-            border-radius: 20px;
+            border-radius: 999px;
             cursor: pointer;
             font-size: 0.8rem;
             font-weight: 700;
@@ -92,27 +161,36 @@
             white-space: nowrap;
         }
 
-        .lang-btn:active {
+        .lang-btn:hover {
             background-color: var(--brand-red);
             color: #ffffff;
         }
 
-        /* Main View Navigation (3 Tabs: Products / Special Offers / Brands) */
+        /* Main View Navigation */
         .view-nav {
             display: flex;
-            background: #ffffff;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
             position: sticky;
-            top: 62px;
-            z-index: 90;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            top: 60px;
+            z-index: 110;
+            box-shadow: 0 2px 6px rgba(28, 25, 23, 0.04);
+        }
+
+        .view-nav-inner {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
         }
 
         .view-nav-btn {
             flex: 1;
-            padding: 12px 4px;
+            padding: 12px 6px;
             text-align: center;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 700;
             color: var(--text-secondary);
             background: none;
@@ -121,98 +199,222 @@
             cursor: pointer;
             transition: all 0.2s ease;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .view-nav-btn:hover {
+            color: var(--text-primary);
+            background-color: rgba(247, 244, 239, 0.65);
         }
 
         .view-nav-btn.active {
             color: var(--brand-red);
             border-bottom-color: var(--brand-red);
+            background-color: rgba(253, 242, 244, 0.55);
         }
 
         .view-nav-btn.promo-nav-btn.active {
-            color: #b45309;
-            border-bottom-color: #d97706;
-            background-color: #fffdf5;
+            color: var(--promo-gold);
+            border-bottom-color: var(--promo-gold);
+            background-color: var(--promo-bg);
         }
 
-        /* Container & Titles */
+        .nav-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .view-nav-btn.active .nav-badge {
+            background: var(--brand-red);
+            color: #ffffff;
+        }
+
+        .view-nav-btn.promo-nav-btn.active .nav-badge {
+            background: var(--promo-gold);
+            color: #ffffff;
+        }
+
+        /* Container */
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 16px;
+            padding: 18px 16px 36px;
             flex: 1;
             width: 100%;
         }
 
-        .page-title-section {
-            margin-bottom: 14px;
+        /* Minimalist Editorial Header Banner */
+        .hero-banner {
+            background: #ffffff;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--brand-red);
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            position: relative;
+            box-shadow: var(--shadow-xs);
             display: flex;
             flex-wrap: wrap;
-            align-items: baseline;
+            align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 14px;
+        }
+
+        .hero-banner.promo-hero {
+            border-left-color: var(--promo-gold);
+        }
+
+        .hero-banner.brands-hero {
+            border-left-color: var(--text-primary);
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--brand-red);
+            margin-bottom: 5px;
+        }
+
+        .hero-banner.promo-hero .hero-eyebrow {
+            color: var(--promo-gold);
+        }
+
+        .hero-banner.brands-hero .hero-eyebrow {
+            color: var(--text-muted);
         }
 
         .main-title {
-            font-size: 1.45rem;
+            font-family: var(--serif);
+            font-size: 1.55rem;
             font-weight: 800;
-            color: var(--brand-red);
-            letter-spacing: 0.5px;
-            margin: 0;
+            color: var(--text-primary);
+            letter-spacing: 0.3px;
+            margin: 0 0 5px 0;
             line-height: 1.2;
         }
 
-        .promo-banner-note {
-            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-            border: 1px solid #f59e0b;
-            border-radius: 10px;
-            padding: 10px 14px;
-            margin-bottom: 16px;
-            font-size: 0.84rem;
-            color: #92400e;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            line-height: 1.4;
+        .hero-desc {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
         }
 
+        .hero-stats {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat-pill {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 8px 14px;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .hero-stat-num {
+            display: block;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.15;
+        }
+
+        .hero-banner.promo-hero .hero-stat-num {
+            color: var(--promo-gold);
+        }
+
+        .hero-stat-label {
+            display: block;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            font-weight: 600;
+        }
+
+        /* Controls Bar */
         .controls {
             display: flex;
             flex-direction: column;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            box-shadow: var(--shadow-xs);
         }
 
-        /* Search Wrapper with Clear Button */
+        .search-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
         .search-wrapper {
             position: relative;
-            width: 100%;
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            color: var(--text-muted);
+            pointer-events: none;
             display: flex;
             align-items: center;
         }
 
         .search-bar {
             width: 100%;
-            padding: 12px 40px 12px 16px;
-            background: #ffffff;
-            border: 1px solid var(--border-color);
+            padding: 11px 38px 11px 38px;
+            background: var(--bg-color);
+            border: 1.5px solid transparent;
             border-radius: 10px;
             color: var(--text-primary);
-            font-size: 0.95rem;
-            box-shadow: var(--shadow-sm);
-            transition: border-color 0.2s ease;
+            font-size: 0.92rem;
+            transition: all 0.2s ease;
         }
 
         .search-bar:focus {
             outline: none;
+            background: #ffffff;
             border-color: var(--brand-red);
+            box-shadow: 0 0 0 3px rgba(184, 18, 43, 0.1);
         }
 
         .clear-btn {
             position: absolute;
-            right: 12px;
-            background: #e5e7eb;
-            color: #6b7280;
+            right: 10px;
+            background: #d6d3d1;
+            color: #44403c;
             border: none;
             width: 22px;
             height: 22px;
@@ -232,13 +434,39 @@
             color: #ffffff;
         }
 
-        /* Responsive Scrollable Tabs */
+        .sort-select {
+            padding: 10px 12px;
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .sort-select:focus {
+            border-color: var(--brand-red);
+        }
+
+        /* Scrollable Region Tabs */
+        .tabs-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .category-tabs {
             display: flex;
             gap: 8px;
             overflow-x: auto;
-            padding-bottom: 4px;
+            padding-bottom: 2px;
             -webkit-overflow-scrolling: touch;
+            flex: 1;
         }
 
         .category-tabs::-webkit-scrollbar {
@@ -246,16 +474,25 @@
         }
 
         .tab-btn {
-            background: #ffffff;
+            background: var(--bg-color);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
-            padding: 8px 16px;
-            border-radius: 20px;
+            padding: 7px 14px;
+            border-radius: 999px;
             cursor: pointer;
             white-space: nowrap;
-            font-size: 0.85rem;
-            font-weight: 500;
+            font-size: 0.83rem;
+            font-weight: 600;
             flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--brand-red);
+            color: var(--brand-red);
         }
 
         .tab-btn.active {
@@ -263,16 +500,46 @@
             color: #ffffff;
             border-color: var(--brand-red);
             font-weight: 700;
+            box-shadow: 0 2px 8px rgba(184, 18, 43, 0.24);
         }
 
-        /* Grid Layout for Mobile & Desktop */
+        .promo-tabs .tab-btn:hover {
+            border-color: var(--promo-gold-bright);
+            color: var(--promo-gold);
+        }
+
+        .promo-tabs .tab-btn.active {
+            background: var(--promo-gold-bright);
+            border-color: var(--promo-gold-bright);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.26);
+        }
+
+        .tab-count {
+            font-size: 0.72rem;
+            opacity: 0.8;
+            font-weight: 700;
+        }
+
+        .results-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0 2px;
+        }
+
+        /* Product Grid */
         .whisky-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+            gap: 14px;
         }
 
-        @media (min-width: 600px) {
+        @media (min-width: 640px) {
             .whisky-grid {
                 grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
                 gap: 20px;
@@ -282,32 +549,135 @@
         .card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 14px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
             box-shadow: var(--shadow-sm);
             cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
             position: relative;
         }
 
-        .card.promo-card {
-            border: 1.5px solid #f59e0b;
-            background: linear-gradient(180deg, #fffdf7 0%, #ffffff 35%);
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(184, 18, 43, 0.32);
         }
 
         .card:active {
-            transform: scale(0.98);
+            transform: scale(0.985);
+        }
+
+        .card.promo-card {
+            border: 1px solid var(--promo-border);
+            background: #ffffff;
+        }
+
+        .card.promo-card:hover {
+            border-color: var(--promo-gold);
+        }
+
+        /* Card Visual Stage - Pure White Background */
+        .card-media {
+            position: relative;
+            height: 170px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        @media (min-width: 640px) {
+            .card-media {
+                height: 200px;
+            }
+        }
+
+        .card-media img {
+            max-height: 100%;
+            max-width: 86%;
+            object-fit: contain;
+            transition: transform 0.25s ease;
+        }
+
+        .card:hover .card-media img {
+            transform: scale(1.04);
+        }
+
+        .card-region-pill {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--bg-color);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+
+        .card-save-badge {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: var(--promo-gold);
+            color: #ffffff;
+            font-size: 0.67rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.2px;
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 3;
+        }
+
+        .fav-btn:hover {
+            border-color: var(--brand-red);
+            color: var(--brand-red);
+            transform: scale(1.08);
+        }
+
+        .fav-btn.active {
+            background: var(--brand-red);
+            border-color: var(--brand-red);
+            color: #ffffff;
+        }
+
+        .card-body {
+            padding: 13px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
         }
 
         .promo-ribbon {
             display: inline-block;
-            background: #d97706;
-            color: #ffffff;
-            font-size: 0.68rem;
-            font-weight: 800;
+            background: var(--promo-bg-deep);
+            color: var(--promo-gold);
+            border: 1px solid var(--promo-border);
+            font-size: 0.66rem;
+            font-weight: 700;
             padding: 2px 8px;
             border-radius: 4px;
             margin-bottom: 6px;
@@ -323,20 +693,20 @@
             font-weight: 700;
             margin: 0 0 3px 0;
             color: var(--text-primary);
-            line-height: 1.3;
+            line-height: 1.32;
         }
 
         .card-subtitle {
-            font-size: 0.78rem;
-            color: var(--text-secondary);
+            font-size: 0.76rem;
+            color: var(--text-muted);
             margin: 0;
             line-height: 1.3;
         }
 
         .price-badge-container {
-            background: var(--brand-red-light);
-            border: 1px solid rgba(200, 16, 46, 0.2);
-            border-radius: 8px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
             padding: 8px 10px;
             margin: 10px 0;
             display: flex;
@@ -352,9 +722,9 @@
         }
 
         .glass-tasting-strip {
-            background: #f3f4f6;
-            border: 1px solid #e5e7eb;
-            border-radius: 7px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
             padding: 6px 10px;
             display: flex;
             justify-content: space-between;
@@ -363,7 +733,7 @@
 
         .glass-tasting-strip .price-label {
             font-size: 0.72rem;
-            color: #4b5563;
+            color: var(--text-secondary);
             font-weight: 700;
         }
 
@@ -376,7 +746,7 @@
         .bottle-offer-box {
             background: var(--promo-bg);
             border: 1px solid var(--promo-border);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 8px 10px;
             display: flex;
             flex-direction: column;
@@ -384,10 +754,10 @@
         }
 
         .bottle-offer-header {
-            font-size: 0.68rem;
+            font-size: 0.67rem;
             font-weight: 800;
-            color: #b45309;
-            letter-spacing: 0.2px;
+            color: var(--promo-gold);
+            letter-spacing: 0.3px;
             margin-bottom: 1px;
         }
 
@@ -400,44 +770,90 @@
         }
 
         .price-label {
-            font-size: 0.7rem;
+            font-size: 0.71rem;
             color: var(--text-secondary);
             font-weight: 600;
         }
 
         .price-value {
-            font-size: 0.88rem;
+            font-size: 0.89rem;
             color: var(--brand-red);
             font-weight: 800;
         }
 
         .price-value.original-strike {
             font-size: 0.78rem;
-            color: #9ca3af;
+            color: #a8a29e;
             font-weight: 600;
             text-decoration: line-through;
         }
 
         .price-value.promo-highlight {
-            font-size: 0.98rem;
-            color: #b45309;
+            font-size: 1rem;
+            color: var(--promo-gold);
             font-weight: 900;
         }
 
         .tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px;
-            margin-top: 4px;
+            gap: 5px;
+            margin-top: 6px;
         }
 
         .tag {
-            background: #f3f4f6;
-            color: #4b5563;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-weight: 600;
+            background: #ffffff;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.69rem;
+            font-weight: 500;
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            background: var(--card-bg);
+            border: 1px dashed #d6cfc4;
+            border-radius: var(--radius-md);
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            opacity: 0.7;
+        }
+
+        .empty-state-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 6px 0;
+        }
+
+        .empty-state-desc {
+            font-size: 0.85rem;
+            margin: 0 0 14px 0;
+        }
+
+        .reset-btn {
+            background: var(--brand-red);
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .reset-btn:hover {
+            background: var(--brand-red-dark);
         }
 
         /* Brand Introductions Styling */
@@ -457,29 +873,40 @@
         .brand-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px;
+            border-radius: var(--radius-md);
+            padding: 18px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(184, 18, 43, 0.28);
         }
 
         .brand-card-header {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border-color);
+            gap: 14px;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f0ebe3;
         }
 
         .brand-card-logo-wrap {
-            height: 48px;
-            width: 120px;
+            height: 58px;
+            width: 112px;
+            padding: 6px 10px;
+            background: #ffffff;
+            border: 1px solid #efeae2;
+            border-radius: 10px;
             display: flex;
             align-items: center;
-            justify-content: flex-start;
+            justify-content: center;
             flex-shrink: 0;
         }
 
@@ -491,52 +918,74 @@
 
         .brand-card-title-group {
             flex: 1;
+            min-width: 0;
         }
 
         .brand-card-name {
-            font-size: 1.1rem;
+            font-family: var(--serif);
+            font-size: 1.12rem;
             font-weight: 800;
             color: var(--text-primary);
             margin: 0;
         }
 
+        .brand-card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 5px;
+        }
+
         .brand-card-region {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: var(--brand-red);
+            font-weight: 700;
+            background: var(--brand-red-light);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .brand-count-pill {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
             font-weight: 600;
-            margin-top: 2px;
+            background: var(--bg-color);
+            padding: 2px 8px;
+            border-radius: 999px;
         }
 
         .brand-card-desc {
             font-size: 0.88rem;
-            line-height: 1.6;
-            color: var(--text-primary);
+            line-height: 1.68;
+            color: var(--text-secondary);
             margin-bottom: 16px;
         }
 
         .filter-products-btn {
             background: var(--brand-red-light);
             color: var(--brand-red);
-            border: 1px solid rgba(200, 16, 46, 0.3);
+            border: 1px solid var(--brand-red-border);
             padding: 10px 16px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 0.85rem;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 8px;
             width: 100%;
             transition: all 0.2s ease;
         }
 
-        .filter-products-btn:active {
+        .filter-products-btn:hover {
             background: var(--brand-red);
             color: #ffffff;
+            border-color: var(--brand-red);
         }
 
-        /* Mobile Bottom Sheet Modal */
+        /* Modal & Favorites Drawer */
         .modal {
             display: none;
             position: fixed;
@@ -544,11 +993,18 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(2px);
+            background: rgba(28, 25, 23, 0.62);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             z-index: 1000;
             justify-content: center;
             align-items: flex-end;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         @media (min-width: 600px) {
@@ -561,98 +1017,294 @@
         .modal-content {
             background: #ffffff;
             border-top: 4px solid var(--brand-red);
-            border-radius: 16px 16px 0 0;
-            max-width: 520px;
+            border-radius: 20px 20px 0 0;
+            max-width: 560px;
             width: 100%;
-            padding: 20px;
+            padding: 22px;
             position: relative;
-            max-height: 85vh;
+            max-height: 88vh;
             overflow-y: auto;
-            box-shadow: 0 -10px 25px rgba(0,0,0,0.15);
-            animation: slideUp 0.25s ease-out;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         @keyframes slideUp {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
+            from { transform: translateY(32px); opacity: 0.8; }
+            to { transform: translateY(0); opacity: 1; }
         }
 
         @media (min-width: 600px) {
             .modal-content {
-                border-radius: 16px;
-                animation: none;
+                border-radius: 18px;
             }
         }
 
-        .close-btn {
+        .modal-top-actions {
             position: absolute;
-            top: 12px;
-            right: 12px;
-            background: #f3f4f6;
-            border: none;
+            top: 14px;
+            right: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .modal-fav-btn {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+
+        .modal-fav-btn.active {
+            background: var(--brand-red);
+            border-color: var(--brand-red);
+            color: #ffffff;
+        }
+
+        .close-btn {
+            background: #f5f3ef;
+            border: 1px solid var(--border-color);
             color: var(--text-secondary);
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 10;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--brand-red);
+            border-color: var(--brand-red);
+            color: #ffffff;
         }
 
         .modal-product-shot {
             width: 100%;
-            height: 200px;
-            background-color: #fafafa;
-            border-radius: 10px;
+            height: 240px;
+            background: #ffffff;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 14px;
-            border: 1px solid #f0f0f0;
+            margin-bottom: 16px;
+            border: 1px solid #efefef;
+            position: relative;
+            padding: 12px;
         }
 
         .modal-product-shot img {
-            max-height: 90%;
+            max-height: 92%;
             max-width: 90%;
             object-fit: contain;
         }
 
+        .modal-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .modal-code-pill {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--bg-color);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        .tasting-notes-box {
+            background: var(--bg-color);
+            border: 1px solid #ece6dd;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
         .tasting-note-item {
-            margin-bottom: 10px;
-            font-size: 0.88rem;
-            line-height: 1.5;
+            font-size: 0.87rem;
+            line-height: 1.55;
+            color: var(--text-primary);
+            display: grid;
+            grid-template-columns: 74px 1fr;
+            gap: 8px;
         }
 
         .tasting-note-item strong {
             color: var(--brand-red);
-            display: inline-block;
-            min-width: 60px;
+            font-weight: 800;
         }
 
-        /* Footer Responsive */
+        /* Favorites Modal List */
+        .fav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .fav-item-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-color);
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .fav-item-row:hover {
+            border-color: var(--brand-red);
+        }
+
+        .fav-item-thumb {
+            width: 48px;
+            height: 58px;
+            background: #ffffff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .fav-item-thumb img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .fav-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .fav-item-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 3px 0;
+        }
+
+        .fav-item-price {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--brand-red);
+        }
+
+        .fav-remove-btn {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .fav-remove-btn:hover {
+            background: var(--brand-red);
+            border-color: var(--brand-red);
+            color: #ffffff;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 22px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--text-primary);
+            color: #ffffff;
+            border: none;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 95;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .back-to-top.visible {
+            display: flex;
+        }
+
+        .back-to-top:hover {
+            background: var(--brand-red);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
         footer {
             background-color: #ffffff;
             border-top: 1px solid var(--border-color);
-            padding: 20px 16px;
+            padding: 24px 16px;
             text-align: center;
             font-size: 0.72rem;
-            color: #4b5563;
-            line-height: 1.5;
+            color: var(--text-secondary);
+            line-height: 1.55;
             margin-top: auto;
         }
 
-        @media (max-width: 480px) {
+        .footer-disclaimer {
+            margin-top: 8px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 540px) {
             .company-sub {
                 display: none;
             }
+            .hero-banner {
+                padding: 18px 16px;
+            }
             .main-title {
-                font-size: 1.35rem;
+                font-size: 1.38rem;
             }
             .view-nav-btn {
-                font-size: 0.82rem;
+                font-size: 0.78rem;
+                padding: 11px 4px;
+                gap: 4px;
+            }
+            .nav-badge {
+                display: none;
+            }
+            .tasting-note-item {
+                grid-template-columns: 64px 1fr;
+            }
+            .fav-label-text {
+                display: none;
             }
         }
     </style>
@@ -661,92 +1313,209 @@
 
     <header>
         <div class="header-left">
-            <img src="logo/logo.png" alt="Seapower Logo" class="company-logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 160 48\'><rect width=\'160\' height=\'48\' rx=\'6\' fill=\'%23C8102E\'/><text x=\'80\' y=\'30\' fill=\'%23ffffff\' font-family=\'Arial\' font-size=\'16\' font-weight=\'bold\' text-anchor=\'middle\'>SEAPOWER</text></svg>';">
+            <img src="logo/logo.png" alt="Seapower Logo" class="company-logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 160 48\'><rect width=\'160\' height=\'48\' rx=\'6\' fill=\'%23b8122b\'/><text x=\'80\' y=\'30\' fill=\'%23ffffff\' font-family=\'Arial\' font-size=\'16\' font-weight=\'bold\' text-anchor=\'middle\'>SEAPOWER</text></svg>';">
             <span class="company-sub">Seapower Trading Co., Ltd. 凱權貿易有限公司</span>
         </div>
         <div class="header-actions">
+            <button class="fav-header-btn" id="favHeaderBtn" onclick="openFavModal()" aria-label="My Tasting List">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span class="fav-label-text" id="favHeaderLabel">Tasting List</span>
+                <span class="fav-count-pill" id="favCountPill">0</span>
+            </button>
             <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">繁體中文</button>
         </div>
     </header>
 
-    <!-- Main Navigation Tabs (Controlled by JS for language) -->
-    <div class="view-nav">
-        <button class="view-nav-btn active" id="btnViewProducts" onclick="switchView('products')">Tasting Selection</button>
-        <button class="view-nav-btn promo-nav-btn" id="btnViewPromo" onclick="switchView('promo')">Special Offers</button>
-        <button class="view-nav-btn" id="btnViewBrands" onclick="switchView('brands')">Brand Introductions</button>
-    </div>
+    <!-- Main Navigation Tabs -->
+    <nav class="view-nav" aria-label="Primary Navigation">
+        <div class="view-nav-inner">
+            <button class="view-nav-btn active" id="btnViewProducts" onclick="switchView('products')">
+                <span id="navTextProducts">Tasting Selection</span>
+                <span class="nav-badge" id="navCountProducts">20</span>
+            </button>
+            <button class="view-nav-btn promo-nav-btn" id="btnViewPromo" onclick="switchView('promo')">
+                <span id="navTextPromo">Special Offers</span>
+                <span class="nav-badge" id="navCountPromo">16</span>
+            </button>
+            <button class="view-nav-btn" id="btnViewBrands" onclick="switchView('brands')">
+                <span id="navTextBrands">Brand Introductions</span>
+                <span class="nav-badge" id="navCountBrands">19</span>
+            </button>
+        </div>
+    </nav>
 
     <!-- Products View Container -->
     <div class="container" id="productsView">
-        <div class="page-title-section">
-            <h1 class="main-title">Whisky Shine 2026</h1>
-        </div>
+        <section class="hero-banner">
+            <div class="hero-text">
+                <span class="hero-eyebrow" id="productsEyebrow">SEAPOWER CURATED SHOWCASE</span>
+                <h1 class="main-title" id="productsTitle">Whisky Shine 2026</h1>
+                <p class="hero-desc" id="productsSubtitle">Explore rare single malts and iconic blends from Scotland, Japan, and Taiwan. Tap any bottle for full tasting notes.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat-pill">
+                    <span class="hero-stat-num" id="statRegularCount">20</span>
+                    <span class="hero-stat-label" id="statRegularLabel">Expressions</span>
+                </div>
+                <div class="hero-stat-pill">
+                    <span class="hero-stat-num">15ml</span>
+                    <span class="hero-stat-label" id="statPourLabel">Tasting Pour</span>
+                </div>
+            </div>
+        </section>
 
         <div class="controls">
-            <div class="search-wrapper">
-                <input type="text" id="searchInput" class="search-bar" placeholder="Search whisky name, code, flavor tags..." oninput="handleSearchInput()">
-                <button class="clear-btn" id="clearProductSearch" onclick="clearInput()">&times;</button>
+            <div class="search-row">
+                <div class="search-wrapper">
+                    <span class="search-icon">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </span>
+                    <input type="text" id="searchInput" class="search-bar" placeholder="Search whisky name, code, flavor tags..." oninput="handleSearchInput()">
+                    <button class="clear-btn" id="clearProductSearch" onclick="clearInput()" aria-label="Clear search">&times;</button>
+                </div>
+                <select id="productSort" class="sort-select" onchange="renderGrid()" aria-label="Sort whiskies">
+                    <option value="default">Sort: Featured</option>
+                    <option value="glass-asc">Glass Price: Low → High</option>
+                    <option value="glass-desc">Glass Price: High → Low</option>
+                    <option value="bottle-asc">Bottle Value: Low → High</option>
+                    <option value="bottle-desc">Bottle Value: High → Low</option>
+                </select>
             </div>
-            <div class="category-tabs" id="categoryTabs"></div>
+            <div class="tabs-row">
+                <div class="category-tabs" id="categoryTabs"></div>
+            </div>
         </div>
 
+        <div class="results-meta" id="productsMeta"></div>
         <div class="whisky-grid" id="whiskyGrid"></div>
     </div>
 
-    <!-- Special Offers (活動優惠推介區) View Container -->
+    <!-- Special Offers View Container -->
     <div class="container" id="promoView" style="display: none;">
-        <div class="page-title-section">
-            <h1 class="main-title" id="promoTitle" style="color: #b45309;">Special Offers</h1>
-        </div>
-
-        <div class="promo-banner-note" id="promoBannerNote">
-            <span>★</span>
-            <span>Event Exclusive Bottle Offers — Enjoy special by-the-bottle prices alongside MOP10 tasting pours!</span>
-        </div>
+        <section class="hero-banner promo-hero">
+            <div class="hero-text">
+                <span class="hero-eyebrow" id="promoEyebrow">★ EVENT EXCLUSIVE OFFERS</span>
+                <h1 class="main-title" id="promoTitle">Special Offers</h1>
+                <p class="hero-desc" id="promoBannerNote">Enjoy special event-only full bottle prices alongside MOP10 tasting pours!</p>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat-pill">
+                    <span class="hero-stat-num">MOP10</span>
+                    <span class="hero-stat-label" id="statPromoGlassLabel">Per 15ml Glass</span>
+                </div>
+                <div class="hero-stat-pill">
+                    <span class="hero-stat-num" id="statPromoCount">16</span>
+                    <span class="hero-stat-label" id="statPromoLabel">Promo Bottles</span>
+                </div>
+            </div>
+        </section>
 
         <div class="controls">
-            <div class="search-wrapper">
-                <input type="text" id="promoSearchInput" class="search-bar" placeholder="Search special offer whiskies..." oninput="handlePromoSearchInput()">
-                <button class="clear-btn" id="clearPromoSearch" onclick="clearPromoInput()">&times;</button>
+            <div class="search-row">
+                <div class="search-wrapper">
+                    <span class="search-icon">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </span>
+                    <input type="text" id="promoSearchInput" class="search-bar" placeholder="Search special offer whiskies..." oninput="handlePromoSearchInput()">
+                    <button class="clear-btn" id="clearPromoSearch" onclick="clearPromoInput()" aria-label="Clear search">&times;</button>
+                </div>
+                <select id="promoSort" class="sort-select" onchange="renderPromoGrid()" aria-label="Sort promo whiskies">
+                    <option value="default">Sort: Featured</option>
+                    <option value="promo-asc">Promo Price: Low → High</option>
+                    <option value="promo-desc">Promo Price: High → Low</option>
+                    <option value="discount-desc">Biggest Discount</option>
+                </select>
             </div>
-            <div class="category-tabs" id="promoCategoryTabs"></div>
+            <div class="tabs-row">
+                <div class="category-tabs promo-tabs" id="promoCategoryTabs"></div>
+            </div>
         </div>
 
+        <div class="results-meta" id="promoMeta"></div>
         <div class="whisky-grid" id="promoGrid"></div>
     </div>
 
     <!-- Brands View Container -->
     <div class="container" id="brandsView" style="display: none;">
-        <div class="page-title-section">
-            <h1 class="main-title" id="brandsTitle">Brand Introductions</h1>
-        </div>
+        <section class="hero-banner brands-hero">
+            <div class="hero-text">
+                <span class="hero-eyebrow" id="brandsEyebrow">DISTILLERIES & HERITAGE</span>
+                <h1 class="main-title" id="brandsTitle">Brand Introductions</h1>
+                <p class="hero-desc" id="brandsSubtitle">Discover the stories, craftsmanship, and origins behind every distillery featured at Whisky Shine 2026.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat-pill">
+                    <span class="hero-stat-num" id="statBrandCount">19</span>
+                    <span class="hero-stat-label" id="statBrandLabel">Brands</span>
+                </div>
+                <div class="hero-stat-pill">
+                    <span class="hero-stat-num">5</span>
+                    <span class="hero-stat-label" id="statRegionLabel">Regions</span>
+                </div>
+            </div>
+        </section>
 
         <div class="controls">
-            <div class="category-tabs" id="brandCategoryTabs"></div>
+            <div class="search-row">
+                <div class="search-wrapper">
+                    <span class="search-icon">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </span>
+                    <input type="text" id="brandSearchInput" class="search-bar" placeholder="Search distillery or brand name..." oninput="renderBrands()">
+                    <button class="clear-btn" id="clearBrandSearch" onclick="clearBrandInput()" aria-label="Clear search">&times;</button>
+                </div>
+            </div>
+            <div class="tabs-row">
+                <div class="category-tabs" id="brandCategoryTabs"></div>
+            </div>
         </div>
 
+        <div class="results-meta" id="brandsMeta"></div>
         <div class="brand-grid" id="brandGrid"></div>
     </div>
 
-    <!-- Modal Details -->
-    <div class="modal" id="detailModal" onclick="closeModalOnOverlay(event)">
+    <!-- Product Detail Modal -->
+    <div class="modal" id="detailModal" onclick="closeModalOnOverlay(event)" role="dialog" aria-modal="true">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div class="modal-top-actions">
+                <button class="modal-fav-btn" id="modalFavBtn" onclick="toggleCurrentModalFav()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span id="modalFavText">Save</span>
+                </button>
+                <button class="close-btn" onclick="closeModal()" aria-label="Close modal">&times;</button>
+            </div>
             
             <div class="modal-product-shot" id="modalImgContainer">
                 <img id="modalImg" src="" alt="Product Shot">
             </div>
 
-            <div id="modalPromoBadge"></div>
-            <h2 id="modalTitle" style="color: var(--brand-red); margin: 0 0 4px 0; font-size: 1.15rem;"></h2>
-            <p id="modalSubtitle" style="color: var(--text-secondary); margin: 0 0 10px 0; font-size: 0.82rem;"></p>
+            <div class="modal-meta-row" id="modalMetaRow"></div>
+            <h2 id="modalTitle" style="font-family: var(--serif); color: var(--text-primary); margin: 0 0 4px 0; font-size: 1.22rem; line-height: 1.3;"></h2>
+            <p id="modalSubtitle" style="color: var(--text-muted); margin: 0 0 12px 0; font-size: 0.84rem;"></p>
             
             <div id="modalPrices" class="price-badge-container"></div>
+            <div id="modalTags" class="tags" style="margin: 10px 0 14px;"></div>
 
-            <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 12px 0;">
-            <div id="modalNotes"></div>
+            <div id="modalNotes" class="tasting-notes-box"></div>
         </div>
     </div>
+
+    <!-- My Tasting List (Favorites) Modal -->
+    <div class="modal" id="favModal" onclick="closeFavModalOnOverlay(event)" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-top-actions">
+                <button class="close-btn" onclick="closeFavModal()" aria-label="Close tasting list">&times;</button>
+            </div>
+            <h2 id="favModalTitle" style="font-family: var(--serif); color: var(--brand-red); margin: 0 0 4px 0; font-size: 1.25rem;">My Tasting List</h2>
+            <p id="favModalSub" style="color: var(--text-secondary); margin: 0 0 12px 0; font-size: 0.82rem;">Bookmark whiskies you want to taste or purchase at the event.</p>
+            <div id="favListContainer" class="fav-list"></div>
+        </div>
+    </div>
+
+    <!-- Floating Back to Top -->
+    <button class="back-to-top" id="backToTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
 
     <footer>
         <div class="footer-warning">
@@ -775,8 +1544,8 @@
                 name_zh: "亞伯樂 (Aberlour)",
                 region_en: "Speyside, Scotland",
                 region_zh: "蘇格蘭斯佩賽",
-                desc_zh: "Aberlour 源自蘇格蘭斯佩賽，以世代傳承的釀造工藝與對橡木桶的細膩運用見稱。從雙桶熟成系列，到以原桶強度裝瓶的 A’bunadh，品牌探索美國橡木與雪莉桶賦予酒液的不同層次，展現濃郁果香、香料與細緻口感交織的單一麥芽風格。",
-                desc_en: "Rooted in Scotland’s Speyside region, Aberlour is known for generations of whisky-making expertise and a meticulous approach to cask maturation. From its double-cask matured range to the cask-strength A’bunadh, the distillery explores the layers imparted by American oak and sherry casks, creating single malts that bring together rich fruit, spice and a refined texture."
+                desc_zh: "創立於 1879 年的亞伯樂（Aberlour）坐落於蘇格蘭斯佩賽核心地帶，承襲創辦人 James Fleming「實幹勝於空言」的釀造精神。酒廠以精湛的雙桶熟成工藝見稱，將酒液分別陳釀於傳統美國橡木桶與西班牙 Oloroso 雪莉桶中再行調和；旗下的原桶強度代表作 A’bunadh 更展現純粹豐厚的雪莉果乾與辛香層次，締造圓潤深邃的斯佩賽單一麥芽典範。",
+                desc_en: "Founded in 1879 by James Fleming in the heart of Speyside, Aberlour is celebrated for its mastery of double cask maturation. By aging spirit separately in traditional American oak and Spanish Oloroso sherry butts before marrying them—alongside its iconic cask-strength A’bunadh—Aberlour crafts single malts renowned for generous orchard fruit, warm spice, and velvety depth."
             },
             {
                 id: "Caperdonich",
@@ -786,8 +1555,8 @@
                 name_zh: "凱普多尼 (Caperdonich)",
                 region_en: "Speyside, Scotland",
                 region_zh: "蘇格蘭斯佩賽",
-                desc_zh: "Caperdonich 是蘇格蘭斯佩賽一座已消逝的酒廠，於 2002 年停止蒸餾，並於 2011 年拆卸。如今，其風格透過珍藏原酒及 Secret Speyside 系列延續。系列同時呈現泥煤與無泥煤兩種面貌，讓品飲者探索同一酒廠的不同個性，品味這段無法重現的釀造歷史。",
-                desc_en: "Caperdonich is a vanished Speyside distillery that distilled its final single malt in 2002 and was dismantled in 2011. Its legacy lives on through remaining stocks, including releases in the Secret Speyside collection. With both peated and unpeated expressions, the range offers an opportunity to explore contrasting sides of the same distillery and a chapter of Scotch whisky history."
+                desc_zh: "凱普多尼（Caperdonich）始建於 1898 年，曾坐落於斯佩賽羅塞斯（Rothes），是蘇格蘭極具傳奇色彩的已消逝酒廠。酒廠於 2002 年停止蒸餾並於 2011 年拆除，僅存的珍稀原酒現透過 Secret Speyside 典藏系列問世。其少見地同時擁有泥煤與無泥煤兩種風格，讓威士忌藏家得以一窺這座失落酒廠無可複製的歷史風華。",
+                desc_en: "Built in 1898 in Rothes, Caperdonich is one of Speyside’s most storied vanished distilleries. Silent since 2002 and dismantled in 2011, its finite remaining casks are preserved through the Secret Speyside collection. Uniquely bottled in both peated and unpeated expressions, Caperdonich offers collectors a rare glimpse into an irreplaceable chapter of Scotch whisky heritage."
             },
             {
                 id: "Glen Grant",
@@ -797,8 +1566,8 @@
                 name_zh: "格蘭冠 (Glen Grant)",
                 region_en: "Speyside, Scotland",
                 region_zh: "蘇格蘭斯佩賽",
-                desc_zh: "來自蘇格蘭斯佩賽的 Glen Grant，將自然資源與蒸餾巧思融為一體。酒廠以高挑纖細的蒸餾器與淨化裝置塑造細緻酒液，再透過精心挑選的橡木桶熟成，展現對原料、工藝與時間的講究，呈現優雅而富層次的單一麥芽威士忌風格。",
-                desc_en: "Glen Grant brings together natural resources and ingenuity in distillation to craft single malt Scotch whisky in Speyside. Tall, slender stills fitted with purifiers help shape a delicate spirit. Maturation in carefully selected casks reflects the distillery’s attention to ingredients, craftsmanship and time, revealing an elegant, layered style."
+                desc_zh: "格蘭冠（Glen Grant）於 1840 年創立於蘇格蘭斯佩賽羅塞斯，由傳奇先驅「少校」James Grant 首創高挑纖細的蒸餾器與獨特淨化裝置，只擷取最純淨細緻的酒心。歷經精選波本與雪莉橡木桶長年熟成，格蘭冠展現明亮清澈、果香馥郁且絲滑優雅的斯佩賽經典風格，屢獲國際威士忌大獎肯定。",
+                desc_en: "Established in Rothes in 1840, Glen Grant was pioneered by visionary James ‘The Major’ Grant, who introduced tall, slender stills fitted with bespoke purifiers to capture only the purest, most delicate spirit. Aged patiently in hand-selected bourbon and sherry casks, Glen Grant is revered worldwide for its bright, orchard-fruited elegance and refined finish."
             },
             {
                 id: "Nikka",
@@ -808,8 +1577,8 @@
                 name_zh: "日果 (Nikka)",
                 region_en: "Japan",
                 region_zh: "日本",
-                desc_zh: "Nikka 由竹鶴政孝於 1934 年創立，源於他赴蘇格蘭學習威士忌釀造後，在日本實現理想的決心。品牌結合不同個性的麥芽與穀物威士忌，透過細膩調和及再入桶融合工藝，探索濃郁口感與和諧層次之間的平衡。",
-                desc_en: "Founded by Masataka Taketsuru in 1934, Nikka grew from his determination to bring the art of whisky-making he studied in Scotland to Japan. Combining malt and grain whiskies of contrasting character, the brand explores the balance between richness and harmony through meticulous blending and the art of marrying whiskies in cask."
+                desc_zh: "日果威士忌（Nikka Whisky）由「日本威士忌之父」竹鶴政孝於 1934 年創立，源自他遠赴蘇格蘭深造後，決心在日本釀造正統威士忌的畢生信念。品牌坐擁余市、宮城峽兩座風格迥異的酒廠及經典科菲（Coffey）穀物蒸餾器，透過細膩調和與再入桶融合（Marrying）工藝，展現濃厚飽滿與和諧層次兼具的日式匠心。",
+                desc_en: "Founded in 1934 by Masataka Taketsuru—the Father of Japanese Whisky—Nikka embodies his lifelong dedication to bringing authentic Scottish whisky-making craft to Japan. Drawing upon the contrasting single malts of Yoichi and Miyagikyo alongside traditional Coffey grain stills, Nikka achieves remarkable richness and harmony through precise blending and cask marrying."
             },
             {
                 id: "Taketsuru",
@@ -819,8 +1588,8 @@
                 name_zh: "竹鶴 (Taketsuru)",
                 region_en: "Japan",
                 region_zh: "日本",
-                desc_zh: "Taketsuru 以 Nikka 創辦人竹鶴政孝之名命名，承載他對理想威士忌的追求。系列融合余市麥芽的厚實力量與宮城峽麥芽的細緻優雅，透過精準調和，讓兩種鮮明個性達致和諧，呈現調和麥芽威士忌的平衡與層次。",
-                desc_en: "Named in honour of Nikka’s founder, Masataka Taketsuru, this blended malt whisky carries forward his pursuit of the ideal whisky. It brings together the robust character of Yoichi malt and the delicate elegance of Miyagikyo malt, balancing two distinctive personalities through precise blending to express harmony and complexity."
+                desc_zh: "竹鶴（Taketsuru）以 Nikka 創辦人竹鶴政孝之名致敬，象徵品牌對理想調和麥芽威士忌的極致追求。酒液巧妙融合余市酒廠的剛勁泥煤與宮城峽酒廠的柔美花果，透過首席調酒師精準的比例拿捏，令兩種鮮明個性相輔相成，呈現圓潤細膩且富深度的純麥威士忌風範。",
+                desc_en: "Named in tribute to Nikka founder Masataka Taketsuru, Taketsuru Pure Malt represents the pinnacle of the house’s blended malt artistry. It seamlessly unites the bold, smoky power of Yoichi malt with the delicate floral fruitiness of Miyagikyo, striking an exquisite balance of complexity, smoothness, and depth."
             },
             {
                 id: "Yoichi",
@@ -830,8 +1599,8 @@
                 name_zh: "余市 (Yoichi)",
                 region_en: "Hokkaido, Japan",
                 region_zh: "日本北海道",
-                desc_zh: "余市酒廠於 1934 年在北海道創立，是 Nikka 威士忌的發源地。創辦人竹鶴政孝選址於此，看中其與蘇格蘭相近的自然環境。酒廠延續傳統煤火直熱蒸餾，塑造酒體厚實、個性強勁的單一麥芽威士忌，展現鮮明泥煤與煙燻氣息。",
-                desc_en: "Established in Hokkaido in 1934, Yoichi is the birthplace of Nikka Whisky. Founder Masataka Taketsuru chose the location for natural conditions that reminded him of Scotland. Traditional direct coal-fired distillation continues to shape its bold, full-bodied single malts, known for their distinctive peaty and smoky character."
+                desc_zh: "余市蒸餾所創立於 1934 年，坐落於北海道臨海小鎮，是 Nikka 威士忌的發源地。竹鶴政孝因當地冷冽氣候、豐沛泥煤與濕潤海風酷似蘇格蘭而選址於此。酒廠至今堅持極為罕見的傳統煤炭直火蒸餾，孕育出酒體厚實、帶有微鹹海風與醇厚煙燻泥煤氣息的單一麥芽佳釀。",
+                desc_en: "Established in 1934 on the cool northern coast of Hokkaido, Yoichi is the birthplace of Nikka Whisky. Chosen by Masataka Taketsuru for a climate and coastal setting reminiscent of Scotland, the distillery still preserves traditional direct coal-fired pot still distillation—yielding bold, full-bodied single malts with gentle sea brine and rich peaty smoke."
             },
             {
                 id: "Miyagikyo",
@@ -841,8 +1610,8 @@
                 name_zh: "宮城峽 (Miyagikyo)",
                 region_en: "Sendai, Japan",
                 region_zh: "日本仙台",
-                desc_zh: "宮城峽酒廠於 1969 年創立，坐落於仙台以西、森林與清流環抱的山谷之中。為釀造有別於余市的優雅風格，酒廠採用蒸汽間接加熱，配合特殊形制的蒸餾器，塑造柔和細緻的酒液，展現花香與果香交織的單一麥芽風格。",
-                desc_en: "Established in 1969, Miyagikyo sits in a forested valley west of Sendai, surrounded by clear streams. Designed to create an elegant contrast to Yoichi, the distillery uses indirect steam heating and distinctively shaped stills to produce a softer, more delicate spirit, revealing a graceful single malt style with floral and fruity notes."
+                desc_zh: "宮城峽蒸餾所於 1969 年建於仙台以西、清溪與綠林環抱的幽靜山谷之中，旨在與陽剛的余市形成鮮明對比。酒廠採用溫和的間接蒸汽加熱與大型膨頸蒸餾器，緩慢蒸餾出輕盈純淨的新酒，熟成後綻放優雅花香、熟成果園水果與絲滑麥芽甜韻。",
+                desc_en: "Founded in 1969 in a lush, mist-shrouded valley west of Sendai surrounded by two clear mountain rivers, Miyagikyo was built as an elegant counterpart to Yoichi. Using gentle indirect steam heating and bulged-neck pot stills, the distillery produces soft, graceful single malts defined by refined floral notes and luscious orchard fruit."
             },
             {
                 id: "Hibiki",
@@ -852,8 +1621,8 @@
                 name_zh: "響 (Hibiki)",
                 region_en: "Japan",
                 region_zh: "日本",
-                desc_zh: "響於 1989 年面世，以精緻調和藝術詮釋日本自然與人文之間的和諧。品牌匯聚山崎、白州及知多三座酒廠的原酒，透過細膩選配，呈現優雅而富層次的風格。瓶身的二十四個切面呼應日本二十四節氣，將四季流轉與日本美學融入品飲體驗。",
-                desc_en: "Launched in 1989, Hibiki celebrates harmony between Japanese nature and craftsmanship through the art of blending. Bringing together whiskies from the Yamazaki, Hakushu and Chita distilleries, it expresses an elegant and richly layered character. Its distinctive 24-faceted bottle reflects Japan’s 24 seasonal divisions, connecting the changing seasons with Japanese design."
+                desc_zh: "響（Hibiki）於 1989 年為慶祝三得利創立 90 週年而誕生，以「與自然共鳴」為核心哲學。品牌匯聚山崎、白州及知多三座酒廠各具個性的麥芽與穀物原酒，結合包括珍貴日本水楢桶在內的多元橡木桶熟成，譜寫出細膩透亮的和諧樂章；標誌性的 24 切面酒瓶更象徵日本二十四節氣的四季流轉。",
+                desc_en: "Created in 1989 to celebrate Suntory’s 90th anniversary, Hibiki embodies the harmony of Japanese nature and craftsmanship. Masterfully blending malt and grain whiskies from Yamazaki, Hakushu, and Chita—including spirit matured in rare Japanese Mizunara oak—its luminous balance is housed in a signature 24-faceted bottle inspired by Japan’s 24 seasonal divisions."
             },
             {
                 id: "Hakushu",
@@ -863,8 +1632,8 @@
                 name_zh: "白州 (The Hakushu)",
                 region_en: "Yamanashi, Japan",
                 region_zh: "日本山梨縣",
-                desc_zh: "白州誕生於日本南阿爾卑斯山麓的森林酒廠，酒廠於 1973 年建立，以豐富自然環境與清澈軟水為釀造根本。多樣化蒸餾器與橡木桶孕育清新而富層次的單一麥芽威士忌，草本氣息與柔和煙燻相映，展現鮮明的森林風格。",
-                desc_en: "Hakushu originates from a forest distillery established in 1973 at the foothills of Japan’s Southern Alps. Its natural surroundings and clear, soft water lie at the heart of its whisky-making. A diverse range of stills and casks helps create fresh, layered single malts whose herbal notes and gentle smokiness evoke their forest home."
+                desc_zh: "白州蒸餾所創立於 1973 年，隱身於山梨縣南阿爾卑斯山甲斐駒岳山麓的茂密森林之中，享有「森林蒸餾所」美譽。酒廠取用經花崗岩層層過濾的清澈軟水，結合多款不同形狀的蒸餾器與橡木桶熟成，釀造出清新草本、翠綠果香與淡雅煙燻交織的單一麥芽威士忌。",
+                desc_en: "Nestled deep within the mountain forests of Mount Kaikomagatake in Japan’s Southern Alps since 1973, The Hakushu is celebrated as Suntory’s ‘Forest Distillery.’ Crafted with exceptionally soft granite-filtered mountain spring water and diverse pot stills, its single malts deliver crisp green fruit, vibrant herbal freshness, and a whisper of gentle smoke."
             },
             {
                 id: "Kavalan",
@@ -874,8 +1643,8 @@
                 name_zh: "噶瑪蘭 (Kavalan)",
                 region_en: "Yilan, Taiwan",
                 region_zh: "台灣宜蘭",
-                desc_zh: "來自台灣宜蘭的噶瑪蘭，自 2005 年起開拓台灣單一麥芽威士忌的釀造之路。品牌善用亞熱帶溫暖潮濕的氣候，讓酒液與橡木桶充分互動，孕育鮮明的熱帶水果風格。結合宜蘭水源與多元桶型，噶瑪蘭將台灣風土轉化為層次豐富的威士忌。",
-                desc_en: "Based in Yilan, Taiwan, Kavalan has been pioneering Taiwanese single malt whisky since 2005. The distillery embraces the island’s warm, humid subtropical climate, encouraging an expressive interaction between spirit and cask that helps shape its tropical fruit character. Combining Yilan’s water with diverse cask styles, Kavalan transforms its local environment into richly layered whisky."
+                desc_zh: "噶瑪蘭威士忌（Kavalan）於 2005 年在台灣宜蘭創立，開創台灣單一麥芽威士忌享譽國際的新篇章。酒廠引取雪山山脈純淨甘甜的水源，並善用宜蘭溫暖濕潤的亞熱帶氣候加速酒液與橡木桶的深度熟成，配合多元雪莉桶與葡萄酒桶工藝，孕育出奔放迷人的熱帶果香與豐厚層次。",
+                desc_en: "Pioneering Taiwanese single malt whisky in Yilan since 2005, Kavalan draws pure meltwater from Snow Mountain and harnesses Taiwan’s warm, humid subtropical climate to accelerate spirit-to-wood interaction. Through bold cask craftsmanship spanning Oloroso sherry and shaved-toasted-recharred wine barriques, Kavalan delivers opulent tropical fruit and award-winning richness."
             },
             {
                 id: "Ballantine",
@@ -896,8 +1665,8 @@
                 name_zh: "班瑞克 (Benriach)",
                 region_en: "Speyside, Scotland",
                 region_zh: "蘇格蘭斯佩賽",
-                desc_zh: "Benriach 於 1898 年創立於蘇格蘭斯佩賽，以勇於探索風味的精神見稱。酒廠結合多元原酒風格與來自世界各地的橡木桶，創作層次豐富的單一麥芽威士忌。從無泥煤到煙燻系列，品牌展現果香、甜美與煙燻風味之間的多樣變化。",
-                desc_en: "Founded in Speyside in 1898, Benriach is known for its adventurous approach to flavour. The distillery combines diverse spirit styles with an eclectic selection of casks sourced from around the world. From unpeated expressions to smoky styles, its single malts explore a richly layered spectrum of fruit, sweetness and smoke."
+                desc_zh: "創立於 1898 年的班瑞克（Benriach）坐落於蘇格蘭斯佩賽，是區內極少數同時釀造經典無泥煤、高地泥煤及三次蒸餾三種原酒風格的酒廠。在首席調酒師 Rachel Barrie 帶領下，酒廠匯聚世界各地精選橡木桶進行三桶熟成，展現果香、蜂蜜甜韻與芳香煙燻的多元風味光譜。",
+                desc_en: "Founded in 1898 in Speyside, Benriach is renowned for its adventurous spirit, distilling three distinct styles—classic unpeated, Highland peated, and triple distilled. Guided by Master Blender Rachel Barrie, its eclectic casks sourced from around the globe create richly layered single malts spanning orchard fruit, honeyed sweetness, and aromatic smoke."
             },
             {
                 id: "Chivas",
@@ -918,8 +1687,8 @@
                 name_zh: "克拉比 (Crabbie’s)",
                 region_en: "Highlands, Scotland",
                 region_zh: "蘇格蘭高地",
-                desc_zh: "Crabbie’s 將探索精神融入蘇格蘭威士忌，以靈活多元的品飲方式展現單一麥芽的另一面。其 Yardhead 於蘇格蘭高地蒸餾，並完全以波本桶熟成，帶來餅乾、香草、柑橘、甜蘋果與焦糖氣息，呈現親切而富個性的風格，亦為長飲及雞尾酒帶來更多可能。",
-                desc_en: "Crabbie’s brings an adventurous approach to Scotch whisky, exploring a versatile side of single malt. Distilled in the Scottish Highlands and matured exclusively in ex-bourbon casks, Yardhead offers notes of biscuit, vanilla, citrus, sweet apple and caramel. Approachable and full of character, it also opens up possibilities for long drinks and whisky cocktails."
+                desc_zh: "克拉比（Crabbie’s）源自 1801 年蘇格蘭愛丁堡，承襲創辦人 John Crabbie 勇於創新的釀酒與選酒精神。旗下 Yardhead 單一麥芽威士忌於蘇格蘭高地蒸餾，全程於美國波本桶熟成，散發餅乾、香草、柑橘、甜蘋果與焦糖氣息，純飲順口親切，亦是調製現代威士忌調酒的理想之選。",
+                desc_en: "Tracing its heritage to Edinburgh pioneer John Crabbie in 1801, Crabbie’s brings a fresh, versatile perspective to Scotch whisky. Its Yardhead Highland single malt is matured exclusively in ex-bourbon casks, showcasing approachable notes of biscuit, vanilla, citrus, sweet apple, and caramel—equally enjoyable neat or in contemporary serves."
             },
             {
                 id: "Glenglassaugh",
@@ -929,8 +1698,8 @@
                 name_zh: "格蘭格拉索 (Glenglassaugh)",
                 region_en: "Highlands, Scotland",
                 region_zh: "蘇格蘭高地",
-                desc_zh: "Glenglassaugh 坐落於蘇格蘭 Sandend 海灣沿岸，將土地與海洋的風貌融入單一麥芽威士忌。品牌以豐潤果香與海岸氣息展現鮮明個性，並透過不同桶型探索風味層次。從 12 年到泥煤風格的 Portsoy，呈現清新海風、甜美果韻與煙燻交織的多樣面貌。",
-                desc_en: "Set beside Scotland’s Sandend Bay, Glenglassaugh captures the character of land and sea in its coastal single malts. Lush fruit and maritime influences define its identity, while diverse cask styles bring additional depth. From the 12 Years Old to the richly peated Portsoy, the range explores contrasting expressions of coastal freshness, fruit and smoke."
+                desc_zh: "格蘭格拉索（Glenglassaugh）創立於 1875 年，座落於蘇格蘭東北海岸的 Sandend 海灣旁，酒液在海風與浪濤的洗禮下緩慢熟成。品牌巧妙融合豐潤熱帶及果園果香與清新海岸氣息，無論是優雅的 12 年抑或重泥煤風格的 Portsoy，皆鮮明展現陸地與海洋交織的迷人風土。",
+                desc_en: "Founded in 1875 overlooking Sandend Bay on Scotland’s northeast coast, Glenglassaugh captures the vivid interplay of land and sea. Shaped by coastal air during maturation, its Highland single malts—from the lush, fruit-forward 12 Year Old to the richly peated Portsoy—unite ripe orchard fruit with unmistakable maritime character."
             },
             {
                 id: "Glenallachie",
@@ -940,8 +1709,8 @@
                 name_zh: "艾樂奇 (GlenAllachie)",
                 region_en: "Speyside, Scotland",
                 region_zh: "蘇格蘭斯佩賽",
-                desc_zh: "GlenAllachie 來自蘇格蘭斯佩賽，以耐心、精準與對橡木桶管理的重視塑造單一麥芽威士忌。品牌由 Billy Walker 及其團隊細心監察酒液熟成，透過來自不同產地與類型的橡木桶探索風味，讓原酒與木材互相成就，呈現豐富而富層次的個性。",
-                desc_en: "Based in Speyside, GlenAllachie shapes its single malts through patience, precision and a meticulous approach to wood management. Billy Walker and his team carefully monitor maturation, exploring casks of different origins and styles. This hands-on relationship between spirit and wood creates whiskies with richness, depth and distinctive character."
+                desc_zh: "艾樂奇（The GlenAllachie）始建於 1967 年，座落於斯佩賽 Ben Rinnes 山麓。自 2017 年由業界傳奇大師 Billy Walker 帶領獨立團隊接掌後，酒廠憑藉極致嚴謹的橡木桶管理工藝蜚聲國際，靈活運用 PX、Oloroso 雪莉桶、全新橡木桶及紅酒桶熟成，打造醇厚飽滿、果香與蜂蜜層次出眾的單一麥芽威士忌。",
+                desc_en: "Established in 1967 at the foot of Ben Rinnes in Speyside, The GlenAllachie has been revitalized under veteran Master Distiller Billy Walker since 2017. Celebrated for obsessive wood management across PX and Oloroso sherry, virgin oak, and wine casks, the independent distillery crafts deeply expressive, richly textured single malts."
             },
             {
                 id: "Bushmills",
@@ -951,8 +1720,8 @@
                 name_zh: "布什米爾 (Bushmills)",
                 region_en: "Northern Ireland",
                 region_zh: "北愛爾蘭",
-                desc_zh: "Bushmills 源自愛爾蘭北岸，以世代傳承的麥芽威士忌工藝及三次蒸餾傳統見稱。品牌以銅製壺式蒸餾器釀造單一麥芽原酒，並將這份工藝融入調和系列。Original 結合單一麥芽與較輕盈的穀物威士忌，展現柔順、溫潤而易於親近的愛爾蘭威士忌風格。",
-                desc_en: "From Ireland’s north coast, Bushmills is known for generations of malt whiskey craftsmanship and a tradition of triple distillation. Its single malt spirit is crafted in copper pot stills, with that expertise also shaping its blends. Original combines single malt with lighter grain whiskey to create a smooth, warming and approachable expression of Irish whiskey."
+                desc_zh: "布什米爾（Bushmills）源自北愛爾蘭安特里姆郡海岸，早於 1608 年已獲頒皇家蒸餾許可證，是全球歷史最悠久的持牌威士忌酒廠。酒廠堅持以 100% 麥芽經銅製壺式蒸餾器進行三次蒸餾，並將這份細膩工藝融入經典調和系列，展現柔順溫潤、果香與香草平衡的愛爾蘭威士忌典範。",
+                desc_en: "Located on Northern Ireland’s north coast with a royal license to distill dating back to 1608, Bushmills is the world’s oldest licensed whiskey distillery. Renowned for triple-distilled single malt crafted in copper pot stills, its signature blends combine that rich malt heart with lighter grain whiskey for signature smoothness and warmth."
             },
             {
                 id: "The Pogues",
@@ -962,8 +1731,8 @@
                 name_zh: "桶客樂團 (The Pogues)",
                 region_en: "Ireland",
                 region_zh: "愛爾蘭",
-                desc_zh: "The Pogues 將同名樂隊的熱情與鮮明個性帶入愛爾蘭威士忌世界。品牌以充滿個性的風格探索單一麥芽與調和威士忌，兼顧層次與親切口感。其調和系列結合麥芽與穀物威士忌，展現麥芽、堅果、香料與深色水果氣息，延續樂隊不拘一格的精神。",
-                desc_en: "The Pogues brings the passion and distinctive personality of its namesake band to Irish whiskey. The brand explores both single malt and blended expressions with character and approachability. Its blended whiskey combines malt and grain spirits, offering notes of malt, nuts, spice and dark fruit that reflect the band’s spirited, unconventional identity."
+                desc_zh: "桶客樂團（The Pogues）由傳奇凱爾特龐克樂隊攜手愛爾蘭西科克（West Cork）酒廠共同打造，將樂隊熱血不羈的精神注入愛爾蘭威士忌之中。系列涵蓋三次蒸餾單一麥芽與高麥芽比例調和款，於波本橡木桶熟成，展現香濃麥芽、烤堅果、黑朱古力與溫潤辛香的鮮明個性。",
+                desc_en: "Crafted in West Cork in collaboration with the iconic Celtic punk band, The Pogues Irish Whiskey channels the group’s bold, spirited energy into triple-distilled single malt and high-malt blended expressions. Matured in bourbon oak casks, the range delivers expressive notes of toasted malt, cracked nuts, dark fruit, and warming spice."
             },
             {
                 id: "Starward",
@@ -973,51 +1742,51 @@
                 name_zh: "星世 (Starward)",
                 region_en: "Melbourne, Australia",
                 region_zh: "澳洲墨爾本",
-                desc_zh: "Starward 源自澳洲墨爾本，將當地飲食文化與澳洲葡萄酒傳統帶入威士忌世界。品牌以澳洲紅酒桶熟成建立鮮明特色，並探索不同穀物的風味可能。Two-Fold 結合小麥威士忌與單一麥芽威士忌，展現果香、香草與穀物氣息交織的親切風格。",
-                desc_en: "Born in Melbourne, Starward brings together the city’s food culture and Australia’s winemaking traditions. Known for maturation in Australian red wine barrels, the brand also explores the possibilities of different grains. Two-Fold combines wheat whisky and single malt whisky, creating an approachable expression with fruit, vanilla and cereal character."
+                desc_zh: "星世（Starward）於 2007 年誕生於澳洲墨爾本，將這座城市的飲食文化與澳洲享譽全球的釀酒傳統融為一體。酒廠選用來自澳洲產區、仍帶酒香的新鮮紅酒桶熟成，受墨爾本多變氣候影響而孕育出活潑明亮的紅果與香草氣息；代表作 Two-Fold 更巧妙結合小麥與單一麥芽威士忌，呈現果香豐盈且平易近人的當代澳洲風格。",
+                desc_en: "Founded in Melbourne in 2007, Starward bridges the city’s vibrant culinary scene with Australia’s renowned winemaking heritage. Maturing its spirits in fresh, wine-soaked Australian red wine barrels under Melbourne’s famously changeable climate, Starward crafts bright, fruit-forward whiskies—led by Two-Fold, an approachable marriage of wheat and single malt."
             }
         ];
 
         const whiskies = [
            // 1-20: Regular Items
-           { code: "SMTHEABER12QT", region: "Scotch", isPromo: false, img: "images/SMTHEABER12QT.jpg", name_en: "The Aberlour 12 Year Old Single Malt Scotch Whisky", name_zh: "亞伯樂12年單一麥芽蘇格蘭威士忌", glass: "MOP20", bottle: "MOP430", promoBottle: null, style_en: "Double cask matured in traditional oak and sherry butts, subtly balanced & fruity.", style_zh: "傳統橡木桶與雪莉桶雙桶熟成，展現細膩平衡的柑橘與紅蘋果果香。", tags_en: ["Golden Honey", "Pear", "Red Apple", "Vanilla Toffee"], tags_zh: ["金黃蜂蜜", "西洋梨", "紅蘋果", "香草太妃糖"], notes_en: { nose: "Rich notes of golden honey, fruity pears and vanilla toffee.", palate: "Smooth with tangy orange, red apple, liquorice and almond notes.", finish: "Smooth and sweet with a hint of spice." }, notes_zh: { nose: "濃郁的金黃蜂蜜、果香西洋梨與香草太妃糖氣息。", palate: "口感滑順，帶有微酸香橙、紅蘋果、甘草與杏仁風味。", finish: "滑順甘甜，伴隨一絲辛香料尾韻。" } },
-           { code: "SMTHEABER16QT", region: "Scotch", isPromo: false, img: "images/SMTHEABER16QT.png", name_en: "The Aberlour 16 Year Old Single Malt Scotch Whisky", name_zh: "亞伯樂16年單一麥芽蘇格蘭威士忌", glass: "MOP40", bottle: "MOP750", promoBottle: null, style_en: "Double cask matured with strong influence from Spanish oak Oloroso sherry butts.", style_zh: "16年雙桶熟成，深受西班牙Oloroso雪莉桶影響，果香深邃且帶有李子與葡萄乾韻味。", tags_en: ["Floral", "Raisin", "Plum", "Spicy Nuttiness"], tags_zh: ["馥郁花香", "葡萄乾", "李子", "香料堅果"], notes_en: { nose: "Rich, scented floral and sweet raisin aromas with spicy nuttiness.", palate: "Smooth full, sweet floral and spicy flavours with notes of soft plum fruitiness and gentle oakiness.", finish: "Long, warm and fruity with a little spice." }, notes_zh: { nose: "濃郁馥郁的花香與甜美葡萄乾香氣，伴隨香料堅果氣息。", palate: "飽滿滑順，交織甜美花香與辛香料，帶有柔和李子果香與溫潤橡木感。", finish: "悠長溫暖，充滿果香與些許辛香尾韻。" } },
-           { code: "SMTHEABER18QT", region: "Scotch", isPromo: false, img: "images/SMTHEABER18QT.png", name_en: "The Aberlour 18 Year Old Single Malt Scotch Whisky", name_zh: "亞伯樂18年單一麥芽蘇格蘭威士忌", glass: "MOP60", bottle: "MOP1,080", promoBottle: null, style_en: "Double sherry cask finish in Oloroso and Pedro Ximénez sherry butts, rich & intense.", style_zh: "Oloroso與PX雙雪莉桶過桶熟成，風格濃郁深邃、飽滿迷人。", tags_en: ["Orange Zest", "Plum Jam", "Apricot", "Nutmeg"], tags_zh: ["橙皮", "李子果醬", "杏桃", "肉豆蔻"], notes_en: { nose: "Rich notes of ripe fruit, orange zest, toffee buns, and plum jam.", palate: "Rich and fruity with notes of apricot, chocolate coated raisins, liquorice root, and freshly grated nutmeg.", finish: "Long and complex, with lasting sweetness." }, notes_zh: { nose: "濃郁熟果香氣，伴隨橙皮、太妃糖麵包與李子果醬氣息。", palate: "醇厚果香，帶有杏桃、巧克力葡萄乾、甘草根與現磨肉豆蔻風味。", finish: "悠長且層次繁複，甜美餘韻持久不散。" } },
-           { code: "SMTHEABERABQT", region: "Scotch", isPromo: false, img: "images/SMTHEABERABQT.png", name_en: "The Aberlour A'Bunadh Single Malt Scotch Whisky", name_zh: "亞伯樂首選原桶單一麥芽蘇格蘭威士忌", glass: "MOP50", bottle: "MOP935", promoBottle: null, style_en: "Hand-made from start to finish and bottled at cask strength, robust & sherried.", style_zh: "全程手工打造並以原桶強度裝瓶，酒體強勁濃厚，盡顯純粹雪莉風範。", tags_en: ["Praline", "Spiced Orange", "Black Cherry", "Dark Chocolate"], tags_zh: ["果仁糖", "香料香橙", "黑櫻桃", "黑巧克力"], notes_en: { nose: "Deep with spice, praline and spiced orange notes.", palate: "Full with notes of black cherries, ginger and dark chocolate.", finish: "Long and balanced with a touch of oak." }, notes_zh: { nose: "深邃辛香料、果仁糖與香料香橙氣息。", palate: "酒體飽滿，充滿黑櫻桃、生薑與黑巧克力風味。", finish: "悠長平衡，帶有一抹優雅橡木韻味。" } },
-           { code: "SWCPDN18QT", region: "Scotch", isPromo: false, img: "images/SWCPDN18QT.jpg", name_en: "Caperdonich 18 Y.O. Peated Scotch Whisky", name_zh: "凱普多尼18年泥煤單一麥芽蘇格蘭威士忌", glass: "MOP65", bottle: "MOP1,210", promoBottle: null, style_en: "Peated Speyside single malt from a vanished distillery, matured in American oak.", style_zh: "來自已消逝斯佩賽酒廠的珍稀泥煤單一麥芽威士忌，於美國橡木桶熟成。", tags_en: ["Peat Smoke", "Pear", "Apricot", "Cinnamon"], tags_zh: ["泥煤煙燻", "西洋梨", "杏桃", "肉桂"], notes_en: { nose: "Rich and fruity, with aromas of pear, apricot and sweet peat smoke.", palate: "Sweet and smooth, with flavours of toasted oak, cinnamon, ginger and rich peat smoke.", finish: "Long and warm, with lingering peat smoke." }, notes_zh: { nose: "馥郁果香，散發西洋梨、杏桃與甜美泥煤煙燻氣息。", palate: "香甜滑順，交織烘烤橡木、肉桂、生薑與濃郁泥煤煙燻風味。", finish: "悠長溫暖，泥煤煙燻餘韻綿延不散。" } },
-           { code: "SWCPDN21QT", region: "Scotch", isPromo: false, img: "images/SWCPDN21QT.jpg", name_en: "Caperdonich 21 Y.O. Peated Scotch Whisky", name_zh: "凱普多尼21年泥煤單一麥芽蘇格蘭威士忌", glass: "MOP135", bottle: "MOP2,480", promoBottle: null, style_en: "Rare 21-year-old peated single malt from the Secret Speyside collection.", style_zh: "Secret Speyside 典藏系列21年高年份泥煤單一麥芽佳釀。", tags_en: ["Campfire Smoke", "Charred Orange", "Honey", "Roasted Nuts"], tags_zh: ["營火煙燻", "炙烤橙皮", "蜂蜜", "烤堅果"], notes_en: { nose: "Rich and smoky, with notes of sweet campfire embers, charred orange peel and ripe orchard fruits.", palate: "Velvety and complex, combining sweet honey, roasted nuts, subtle spice and rich aromatic peat smoke.", finish: "Exceptionally long, warming and balanced with lingering sweet smoke." }, notes_zh: { nose: "濃郁煙燻氣息，帶有甜美營火餘燼、炙烤橙皮與熟成果園水果香氣。", palate: "如天鵝絨般絲滑繁複，融合蜂蜜、烤堅果、細膩辛香料與芳香泥煤煙燻。", finish: "極致悠長溫暖且平衡，伴隨持久的甘甜煙燻尾韻。" } },
-           { code: "SMGLENGR18QT", region: "Scotch", isPromo: false, img: "images/SMGLENGR18QT.jpg", name_en: "Glen Grant 18 Year Old Single Malt Whisky", name_zh: "格蘭冠18年單一麥芽威士忌", glass: "MOP40", bottle: "MOP710", promoBottle: null, style_en: "Award-winning elegant and mature fruity profile.", style_zh: "曾獲《威士忌聖經》最佳威士忌殊榮，優雅成熟果香。", tags_en: ["Floral", "Malty Caramel", "Raisin", "Nuts"], tags_zh: ["花香", "麥芽焦糖", "葡萄乾", "堅果"], notes_en: { nose: "Delicate floral, malty toffee, raisin aromas.", palate: "Vanilla, caramel, spiced pear, butter biscuit.", finish: "Long lasting, sweet with nutty spices." }, notes_zh: { nose: "細緻花香、麥芽太妃糖與葡萄乾香氣。", palate: "香草、焦糖、香料洋梨與奶油餅乾。", finish: "長效香甜，帶有堅果香。" } },
-           { code: "SMGLENGR21QT", region: "Scotch", isPromo: false, img: "images/SMGLENGR21QT.png", name_en: "Glen Grant 21 Year Old Single Malt Whisky", name_zh: "格蘭冠21年單一麥芽威士忌", glass: "MOP95", bottle: "MOP1,760", promoBottle: null, style_en: "Luxurious tropical fruit & creamy profile.", style_zh: "極致奢華，充分展示熟成熱帶水果與奶油風格。", tags_en: ["Peach", "Toffee", "Mango", "Crème Brûlée"], tags_zh: ["水蜜桃", "太妃糖", "芒果", "焦糖布蕾"], notes_en: { nose: "Ripe peach, toffee, raisins.", palate: "Explosive tropical fruits (mango, passion fruit) and rich cream.", finish: "Crème brûlée-like sweet lingering finish." }, notes_zh: { nose: "成熟水蜜桃、太妃糖與葡萄乾。", palate: "爆發性的熱帶水果風味（如芒果、百香果）與濃郁奶油香氣。", finish: "焦糖布蕾般的持久甜美尾韻。" } },
-           { code: "SMGLENGR801602QT-06", region: "Scotch", isPromo: false, img: "images/SMGLENGR801602QT-06.jpg", name_en: "Glen Grant Private Cask (Macau 24 Limited Edition)", name_zh: "格蘭冠2006年原桶單一麥芽威士忌80160-澳門2024特別版", glass: "MOP90", bottle: "MOP1,650", promoBottle: null, style_en: "Single Cask Strength, customized Macau exclusive edition.", style_zh: "單桶原酒（Single Cask Strength），專為澳門地區定制的限定版。", tags_en: ["Dried Fruits", "Dark Sugar", "Nuts", "Dark Chocolate"], tags_zh: ["乾果", "黑糖", "堅果", "黑巧克力"], notes_en: { nose: "Rich dried fruit, floral honey, dark sugar, old oak.", palate: "Heavy texture, nuts, candied citrus, dark chocolate, spices.", finish: "Strong and long, full of wood tannins and dried fruit sweetness." }, notes_zh: { nose: "濃郁乾果、花蜜、濃縮黑糖與老橡木香。", palate: "油脂厚重，帶有堅果、糖漬柑橘、黑巧克力與辛香料。", finish: "強烈且持久，充滿木質單寧與果乾甜感。" } },
-           { code: "SWNIKFBHL", region: "Japanese", isPromo: false, img: "images/SWNIKFBHL.jpg", name_en: "Nikka From the Barrel Whisky", name_zh: "日果Nikka From the Barrel威士忌", glass: "MOP15", bottle: "MOP300", promoBottle: null, style_en: "Cask Strength 51.4% blended whisky, intense & rich.", style_zh: "調和威士忌原酒（51.4%），高度融合麥芽與穀物威士忌強勁性格。", tags_en: ["Vanilla", "Oak", "Clove", "Caramel Apple"], tags_zh: ["香草", "橡木", "丁香辛香", "焦糖蘋果"], notes_en: { nose: "Rich oak, vanilla, dark chocolate, orange peel, clove spice.", palate: "Heavy and intense, pepper, caramelised apple, peach, winter honey.", finish: "Long lasting with slight marine, plum and vanilla oak notes." }, notes_zh: { nose: "濃郁橡木香、香草、黑巧克力、橙皮與丁香辛香。", palate: "厚重濃郁，帶有胡椒辛香、焦糖蘋果、水蜜桃與冬蜜。", finish: "持久且微帶海洋風味、梅子與香草橡木感。" } },
-           { code: "SMTAKPMQT", region: "Japanese", isPromo: false, img: "images/SMTAKPMQT.jpg", name_en: "Taketsuru Pure Malt Whisky", name_zh: "竹鶴純麥威士忌", glass: "MOP25", bottle: "MOP480", promoBottle: null, style_en: "Blended Malt combining Yoichi power & Miyagikyo elegance.", style_zh: "純麥威士忌（Blended Malt），兼具余市強勁與宮城峽柔美。", tags_en: ["Citrus", "Pear", "Peat Smoke", "Dark Chocolate"], tags_zh: ["柑橘", "西洋梨", "泥煤煙燻", "黑巧克力"], notes_en: { nose: "Fresh citrus (orange, grapefruit), pear, subtle peat.", palate: "Smooth, cereal, cardamom spice, candied fruit.", finish: "Bittersweet dark chocolate with gentle peat smoke." }, notes_zh: { nose: "鮮明柑橘（柳橙、葡萄柚）、洋梨與微弱草本/泥煤香。", palate: "圓潤細致，帶有穀物、小荳蔻辛香與糖漬水果。", finish: "苦甜黑巧克力、橡木泥煤。" } },
-           { code: "SMYOISMQT", region: "Japanese", isPromo: false, img: "images/SMYOISMQT.jpg", name_en: "Yoichi Single Malt Whisky", name_zh: "余市單一麥芽威士忌", glass: "MOP30", bottle: "MOP520", promoBottle: null, style_en: "Direct coal-fired distillation, bold, coastal & peated.", style_zh: "傳統直火煤炭蒸餾，展現強烈海風、泥煤與煙燻性格。", tags_en: ["Peat Smoke", "Sea Salt", "Nut", "Melon"], tags_zh: ["泥煤煙燻", "微咸海風", "堅果", "哈密瓜"], notes_en: { nose: "Mellow peat smoke, sea salt, citrus jam, black liquorice.", palate: "Firm and strong, peat smoke, melon, kiwi, chocolate nuts.", finish: "Silky and long, herbal notes and coastal peat lingering." }, notes_zh: { nose: "醇厚煙燻泥煤、微咸海風、糖蜜柑橘、黑甘草。", palate: "結實強勁，帶有泥煤煙燻、堅果、黑巧克力與熱帶水果。", finish: "絲滑且極長，帶有草本與泥煤餘韻。" } },
-           { code: "SMYOI10QT", region: "Japanese", isPromo: false, img: "images/SMYOI10QT.jpeg", name_en: "Yoichi 10 Year Old Single Malt Whisky", name_zh: "余市10年單一麥芽威士忌", glass: "MOP45", bottle: "MOP810", promoBottle: null, style_en: "Aged Yoichi expression, peat meets refined oak.", style_zh: "經典余市風格高年份版，泥煤與木質熟成香氣完美結合。", tags_en: ["Honey", "Lemon Peel", "Soft Peat", "Bittersweet"], tags_zh: ["奶油感", "檸檬皮", "收斂泥煤", "苦甜平衡"], notes_en: { nose: "Soft creaminess, rose petals, lemon peel, clear oak.", palate: "Sweet and rounded, restrained peat, winter spices, nuts.", finish: "Long lasting with a beautiful bittersweet balance." }, notes_zh: { nose: "柔和奶油感、黃玫瑰花瓣、檸檬皮與清香橡木。", palate: "甜美圓潤，帶有收斂的泥煤、冬季辛香料與堅果味。", finish: "悠長且呈現美妙的苦甜平衡。" } },
-           { code: "SMMIYSMQT", region: "Japanese", isPromo: false, img: "images/SMMIYSMQT.jpg", name_en: "Miyagikyo Single Malt Whisky", name_zh: "宮城峽單一麥芽威士忌", glass: "MOP25", bottle: "MOP480", promoBottle: null, style_en: "Steam heated distillation, delicate, floral & fruity.", style_zh: "蒸氣加熱蒸餾，呈現極其華麗、果香花香導向的輕柔風格。", tags_en: ["Floral", "Peach", "Pear", "Honey Malt"], tags_zh: ["優雅花香", "水蜜桃", "熟梨", "蜂蜜麥芽"], notes_en: { nose: "Elegant floral aromas, malty notes, tropical fruit.", palate: "Lively with rounded herbal spices, peach, ripe pear, honey malt.", finish: "Refreshing and long with delicate tannins." }, notes_zh: { nose: "優雅花香、麥芽香氣與熱帶水果。", palate: "活潑且具圓潤草本辛香，帶有水蜜桃、熟梨與蜂蜜麥芽。", finish: "清爽悠長，伴隨細緻單寧。" } },
-           { code: "SWHIBABW100QT", region: "Japanese", isPromo: false, img: "images/SWHIBABW100QT.jpg", name_en: "Hibiki Anniversary Blend Whisky (100th Anniversary)", name_zh: "響週年紀念調和威士忌(100週年)", glass: "-", bottle: "MOP5,830", promoBottle: null, style_en: "100th Anniversary Edition featuring high Mizunara ratio.", style_zh: "百年紀念限定版，以高比例水楢桶原酒調配，代表最高調和藝術。", tags_en: ["Mizunara Oak", "Orchid", "Pineapple", "White Chocolate"], tags_zh: ["水楢木", "蘭花", "菠蘿", "白巧克力"], notes_en: { nose: "Extremely elegant Mizunara oak, orchid, ripe pineapple.", palate: "Honey-like sweetness, peach, white chocolate, candied orange.", finish: "Elegantly long with Mizunara incense and faint spices." }, notes_zh: { nose: "透著極優雅的水楢木沈香、蘭花、熟成菠蘿與鳳梨。", palate: "蜂蜜般甜美、水蜜桃、白巧克力與糖漬橙皮。", finish: "優雅且無比綿長，帶有水楢木特殊的香氣與微微辛香。" } },
-           { code: "SWHIBIJHQT", region: "Japanese", isPromo: false, img: "images/SWHIBIJHQT.jpg", name_en: "Hibiki Japanese Harmony Whisky", name_zh: "響日本和諧威士忌", glass: "MOP40", bottle: "MOP780", promoBottle: null, style_en: "Classic Japanese Blended Whisky, harmonious & refined.", style_zh: "經典日本調和威士忌，極度的和諧、透亮與精緻。", tags_en: ["Rose", "Lychee", "Candied Orange", "Mizunara"], tags_zh: ["玫瑰", "荔枝", "糖漬橙皮", "水楢木"], notes_en: { nose: "Rose, lychee, rosemary, mature woodiness, sandalwood.", palate: "Honey sweetness, candied orange peel, white chocolate.", finish: "Subtle long finish with hints of Mizunara oak." }, notes_zh: { nose: "玫瑰、荔枝、迷迭香、熟成木香、檀香。", palate: "蜂蜜甜味、糖漬橙皮、白巧克力。", finish: "微弱日本水楢桶木質香。" } },
-           { code: "SWHAKDRQT", region: "Japanese", isPromo: false, img: "images/SWHAKDRQT.jpg", name_en: "The Hakushu Distiller's Reserve Single Malt Whisky", name_zh: "白州單一麥芽威士忌", glass: "MOP40", bottle: "MOP780", promoBottle: null, style_en: "Forest distillery whisky, fresh, green & subtly smoked.", style_zh: "「森林系威士忌」，以綠意盎然的清新感與微煙燻著稱。", tags_en: ["Peppermint", "Green Apple", "Yuzu", "Light Smoke"], tags_zh: ["薄荷", "青蘋果", "柚子", "微煙燻"], notes_en: { nose: "Peppermint, melon, cucumber, green foliage.", palate: "Yuzu, grapefruit, lemon thyme, crisp green fruits.", finish: "Clean with subtle gentle smoke." }, notes_zh: { nose: "薄荷、哈密瓜、小黃瓜。", palate: "柚子、葡萄柚、檸檬百里香。", finish: "隱約清煙燻感。" } },
-           { code: "SMKAVSOSCSQT", region: "Taiwanese", isPromo: false, img: "images/SMKAVSOSCSQT.jpg", name_en: "Kavalan Solist Oloroso Sherry Single Cask Strength Single Malt Whisky", name_zh: "噶瑪蘭經典獨奏Oloroso雪莉桶原酒單一麥芽威士忌", glass: "MOP65", bottle: "MOP1,190", promoBottle: null, style_en: "Subtropical maturation, intense & rich Sherry cask strength.", style_zh: "單桶原酒，亞熱帶熟成帶來極其濃郁爆發的雪莉桶風味。", tags_en: ["Dried Fruit", "Marzipan", "Coffee", "Cherry"], tags_zh: ["乾果", "杏仁糖", "黑咖啡", "黑櫻桃"], notes_en: { nose: "Dried fruit, nuttiness, spices, marzipan.", palate: "Rich oiliness, candied fruits, dark chocolate, fine coffee.", finish: "Long lasting with black cherry, raisins and leather." }, notes_zh: { nose: "乾果、堅果、辛香料、杏仁糖蛋白糕。", palate: "豐厚油脂感，帶有蜜餞、黑巧克力與黑咖啡的豐富層次。", finish: "長久綿延，充斥黑櫻桃、葡萄乾與皮革香。" } },
-           { code: "SMKAVSVBSCSQT", region: "Taiwanese", isPromo: false, img: "images/SMKAVSVBSCSQT.jpg", name_en: "Kavalan Solist Vinho Barrique Cask Strength Single Malt Whisky", name_zh: "噶瑪蘭經典獨奏VINHO酒桶威士忌原酒單一麥芽威士忌", glass: "MOP70", bottle: "MOP1,290", promoBottle: null, style_en: "STR wine cask treated, World's Best Single Malt winner.", style_zh: "採用重烘烤葡萄酒桶（STR），獲得多項世界威士忌冠軍。", tags_en: ["Toasted Nuts", "Vanilla", "Blackberry", "Toasted Oak"], tags_zh: ["烤堅果", "香草", "黑莓", "焦香橡木"], notes_en: { nose: "Toasted nuts, vanilla, banana, citrus, rich blackberry.", palate: "Heavy body, dark chocolate, smoked cherry, cinnamon, toasted oak.", finish: "Warm and long with fruity tannins." }, notes_zh: { nose: "烤堅果、香草、香蕉、柑橘與豐富黑莓香。", palate: "酒體厚重，帶有黑巧克力、煙燻櫻桃、肉桂與焦香橡木。", finish: "長久溫暖，充滿水果單寧與木質甜香。" } },
-           { code: "SMKAV15YOQT", region: "Taiwanese", isPromo: false, img: "images/SMKAV15YOQT.png", name_en: "Kavalan 15YO Single Malt Whisky (2025 Edition)", name_zh: "噶瑪蘭15年單一麥芽威士忌(2025版)", glass: "MOP70", bottle: "MOP1,300", promoBottle: null, style_en: "High age subtropical single malt, ultimate rounded complexity.", style_zh: "高年份亞熱帶熟成作品，展現高年份威士忌極致圓潤成熟度。", tags_en: ["Caramel Apple", "Cinnamon Roll", "Longan", "Dark Chocolate"], tags_zh: ["焦糖蘋果", "肉桂捲", "龍眼", "黑巧克力"], notes_en: { nose: "Caramel apple mousse, chocolate, cinnamon roll, popcorn.", palate: "Bergamot, dried cranberry, longan, dark chocolate gelato.", finish: "Extremely long with tropical dried fruits and coffee." }, notes_zh: { nose: "焦糖蘋果慕斯、巧克力、肉桂捲、奶油爆米花。", palate: "佛手柑、蔓越莓乾、龍眼、黑巧克力冰淇淋。", finish: "極其長久，伴隨豐富的熱帶乾果與咖啡餘韻。" } },
+           { code: "SMTHEABER12QT", region: "Scotch", isPromo: false, img: "images/SMTHEABER12QT.jpg", name_en: "The Aberlour 12 Year Old Single Malt Scotch Whisky", name_zh: "亞伯樂12年單一麥芽蘇格蘭威士忌", glass: "MOP20", bottle: "MOP430", promoBottle: null, style_en: "Double cask matured in traditional American oak and Oloroso sherry butts—approachable, balanced, and richly fruited.", style_zh: "於傳統美國橡木桶與西班牙 Oloroso 雪莉桶雙桶熟成，果香細膩、口感圓潤平衡。", tags_en: ["Red Apple", "Sherry Fruit", "Chocolate", "Warm Spice"], tags_zh: ["紅蘋果", "雪莉果香", "朱古力", "溫潤辛香"], notes_en: { nose: "Soft and rounded with fruity notes of ripe red apples, golden honey, and subtle vanilla toffee.", palate: "Rich sherried character balanced with chocolate, toffee, cinnamon, and ginger spiciness.", finish: "Warm, lingering, and sweet with a gentle touch of spice." }, notes_zh: { nose: "柔和圓潤，散發熟透紅蘋果、金黃蜂蜜與淡雅香草太妃糖氣息。", palate: "醇厚雪莉果韻交織朱古力、太妃糖、肉桂與生薑辛香，層次分明。", finish: "溫暖悠長，收尾甘甜並伴隨細緻辛香餘韻。" } },
+           { code: "SMTHEABER16QT", region: "Scotch", isPromo: false, img: "images/SMTHEABER16QT.png", name_en: "The Aberlour 16 Year Old Single Malt Scotch Whisky", name_zh: "亞伯樂16年單一麥芽蘇格蘭威士忌", glass: "MOP40", bottle: "MOP750", promoBottle: null, style_en: "Sixteen years of double cask maturation with deep, opulent influence from first-fill Oloroso sherry butts.", style_zh: "歷經 16 年雙桶熟成，深得西班牙 Oloroso 雪莉桶滋養，花果與堅果辛香深邃迷人。", tags_en: ["Sweet Raisin", "Plum", "Floral Oak", "Spicy Nut"], tags_zh: ["甜美葡萄乾", "熟李子", "馥郁花香", "香料堅果"], notes_en: { nose: "Rich and fragrant with floral aromas, sweet raisins, and warm spicy nuttiness.", palate: "Full-bodied and silky, layering sweet floral notes with ripe plum, gentle oak, and warm baking spice.", finish: "Long, warm, and generously fruity with a refined spicy tail." }, notes_zh: { nose: "馥郁芬芳，綻放優雅花香、甜美葡萄乾與溫潤香料堅果氣息。", palate: "酒體飽滿絲滑，揉合熟李子、柔和橡木與暖心辛香料，甘甜協調。", finish: "餘韻悠長溫潤，果香與細膩辛香綿延不散。" } },
+           { code: "SMTHEABER18QT", region: "Scotch", isPromo: false, img: "images/SMTHEABER18QT.png", name_en: "The Aberlour 18 Year Old Single Malt Scotch Whisky", name_zh: "亞伯樂18年單一麥芽蘇格蘭威士忌", glass: "MOP60", bottle: "MOP1,080", promoBottle: null, style_en: "Double sherry cask matured in Oloroso and Pedro Ximénez butts—rich, luxurious, and intensely layered.", style_zh: "由 Oloroso 與 PX 雙雪莉桶深度熟成，酒體濃郁醇厚、果醬與香料層次華麗深邃。", tags_en: ["Plum Jam", "Orange Zest", "Dark Raisin", "Nutmeg"], tags_zh: ["李子果醬", "橙皮", "朱古力葡萄乾", "肉豆蔻"], notes_en: { nose: "Opulent aromas of ripe orchard fruit, bright orange zest, toffee, and rich plum jam.", palate: "Sumptuous and velvety with stewed apricot, chocolate-coated raisins, liquorice root, and freshly grated nutmeg.", finish: "Exceptionally long, complex, and warming with lingering dark fruit sweetness." }, notes_zh: { nose: "濃郁熟果香氣撲鼻，交織清新橙皮、太妃糖與醇厚李子果醬氣息。", palate: "豐潤如絲，展現燉煮杏桃、朱古力葡萄乾、甘草根與現磨肉豆蔻風味。", finish: "悠長而繁複，深色果乾的甘甜餘韻持久繚繞。" } },
+           { code: "SMTHEABERABQT", region: "Scotch", isPromo: false, img: "images/SMTHEABERABQT.png", name_en: "The Aberlour A'Bunadh Single Malt Scotch Whisky", name_zh: "亞伯樂首選原桶單一麥芽蘇格蘭威士忌", glass: "MOP50", bottle: "MOP935", promoBottle: null, style_en: "Small-batch, non-chill-filtered, cask-strength single malt matured exclusively in Spanish Oloroso sherry butts.", style_zh: "全程手工小批次打造，非冷凝過濾並以原桶強度裝瓶，盡顯純粹西班牙 Oloroso 雪莉桶磅礴風範。", tags_en: ["Spiced Orange", "Black Cherry", "Dark Chocolate", "Praline"], tags_zh: ["香料香橙", "黑櫻桃", "黑朱古力", "果仁糖"], notes_en: { nose: "Intense aromas of mixed baking spices, praline, and candied orange peel harmonized with deep Oloroso sherry.", palate: "Full-bodied and creamy, bursting with black cherries, dried fruit, ginger, and rich dark chocolate.", finish: "Robust and enduring, balancing bittersweet dark chocolate, exotic spice, and seasoned oak." }, notes_zh: { nose: "深邃濃烈的烘焙辛香料、果仁糖與糖漬橙皮，與醇厚 Oloroso 雪莉氣息完美融合。", palate: "酒體厚實綿密，迸發黑櫻桃、果乾、生薑與濃郁黑朱古力的強勁層次。", finish: "雄渾悠長，苦甜黑朱古力、異國香料與優雅橡木韻味久久不散。" } },
+           { code: "SWCPDN18QT", region: "Scotch", isPromo: false, img: "images/SWCPDN18QT.jpg", name_en: "Caperdonich 18 Y.O. Peated Scotch Whisky", name_zh: "凱普多尼18年泥煤單一麥芽蘇格蘭威士忌", glass: "MOP65", bottle: "MOP1,210", promoBottle: null, style_en: "Rare peated Speyside single malt from a vanished distillery, matured for 18 years in American oak barrels.", style_zh: "源自已消逝斯佩賽酒廠的珍稀 18 年泥煤原酒，於美國橡木桶靜置熟成，果香與煙燻細緻交織。", tags_en: ["Sweet Peat", "Ripe Pear", "Apricot", "Cinnamon"], tags_zh: ["甜美泥煤", "熟梨", "杏桃", "肉桂"], notes_en: { nose: "Invitingly fruity with ripe pear, succulent apricot, and wisps of sweet, aromatic peat smoke.", palate: "Smooth and warming, layering toasted American oak, brown sugar, ginger, cinnamon, and mellow peat.", finish: "Long, rounded, and gently smoky with a lingering spiced fruit sweetness." }, notes_zh: { nose: "果香豐盈迷人，融合熟梨、杏桃與縷縷甜美芳香的泥煤煙燻氣息。", palate: "口感圓潤溫潤，呈現烘烤美國橡木、紅糖、生薑、肉桂與柔和泥煤層次。", finish: "悠長順滑，伴隨綿延不散的微甜果香與優雅煙燻尾韻。" } },
+           { code: "SWCPDN21QT", region: "Scotch", isPromo: false, img: "images/SWCPDN21QT.jpg", name_en: "Caperdonich 21 Y.O. Peated Scotch Whisky", name_zh: "凱普多尼21年泥煤單一麥芽蘇格蘭威士忌", glass: "MOP135", bottle: "MOP2,480", promoBottle: null, style_en: "Collector-grade 21-year-old peated single malt from the Secret Speyside collection—velvety, smoky, and profound.", style_zh: "Secret Speyside 典藏系列 21 年高年份泥煤珍釀，展現已消逝酒廠歷經歲月沉澱的深邃絲滑風韻。", tags_en: ["Campfire Smoke", "Charred Orange", "Heather Honey", "Roasted Nuts"], tags_zh: ["營火煙燻", "炙烤橙皮", "花蜜", "烤堅果"], notes_en: { nose: "Deep and atmospheric with glowing campfire embers, charred orange peel, and ripe orchard fruit.", palate: "Velvety and intricate, weaving heather honey, roasted nuts, and warm spice through aromatic peat smoke.", finish: "Exceptionally long, noble, and balanced with lingering sweet smoke and seasoned oak." }, notes_zh: { nose: "深邃迷人的營火餘燼煙燻，襯托炙烤橙皮與熟成果園水果的醇厚香氣。", palate: "質地如絲絨般細膩繁複，揉合花蜜、烤堅果、溫潤辛香料與芳香泥煤煙燻。", finish: "極致悠長而平衡，甘甜煙燻與熟成橡木餘韻綿延良久。" } },
+           { code: "SMGLENGR18QT", region: "Scotch", isPromo: false, img: "images/SMGLENGR18QT.jpg", name_en: "Glen Grant 18 Year Old Single Malt Whisky", name_zh: "格蘭冠18年單一麥芽威士忌", glass: "MOP40", bottle: "MOP710", promoBottle: null, style_en: "Multi-award-winning Speyside classic—bright, refined, and richly layered with malted caramel and orchard fruit.", style_zh: "屢獲國際殊榮的斯佩賽經典 18 年，優雅細膩，展現麥芽焦糖、花香與熟果的完美平衡。", tags_en: ["Rich Floral", "Malted Caramel", "Raisin", "Spiced Nuts"], tags_zh: ["細緻花香", "麥芽焦糖", "葡萄乾", "香料堅果"], notes_en: { nose: "Rich and floral with delicate oak, malted barley, caramel, and subtle baking spice.", palate: "Silky and vibrant with vanilla, sweet raisins, spiced orchard pear, and buttery shortbread.", finish: "Long, sweet, and refined with gentle notes of roasted nuts and warm spice." }, notes_zh: { nose: "綻放優雅花香與細緻橡木氣息，伴隨麥芽焦糖與柔和烘焙香料芬芳。", palate: "絲滑明亮，呈現香草、香甜葡萄乾、香料洋梨與牛油酥餅般細膩口感。", finish: "悠長甘甜，收尾透出烘烤堅果與淡淡辛香餘韻。" } },
+           { code: "SMGLENGR21QT", region: "Scotch", isPromo: false, img: "images/SMGLENGR21QT.png", name_en: "Glen Grant 21 Year Old Single Malt Whisky", name_zh: "格蘭冠21年單一麥芽威士忌", glass: "MOP95", bottle: "MOP1,760", promoBottle: null, style_en: "Matured in ex-bourbon and Oloroso sherry casks—opulent, tropical-fruited, and decadently creamy.", style_zh: "於波本桶與 Oloroso 雪莉桶歷時 21 年熟成，洋溢奢華熱帶果香與絲滑忌廉焦糖風韻。", tags_en: ["Ripe Peach", "Toffee", "Tropical Fruit", "Crème Brûlée"], tags_zh: ["熟成水蜜桃", "太妃糖", "熱帶水果", "焦糖燉蛋"], notes_en: { nose: "Luscious ripe peach, buttery toffee, and sweet raisins lifted by fragrant Speyside floral notes.", palate: "Rich and creamy, unfolding waves of mango, passion fruit, caramelized vanilla, and sweet oak.", finish: "Long and decadent with a lingering crème brûlée sweetness and soft spice." }, notes_zh: { nose: "濃郁熟成水蜜桃、奶油太妃糖與甜葡萄乾，點綴斯佩賽特有的清新花香。", palate: "口感豐盈綿密，層層綻放芒果、百香果等熱帶果香，交織焦糖香草與溫潤木質甜韻。", finish: "華麗悠長，宛如焦糖燉蛋般的絲滑甜美餘韻縈繞不絕。" } },
+           { code: "SMGLENGR801602QT-06", region: "Scotch", isPromo: false, img: "images/SMGLENGR801602QT-06.jpg", name_en: "Glen Grant Private Cask (Macau 24 Limited Edition)", name_zh: "格蘭冠2006年原桶單一麥芽威士忌80160-澳門2024特別版", glass: "MOP90", bottle: "MOP1,650", promoBottle: null, style_en: "Single cask, cask-strength 2006 vintage hand-selected exclusively for Macau—concentrated, rich, and collectible.", style_zh: "專為澳門甄選裝瓶的 2006 年單桶原桶強度限定版，酒體飽滿濃縮，極具品飲與收藏價值。", tags_en: ["Dried Fruit", "Muscovado Sugar", "Candied Citrus", "Dark Chocolate"], tags_zh: ["濃郁果乾", "黑糖", "糖漬柑橘", "黑朱古力"], notes_en: { nose: "Concentrated dried fruits, wildflower honey, muscovado sugar, and seasoned antique oak.", palate: "Full-bodied and mouth-coating with roasted nuts, candied citrus peel, dark chocolate, and warming spice.", finish: "Powerful and enduring, balancing noble oak tannins with lingering dried-fruit sweetness." }, notes_zh: { nose: "濃縮果乾、野花蜜、黑糖與陳年老橡木的深沉香氣交織。", palate: "酒體厚實且油脂感豐盈，展現烤堅果、糖漬柑橘皮、黑朱古力與溫潤辛香。", finish: "強勁悠長，優雅木質單寧與果乾甘甜在口中久久不散。" } },
+           { code: "SWNIKFBHL", region: "Japanese", isPromo: false, img: "images/SWNIKFBHL.jpg", name_en: "Nikka From the Barrel Whisky", name_zh: "日果Nikka From the Barrel威士忌", glass: "MOP15", bottle: "MOP300", promoBottle: null, style_en: "Iconic Japanese blend bottled at 51.4% ABV after marrying in used casks—intense, rich, and remarkably harmonious.", style_zh: "以 51.4% 高酒精度裝瓶並經再入桶融合工藝熟成，結合麥芽與穀物原酒的強勁個性與圓潤深度。", tags_en: ["Spiced Oak", "Vanilla", "Caramel Apple", "Clove"], tags_zh: ["香料橡木", "香草", "焦糖蘋果", "丁香辛香"], notes_en: { nose: "Expressive notes of seasoned oak, vanilla, cut flowers, orange peel, and warming clove spice.", palate: "Bold and full-bodied with cracked black pepper, caramelized apple, ripe peach, and rich winter honey.", finish: "Long and satisfying, revealing ripe fruit, vanilla oak, and a delicate coastal hint." }, notes_zh: { nose: "濃郁熟成橡木、香草、淡雅花香、橙皮與溫暖丁香辛香層疊綻放。", palate: "厚實飽滿且充滿張力，呈現黑胡椒辛香、焦糖蘋果、水蜜桃與濃醇冬蜜風味。", finish: "餘韻悠長飽滿，收尾透出熟成梅果、香草橡木與一絲清雅海風氣息。" } },
+           { code: "SMTAKPMQT", region: "Japanese", isPromo: false, img: "images/SMTAKPMQT.jpg", name_en: "Taketsuru Pure Malt Whisky", name_zh: "竹鶴純麥威士忌", glass: "MOP25", bottle: "MOP480", promoBottle: null, style_en: "Nikka’s signature blended malt uniting Yoichi’s robust peat with Miyagikyo’s refined floral fruitiness.", style_zh: "Nikka 經典調和純麥威士忌，完美融合余市的厚實泥煤力量與宮城峽的優雅花果氣息。", tags_en: ["Fresh Citrus", "Orchard Pear", "Gentle Peat", "Dark Chocolate"], tags_zh: ["鮮明柑橘", "西洋梨", "柔和泥煤", "黑朱古力"], notes_en: { nose: "Bright citrus zest, ripe pear, green apple, and malted barley lifted by a whisper of peat smoke.", palate: "Smooth, rounded, and balanced with toasted cereal, cardamom spice, and candied orchard fruit.", finish: "Crisp yet lingering, finishing with bittersweet dark chocolate and soft, refined smoke." }, notes_zh: { nose: "鮮明柑橘皮、西洋梨、青蘋果與麥芽香氣，伴隨一縷細緻柔和的泥煤煙燻。", palate: "口感圓潤細緻，融合烘烤穀物、小荳蔻辛香與糖漬果園水果甜韻。", finish: "清雅綿長，尾韻透出苦甜黑朱古力與輕柔木質泥煤氣息。" } },
+           { code: "SMYOISMQT", region: "Japanese", isPromo: false, img: "images/SMYOISMQT.jpg", name_en: "Yoichi Single Malt Whisky", name_zh: "余市單一麥芽威士忌", glass: "MOP30", bottle: "MOP520", promoBottle: null, style_en: "Direct coal-fired single malt from Hokkaido’s coast—bold, maritime, and distinctively peated.", style_zh: "源自北海道臨海酒廠並以傳統煤炭直火蒸餾，展現鮮明微鹹海風、熟果與醇厚泥煤個性。", tags_en: ["Peat Smoke", "Sea Breeze", "Ripe Melon", "Roasted Nut"], tags_zh: ["泥煤煙燻", "微鹹海風", "熟哈密瓜", "烤堅果"], notes_en: { nose: "Aromatic peat smoke balanced by crisp sea salt, citrus marmalade, and a touch of black liquorice.", palate: "Firm, full-bodied, and expressive with sweet peat, ripe melon, roasted nuts, and dark chocolate.", finish: "Silky and enduring with coastal salinity, gentle herbs, and warming peat smoke." }, notes_zh: { nose: "醇厚泥煤煙燻交織微鹹海風、柑橘果醬與一抹黑甘草氣息。", palate: "酒體紮實強勁，呈現甜美煙燻、熟哈密瓜、烤堅果與黑朱古力風味。", finish: "絲滑且極為悠長，微鹹海風、草本氣息與溫暖泥煤餘韻久久不散。" } },
+           { code: "SMYOI10QT", region: "Japanese", isPromo: false, img: "images/SMYOI10QT.jpeg", name_en: "Yoichi 10 Year Old Single Malt Whisky", name_zh: "余市10年單一麥芽威士忌", glass: "MOP45", bottle: "MOP810", promoBottle: null, style_en: "Aged Yoichi single malt where Hokkaido’s coastal peat mellows gracefully into creamy, polished oak.", style_zh: "經十年歲月沉澱的經典余市，讓北海道海岸泥煤與柔滑橡木熟果香氣達致優雅平衡。", tags_en: ["Creamy Oak", "Lemon Peel", "Mellow Peat", "Bittersweet"], tags_zh: ["柔滑奶油", "檸檬皮", "內斂泥煤", "苦甜平衡"], notes_en: { nose: "Refined and layered with soft creaminess, yellow rose petals, bright lemon peel, and clean oak.", palate: "Silky, sweet, and rounded, harmonizing restrained peat smoke with winter spice and toasted nuts.", finish: "Long, elegant, and composed with a lingering bittersweet peat and wood finish." }, notes_zh: { nose: "柔和奶油質感中散發黃玫瑰花瓣、清新檸檬皮與純淨橡木芬芳。", palate: "甜美圓潤而細膩，內斂優雅的泥煤煙燻與冬季辛香料、烘烤堅果相得益彰。", finish: "悠長雅致，呈現恰到好處的苦甜平衡與柔和煙燻尾韻。" } },
+           { code: "SMMIYSMQT", region: "Japanese", isPromo: false, img: "images/SMMIYSMQT.jpg", name_en: "Miyagikyo Single Malt Whisky", name_zh: "宮城峽單一麥芽威士忌", glass: "MOP25", bottle: "MOP480", promoBottle: null, style_en: "Indirect steam-heated single malt from a forested Sendai valley—delicate, fragrant, and gracefully fruity.", style_zh: "以間接蒸氣加熱蒸餾於仙台山谷，呈現華麗花香、熟果與蜂蜜麥芽交織的輕柔優雅風格。", tags_en: ["Elegant Floral", "White Peach", "Ripe Pear", "Honeyed Malt"], tags_zh: ["優雅花香", "水蜜桃", "熟梨", "蜂蜜麥芽"], notes_en: { nose: "Fragrant and inviting with white blossoms, gentle sherry fruit, malted barley, and orchard aromatics.", palate: "Soft and lively, revealing ripe white peach, juicy pear, honeyed malt, and delicate herbal spice.", finish: "Clean, refreshing, and lingering with silky fruit sweetness and fine oak tannins." }, notes_zh: { nose: "綻放優雅白花香氣，融合淡雅雪莉果香、麥芽芬芳與清甜果園氣息。", palate: "口感輕盈柔順而富活力，展現熟水蜜桃、多汁西洋梨、蜂蜜麥芽與細膩草本辛香。", finish: "清爽悠長，伴隨絲滑果甜與細緻橡木單寧餘韻。" } },
+           { code: "SWHIBABW100QT", region: "Japanese", isPromo: false, img: "images/SWHIBABW100QT.jpg", name_en: "Hibiki Anniversary Blend Whisky (100th Anniversary)", name_zh: "響週年紀念調和威士忌(100週年)", glass: "-", bottle: "MOP5,830", promoBottle: null, style_en: "Suntory’s centenary tribute crafted with aged malt and grain whiskies and a generous heart of rare Mizunara oak.", style_zh: "三得利創立百年紀念珍藏版，嚴選高年份原酒並融入高比例珍稀日本水楢桶熟成酒液，盡顯頂級調和美學。", tags_en: ["Mizunara Oak", "Orchid", "Ripe Pineapple", "White Chocolate"], tags_zh: ["日本水楢木", "幽雅蘭花", "熟成菠蘿", "白朱古力"], notes_en: { nose: "Luminous and refined with prized Mizunara sandalwood incense, delicate orchid, and ripe golden pineapple.", palate: "Silky and harmonious, layering acacia honey, white peach, white chocolate, and candied orange peel.", finish: "Remarkably long and serene, trailing Japanese Mizunara incense and subtle warming spice." }, notes_zh: { nose: "透出極為高雅的日本水楢木沉香與檀木氣息，交織幽雅蘭花與熟成菠蘿芬芳。", palate: "絲滑和諧，展現洋槐花蜜、白桃、白朱古力與糖漬橙皮的細緻層次。", finish: "悠長而寧靜致遠，水楢木獨有的東方幽香與柔和辛香綿延不絕。" } },
+           { code: "SWHIBIJHQT", region: "Japanese", isPromo: false, img: "images/SWHIBIJHQT.jpg", name_en: "Hibiki Japanese Harmony Whisky", name_zh: "響日本和諧威士忌", glass: "MOP40", bottle: "MOP780", promoBottle: null, style_en: "Luminous Japanese blended whisky harmonizing Yamazaki, Hakushu, and Chita whiskies into pure, luminous elegance.", style_zh: "經典日本調和威士忌代表作，匯聚山崎、白州與知多原酒，呈現清澈透亮、細膩和諧的日式美學。", tags_en: ["Rose", "Lychee", "Candied Orange", "Mizunara Oak"], tags_zh: ["玫瑰花香", "荔枝", "糖漬橙皮", "水楢木韻"], notes_en: { nose: "Delicate aromas of rose, sweet lychee, a hint of rosemary, mature woodiness, and sandalwood.", palate: "Smooth and luminous with honey-like sweetness, candied orange peel, and creamy white chocolate.", finish: "Subtle, clean, and tender with lingering whispers of Japanese Mizunara oak." }, notes_zh: { nose: "散發優雅玫瑰、清甜荔枝、一抹迷迭香，以及熟成木質與檀香芬芳。", palate: "柔順透亮，綻放蜂蜜般甘甜、糖漬橙皮與細滑白朱古力風味。", finish: "細膩清雅而綿長，收尾帶有日本水楢橡木的淡雅木香。" } },
+           { code: "SWHAKDRQT", region: "Japanese", isPromo: false, img: "images/SWHAKDRQT.jpg", name_en: "The Hakushu Distiller's Reserve Single Malt Whisky", name_zh: "白州單一麥芽威士忌", glass: "MOP40", bottle: "MOP780", promoBottle: null, style_en: "Crafted at Suntory’s Southern Alps forest distillery—crisp, verdant, herbal, and kissed with gentle smoke.", style_zh: "誕生於南阿爾卑斯山森林蒸餾所，以青翠草本、清新果香與淡雅煙燻著稱的「森林系單一麥芽」。", tags_en: ["Peppermint", "Green Apple", "Yuzu", "Light Smoke"], tags_zh: ["清新薄荷", "青蘋果", "日本柚子", "淡雅煙燻"], notes_en: { nose: "Crisp and refreshing with garden peppermint, ripe melon, cucumber, and fresh green orchard leaves.", palate: "Lively and bright, showcasing Japanese yuzu, grapefruit, lemon thyme, and crisp green apple.", finish: "Clean, refreshing, and invigorating with a delicate whisper of forest smoke." }, notes_zh: { nose: "清新怡人，宛如置身山林，散發薄荷、哈密瓜、青瓜與青蘋果的翠綠芬芳。", palate: "輕盈爽朗，綻放日本柚子、西柚與檸檬百里香交織的明亮柑橘草本風味。", finish: "乾淨俐落且清爽悠長，尾韻透出一縷輕柔雅致的淡煙燻氣息。" } },
+           { code: "SMKAVSOSCSQT", region: "Taiwanese", isPromo: false, img: "images/SMKAVSOSCSQT.jpg", name_en: "Kavalan Solist Oloroso Sherry Single Cask Strength Single Malt Whisky", name_zh: "噶瑪蘭經典獨奏Oloroso雪莉桶原酒單一麥芽威士忌", glass: "MOP65", bottle: "MOP1,190", promoBottle: null, style_en: "Non-chill-filtered single cask matured in Spanish Oloroso sherry oak under Taiwan’s subtropical climate—bold and sumptuous.", style_zh: "於台灣亞熱帶氣候下在西班牙 Oloroso 雪莉桶熟成，非冷凝過濾原桶強度裝瓶，果乾與堅果香氣極致奔放。", tags_en: ["Dried Fruit", "Marzipan", "Roasted Coffee", "Black Cherry"], tags_zh: ["深色果乾", "杏仁糖膏", "烘焙咖啡", "黑櫻桃"], notes_en: { nose: "Deep and decadent with dried fruit, toasted nuts, warm spices, marzipan, and rich vanilla.", palate: "Full-bodied and velvety, bursting with candied dried fruits, dark chocolate, and freshly brewed coffee.", finish: "Exceptionally long and warming with black cherry, raisins, and subtle leather notes." }, notes_zh: { nose: "濃郁深邃，綻放熟成果乾、烤堅果、溫潤辛香料、杏仁糖膏與香草氣息。", palate: "酒體厚實豐潤，滿載蜜餞果乾、黑朱古力與現磨黑咖啡的華麗層次。", finish: "餘韻綿延持久，黑櫻桃、葡萄乾與細膩皮革氣息在口中緩緩綻放。" } },
+           { code: "SMKAVSVBSCSQT", region: "Taiwanese", isPromo: false, img: "images/SMKAVSVBSCSQT.jpg", name_en: "Kavalan Solist Vinho Barrique Cask Strength Single Malt Whisky", name_zh: "噶瑪蘭經典獨奏VINHO酒桶威士忌原酒單一麥芽威士忌", glass: "MOP70", bottle: "MOP1,290", promoBottle: null, style_en: "World’s Best Single Malt winner matured in shaved, toasted, and recharred (STR) American oak wine barriques.", style_zh: "曾榮膺世界最佳單一麥芽威士忌殊榮，以獨家 STR 刨桶烘烤葡萄酒桶熟成，果香濃烈且層次非凡。", tags_en: ["Vanilla", "Ripe Blackberry", "Dark Chocolate", "Toasted Oak"], tags_zh: ["濃郁香草", "熟成黑莓", "黑朱古力", "焦香橡木"], notes_en: { nose: "Expressive fusion of vanilla, caramelized sugars, toasted nuts, ripe melon, mango, and dark blackberry.", palate: "Rich, lush, and intense with dark chocolate, smoked cherry, cinnamon spice, and deeply toasted oak.", finish: "Long, warm, and velvety with crisp fruit tannins and lingering sweet wood spice." }, notes_zh: { nose: "香草、焦糖與烤堅果香氣交織成熟哈密瓜、芒果及濃郁黑莓果香。", palate: "酒體濃郁飽滿，展現黑朱古力、煙燻櫻桃、肉桂辛香與深烘烤橡木質感。", finish: "溫暖悠長且絲滑，收尾伴隨細緻果香單寧與甜美木質辛香。" } },
+           { code: "SMKAV15YOQT", region: "Taiwanese", isPromo: false, img: "images/SMKAV15YOQT.png", name_en: "Kavalan 15YO Single Malt Whisky (2025 Edition)", name_zh: "噶瑪蘭15年單一麥芽威士忌(2025版)", glass: "MOP70", bottle: "MOP1,300", promoBottle: null, style_en: "Rare 15-year subtropical maturation marrying four cask types—extraordinary maturity, elegance, and complexity.", style_zh: "極為珍罕的 15 年亞熱帶高年份陳釀，融合四種精選桶型熟成，展現圓潤深邃的頂級成熟韻味。", tags_en: ["Caramel Apple", "Cinnamon Roll", "Dried Longan", "Dark Chocolate"], tags_zh: ["焦糖蘋果", "肉桂捲", "龍眼乾", "黑朱古力"], notes_en: { nose: "Rich and patisserie-like with caramel apple mousse, dark chocolate, warm cinnamon roll, and buttered toffee.", palate: "Silky and intricate, unfolding bergamot, dried cranberry, sweet longan, and dark chocolate gelato.", finish: "Monumentally long and refined with tropical dried fruit, roasted espresso, and polished oak." }, notes_zh: { nose: "宛如精緻法式甜點，散發焦糖蘋果慕斯、黑朱古力、暖香肉桂捲與奶油太妃糖氣息。", palate: "細滑繁複，層層展現佛手柑、蔓越莓乾、香甜龍眼乾與濃郁黑朱古力雪糕風味。", finish: "極致悠長而優雅，伴隨熱帶果乾、烘焙咖啡與溫潤橡木餘韻。" } },
 
            // 21-36: Special Offers / 活動優惠推介區 (All MOP10 glass + Original Bottle + Promo Bottle)
            { code: "SWBAL12QT-BT", region: "Scotch", isPromo: true, img: "images/SWBAL12QT-BT.jpg", name_en: "Ballantine's 12 Year Old Whisky (Qt.) (Booktin Edition)", name_zh: "百齡罈金璽12年威士忌 (大號) (Booktin特別版)", glass: "MOP10", bottle: "MOP230", promoBottle: "MOP100", style_en: "Ballantine's launched an inventive festive gift box for Ballantine's 12 to bring your bookshelf to life this holiday season. This limited-edition box contains one bottle of Ballantine's 12 and uses variations of Ballantine's signature blue, cleverly designed as a three-dimensional set of four hardcover books on a bookshelf—each telling the story of Ballantine's 12 Year Old whisky.", style_zh: "百齡罈12年限量版禮盒，採用標誌性藍色變化設計成書架上四本精裝書立體造型，訴說百齡罈12年威士忌的歷史。", tags_en: ["Sweet Honey", "Vanilla & Toasted Oak", "Sherry & Floral-Fruit", "Creamy & Mocha"], tags_zh: ["蜂蜜甜香", "香草與烤橡木", "雪莉氣息", "花香與果香"], notes_en: { nose: "Led by sweet honey, accompanied by vanilla, toasted oak, sherry notes, and hints of floral and fruit.", palate: "Round and smooth with honey and floral sweetness, featuring a creamy texture and layers of mocha, baked pastry or subtle spice.", finish: "Medium to long, finishing with sweet oak, toffee or vanilla, with some tastings noting very faint charred wood, smoke or gentle salinity." }, notes_zh: { nose: "以蜂蜜甜香為主軸，伴隨香草、烤橡木、雪莉氣息，以及淡淡花香與果香。", palate: "酒體圓潤柔順，帶有蜂蜜與花香交織的甜感，並有奶油般綿密質地與摩卡、烘焙糕點或輕微辛香料層次。", finish: "中等至悠長，收尾帶有橡木甜味、太妃糖或香草餘韻，部分評測提及極輕微的木桶焦香／煙燻或微鹹感。" } },
            { code: "SWBAL17SCAEQT", region: "Scotch", isPromo: true, img: "images/SWBAL17SCAEQT.jpg", name_en: "Ballantine's 17 Year Old Whisky (Scapa Distillery Edition)", name_zh: "百齡罈17年威士忌(史加伯酒廠典藏系列)", glass: "MOP10", bottle: "MOP540", promoBottle: "MOP250", style_en: "Ballantine's 17 Year Old has repeatedly earned the highest score of 97.5 points in the Whisky Bible and is one of the brand's standout aged blended whiskies. Ballantine's 17YO Scapa Distillery Edition retains the original elegance and mellow balance while highlighting bright floral-fruit and a light maritime note from Orkney's Scapa distillery.", style_zh: "百齡罈17年典藏酒廠系列—史加伯酒廠，保留百齡罈17年原有的優雅均衡與溫潤口感，並突顯來自奧克尼群島史加伯酒廠的明亮花果與淡淡海洋氣息。", tags_en: ["Vanilla & Pineapple", "Coconut & Heather", "Citrus & Peach", "Maritime Breeze"], tags_zh: ["香草與鳳梨", "椰子與石楠花", "柑橘與水蜜桃", "海洋氣息"], notes_en: { nose: "Blends vanilla, pineapple, coconut, heather, citrus and peach into rich floral-fruit aromas with tropical fruit and exotic character.", palate: "Continues Ballantine's 17YO's warm, balanced body with Scapa's signature bright vitality and smooth texture.", finish: "Finishes with a light maritime breeze, revealing an open island character." }, notes_zh: { nose: "融合香草、鳳梨、椰子、石楠花、柑橘與水蜜桃等濃郁花果香氣，帶有熱帶果香與異國風情。", palate: "延續百齡罈17年溫潤、均衡的酒體，並增添史加伯酒廠特有的明亮活力與滑順感。", finish: "收尾帶有淡淡的海洋氣息，呈現開闊的海島風格。" } },
-           { code: "SWBTOTS10YOQT", region: "Scotch", isPromo: true, img: "images/SWBTOTS10YOQT.png", name_en: "Benriach The Original Ten 10YO Speyside Single Malt Whisky", name_zh: "班瑞克10年單一麥芽威士忌", glass: "MOP10", bottle: "MOP430", promoBottle: "MOP290", style_en: "Three cask matured (Bourbon, Sherry & Virgin Oak), fruity & honeyed.", style_zh: "波本桶、雪莉桶與全新橡木桶三桶熟成，經典果香與蜂蜜風味。", tags_en: ["Orchard Fruit", "Honey", "Ripe Pear", "Vanilla"], tags_zh: ["果園水果", "蜂蜜", "熟梨", "香草奶油"], notes_en: { nose: "Rich orchard fruit, sumptuous honey, and toasted oak spice.", palate: "Ripe pear, nectarine, and malt sweetness with toasted oak.", finish: "Smooth with lingering notes of almond, spiced vanilla, and trace smoke." }, notes_zh: { nose: "豐沛果園水果、濃郁蜂蜜與烘烤橡木辛香。", palate: "成熟蜜梨、油桃與麥芽甜香，層次豐富。", finish: "帶有杏仁、香料香草與極微弱煙燻感的柔軟尾韻。" } },
-           { code: "SWBTSTSQT", region: "Scotch", isPromo: true, img: "images/SWBTSTSQT.png", name_en: "Benriach The Smoky Ten Speyside 10YO Single Malt Scotch Whisky", name_zh: "班瑞克10年泥煤單一麥芽威士忌", glass: "MOP10", bottle: "MOP430", promoBottle: "MOP320", style_en: "Bourbon, Jamaican Rum & Virgin Oak matured, peated & sweet.", style_zh: "使用泥煤麥芽，於波本桶、牙買加朗姆酒桶及全新橡木桶熟成，煙燻甜美。", tags_en: ["Aromatic Smoke", "Smoked Applewood", "Maple Syrup", "Spiced Pear"], tags_zh: ["芳香煙燻", "煙燻蘋果木", "楓糖漿", "香料洋梨"], notes_en: { nose: "Ripe orchard fruit syrup, smoked honey glaze, and oak spice.", palate: "Smoked applewood, honey maple, spiced pear, and barbecue smoke.", finish: "Lingering fruitiness, toasted oak, and sweet aromatic smoke." }, notes_zh: { nose: "熟成果園水果糖漿、煙燻蜂蜜糖霜與橡木辛香。", palate: "煙燻蘋果木、蜂蜜楓糖、香料洋梨與豐富的煙燻風味。", finish: "果香綿延，伴隨烘烤橡木與甜美芳香煙燻尾韻。" } },
-           { code: "SWBTTS12YOQT", region: "Scotch", isPromo: true, img: "images/SWBTTS12YOQT.png", name_en: "Benriach The Twelve 12YO Speyside Single Malt Whisky", name_zh: "班瑞克12年單一麥芽威士忌", glass: "MOP10", bottle: "MOP500", promoBottle: "MOP360", style_en: "Three cask matured in Sherry, Bourbon & Port casks for rich honeyed fruit and cocoa.", style_zh: "於雪莉桶、波本桶與波特酒桶三桶熟成，展現濃郁蜂蜜果香、烘焙摩卡與香料層次。", tags_en: ["Baked Fruit", "Maple Honey", "Cocoa", "Spiced Mocha"], tags_zh: ["烘焙果香", "楓糖蜂蜜", "可可", "香料摩卡"], notes_en: { nose: "Rich maple honey, cocoa, and baked orchard fruit.", palate: "Maraschino cherry, baked orange, and hazelnut with spiced mocha.", finish: "Lingering sultana and spiced mocha sweetness." }, notes_zh: { nose: "濃郁楓糖蜂蜜、可可與烘焙果園水果香氣。", palate: "黑櫻桃、烤香橙與榛果風味，交織香料摩卡層次。", finish: "葡萄乾與香料摩卡的甘甜餘韻綿延不散。" } },
-           { code: "SWBTST12YOQT", region: "Scotch", isPromo: true, img: "images/SWBTST12YOQT.png", name_en: "Benriach The Smoky Twelve 12YO Speyside Single Malt Whisky", name_zh: "班瑞克12年泥煤單一麥芽威士忌", glass: "MOP10", bottle: "MOP500", promoBottle: "MOP360", style_en: "Bourbon, Sherry & Marsala Wine cask matured peated Speyside.", style_zh: "波本桶、雪莉桶與瑪莎拉葡萄酒桶熟成，深邃煙燻、果香與可可豐富風味。", tags_en: ["Smoked Vanilla", "Dark Chocolate", "Charred Orange", "Toasted Almond"], tags_zh: ["煙燻香草", "黑巧克力", "烤香橙", "烤杏仁"], notes_en: { nose: "Smoked vanilla, charred orange peel, and toasted almond.", palate: "Dark chocolate, fruit peel, brown sugar, and rich smoked oak.", finish: "Luxurious finish with lingering cocoa, spiced orange, and subtle smoke." }, notes_zh: { nose: "煙燻香草、炙烤橙皮與烤杏仁香氣。", palate: "濃郁黑巧克力、水果皮、黑糖與煙燻橡木質感。", finish: "奢華悠長，帶有可可、香料香橙與持續溫暖的煙燻韻味。" } },
+           { code: "SWBTOTS10YOQT", region: "Scotch", isPromo: true, img: "images/SWBTOTS10YOQT.png", name_en: "Benriach The Original Ten 10YO Speyside Single Malt Whisky", name_zh: "班瑞克10年單一麥芽威士忌", glass: "MOP10", bottle: "MOP430", promoBottle: "MOP290", style_en: "Three-cask matured in Bourbon, Sherry, and Virgin Oak—bright orchard fruit, luscious honey, and toasted oak.", style_zh: "於波本桶、雪莉桶與全新橡木桶三桶熟成，展現明亮果園水果、濃醇蜂蜜與烘烤橡木平衡風味。", tags_en: ["Orchard Fruit", "Rich Honey", "Ripe Pear", "Toasted Oak"], tags_zh: ["果園水果", "濃醇蜂蜜", "熟梨", "烘烤橡木"], notes_en: { nose: "Lush orchard fruit, golden honey, and delicate toasted oak spice.", palate: "Smooth and vibrant with ripe pear, sweet nectarine, and malted barley over warm oak.", finish: "Soft and lingering with toasted almond, spiced vanilla, and a faint whisper of smoke." }, notes_zh: { nose: "豐沛果園水果與金黃蜂蜜香氣，伴隨細緻烘烤橡木辛香。", palate: "口感滑順明亮，綻放熟梨、油桃與麥芽甘甜，層次溫潤協調。", finish: "柔和綿長，收尾帶有烘烤杏仁、香料香草與極細微煙燻韻味。" } },
+           { code: "SWBTSTSQT", region: "Scotch", isPromo: true, img: "images/SWBTSTSQT.png", name_en: "Benriach The Smoky Ten Speyside 10YO Single Malt Scotch Whisky", name_zh: "班瑞克10年泥煤單一麥芽威士忌", glass: "MOP10", bottle: "MOP430", promoBottle: "MOP320", style_en: "Peated Speyside single malt matured in Bourbon, Jamaican Rum, and Virgin Oak casks—sweet, tropical, and smoky.", style_zh: "結合泥煤與無泥煤原酒，於波本桶、牙買加朗姆酒桶及全新橡木桶三桶熟成，展現甜美果香與芳香煙燻。", tags_en: ["Aromatic Smoke", "Smoked Applewood", "Honey Maple", "Spiced Pear"], tags_zh: ["芳香煙燻", "煙燻蘋果木", "蜂蜜楓糖", "香料洋梨"], notes_en: { nose: "Ripe orchard fruit syrup, smoked honey glaze, and warm toasted oak spice.", palate: "Layered and inviting with smoked applewood, honey maple, spiced pear, and sweet woodsmoke.", finish: "Lingering fruit sweetness balanced by toasted oak and gentle aromatic smoke." }, notes_zh: { nose: "熟成果園水果糖漿、煙燻蜂蜜糖霜與烘烤橡木辛香交織。", palate: "層次豐富迷人，呈現煙燻蘋果木、蜂蜜楓糖、香料洋梨與甜美木煙風味。", finish: "果香甘甜持久，伴隨烘烤橡木與溫潤芳香煙燻尾韻。" } },
+           { code: "SWBTTS12YOQT", region: "Scotch", isPromo: true, img: "images/SWBTTS12YOQT.png", name_en: "Benriach The Twelve 12YO Speyside Single Malt Whisky", name_zh: "班瑞克12年單一麥芽威士忌", glass: "MOP10", bottle: "MOP500", promoBottle: "MOP360", style_en: "Three-cask matured in Sherry, Bourbon, and Port casks—sumptuous baked fruit, maple honey, and spiced mocha.", style_zh: "於雪莉桶、波本桶與波特酒桶三桶熟成，盡顯烘焙果香、楓糖蜂蜜與香料摩卡的豐厚層次。", tags_en: ["Baked Fruit", "Maple Honey", "Rich Cocoa", "Spiced Mocha"], tags_zh: ["烘焙果香", "楓糖蜂蜜", "濃郁可可", "香料摩卡"], notes_en: { nose: "Sumptuous maple honey, rich cocoa, and warm baked orchard fruit.", palate: "Velvety layers of maraschino cherry, baked orange, and roasted hazelnut with spiced mocha.", finish: "Long and indulgent with lingering sultana sweetness and warm mocha spice." }, notes_zh: { nose: "濃郁楓糖蜂蜜、醇厚可可與溫暖烘焙果園水果香氣撲鼻。", palate: "絲滑豐潤，交織黑櫻桃、烤香橙、烘烤榛果與香料摩卡層次。", finish: "餘韻悠長迷人，葡萄乾甘甜與溫暖摩卡辛香久久不散。" } },
+           { code: "SWBTST12YOQT", region: "Scotch", isPromo: true, img: "images/SWBTST12YOQT.png", name_en: "Benriach The Smoky Twelve 12YO Speyside Single Malt Whisky", name_zh: "班瑞克12年泥煤單一麥芽威士忌", glass: "MOP10", bottle: "MOP500", promoBottle: "MOP360", style_en: "Peated Speyside single malt matured in Bourbon, Sherry, and Marsala wine casks—smoky, chocolaty, and rich.", style_zh: "於波本桶、雪莉桶與瑪莎拉葡萄酒桶三桶熟成，深邃煙燻融合黑朱古力、烤香橙與黑糖層次。", tags_en: ["Smoked Vanilla", "Dark Chocolate", "Charred Orange", "Toasted Almond"], tags_zh: ["煙燻香草", "黑朱古力", "炙烤香橙", "烤杏仁"], notes_en: { nose: "Creamy smoked vanilla, charred orange peel, and toasted almond.", palate: "Rich dark chocolate, candied fruit peel, brown sugar, and deeply smoked oak.", finish: "Luxurious and enduring with lingering cocoa, spiced orange, and warming aromatic smoke." }, notes_zh: { nose: "柔滑煙燻香草、炙烤橙皮與烤杏仁香氣層疊綻放。", palate: "濃郁黑朱古力、糖漬果皮、黑糖與深邃煙燻橡木交織。", finish: "華麗悠長，可可、香料香橙與持續溫暖的煙燻韻味餘韻無窮。" } },
            { code: "SWCHIJJQT", region: "Scotch", isPromo: true, img: "images/SWCHIJJQT.JPG", name_en: "Chivas Regal J&J Scotch Whisky", name_zh: "芝華士J&J威士忌", glass: "MOP10", bottle: "MOP350", promoBottle: "MOP150", style_en: "Smooth, harmonious blended Scotch whisky built around Speyside's Strathisla malt.", style_zh: "以斯佩賽 Strathisla 單一麥芽為核心調和，展現果園水果、石楠與蜂蜜的柔順平衡風格。", tags_en: ["Orchard Fruit", "Heather Honey", "Vanilla", "Hazelnut"], tags_zh: ["果園水果", "石楠蜂蜜", "香草", "榛果"], notes_en: { nose: "Aromatic infusion of wild herbs, heather, honey and orchard fruits.", palate: "Round and creamy with rich honey, ripe apples, vanilla, hazelnut and butterscotch.", finish: "Rich, smooth and lingering." }, notes_zh: { nose: "野生草本、石楠花、蜂蜜與果園水果的芬芳氣息。", palate: "圓潤柔滑，帶有濃郁蜂蜜、熟蘋果、香草、榛果與奶油太妃糖風味。", finish: "醇厚滑順，餘韻悠長。" } },
-           { code: "SMCRAYSMSWQT", region: "Scotch", isPromo: true, img: "images/SMCRAYSMSWQT.png", name_en: "Crabbie's Yardhead Single Malt Scotch Whisky", name_zh: "克拉比雅德蘇格蘭單一麥芽威士忌", glass: "MOP10", bottle: "MOP160", promoBottle: "MOP130", style_en: "Highland single malt matured exclusively in ex-bourbon casks, crisp & approachable.", style_zh: "於蘇格蘭高地蒸餾並完全以波本桶熟成，帶有餅乾、香草、柑橘與焦糖的親切個性。", tags_en: ["Biscuit", "Vanilla", "Sweet Apple", "Caramel"], tags_zh: ["餅乾", "香草", "甜蘋果", "焦糖"], notes_en: { nose: "Fresh notes of biscuit, vanilla, citrus and sweet green apple.", palate: "Light and vibrant with sweet caramel, poached pear, vanilla pod and gentle spice.", finish: "Clean, crisp and smooth with lingering sweet malt." }, notes_zh: { nose: "清新餅乾、香草、柑橘與甜青蘋果香氣。", palate: "輕盈活潑，帶有焦糖甜香、燉梨、香草莢與柔和辛香料。", finish: "乾淨俐落且順口，伴隨持久的甜美麥芽餘韻。" } },
-           { code: "SWGLEN12YOQT", region: "Scotch", isPromo: true, img: "images/SWGLEN12YOQT.jpg", name_en: "Glenglassaugh 12YO Highland Single Malt Scotch Whisky", name_zh: "格蘭格拉索12年高地單一麥芽威士忌", glass: "MOP10", bottle: "MOP440", promoBottle: "MOP330", style_en: "Coastal Highland single malt matured in Bourbon, Sherry & Red Wine casks.", style_zh: "於波本桶、雪莉桶與紅酒桶熟成，融合海岸清新海風與豐潤熱帶及果園果香。", tags_en: ["Sweet Apricot", "Fig", "Toasted Vanilla", "Sea Breeze"], tags_zh: ["甜杏桃", "無花果", "烘烤香草", "清新海風"], notes_en: { nose: "Sweet coastal waves of ripe apricot and fig merge with toasted vanilla and tropical fruit.", palate: "Candied pistachio, date and sweet fig, intertwined with morello cherry and whipped cream.", finish: "Rich, warming and coastal with lingering fruit sweetness." }, notes_zh: { nose: "成熟杏桃與無花果的甜美海岸氣息，融合烘烤香草與熱帶果香。", palate: "糖漬開心果、椰棗與甜無花果，交織酸櫻桃與鮮奶油細膩口感。", finish: "醇厚溫暖並帶有海岸氣息，果甜餘韻綿延。" } },
-           { code: "SWGLENPHQT", region: "Scotch", isPromo: true, img: "images/SWGLENPHQT.png", name_en: "Glenglassaugh Portsoy Highland Single Malt Whisky", name_zh: "格蘭格拉索波特索高地單一麥芽威士忌", glass: "MOP10", bottle: "MOP530", promoBottle: "MOP380", style_en: "Richly peated coastal single malt matured in Sherry, Bourbon & Port casks.", style_zh: "重泥煤海岸風格單一麥芽威士忌，於雪莉桶、波本桶與波特酒桶熟成，煙燻與果韻交織。", tags_en: ["Maritime Peat", "Dark Soy", "Blackberry", "Sea Salt"], tags_zh: ["海岸泥煤", "深色果醬", "黑莓", "海鹽"], notes_en: { nose: "Rich maritime waves infused with tropical fruit, sherried dark soy, liquorice and kelp.", palate: "Full-bodied with dark chocolate, fermented soy, charred mango and treacle, tempered with sea salt.", finish: "Long, lingering coastal peat smoke and sweet spice." }, notes_zh: { nose: "濃郁海浪氣息融入熱帶水果、雪莉醇香、甘草與海藻芬芳。", palate: "酒體飽滿，呈現黑巧克力、炙烤芒果與黑糖蜜風味，並以海鹽平衡。", finish: "悠長綿延的海岸泥煤煙燻與甜美辛香尾韻。" } },
-           { code: "SMGLENAL8QT", region: "Scotch", isPromo: true, img: "images/SMGLENAL8QT.jpg", name_en: "Glenallachie 8 year old Single Malt Whisky", name_zh: "艾樂奇8年單一麥芽威士忌", glass: "MOP10", bottle: "MOP620", promoBottle: "MOP320", style_en: "Matured in Pedro Ximénez, Oloroso Sherry, Virgin Oak & Red Wine casks.", style_zh: "於 PX 與 Oloroso 雪莉桶、全新橡木桶及紅酒桶熟成，展現濃郁蜂蜜、太妃糖與香料果乾風味。", tags_en: ["Heather Honey", "Butterscotch", "Cinnamon", "Dried Sultanas"], tags_zh: ["石楠蜂蜜", "奶油太妃糖", "肉桂", "葡萄乾"], notes_en: { nose: "Waves of heather honey, butterscotch and cinnamon, followed by ginger, toasted almonds and mocha.", palate: "Lashings of treacle, dried sultanas and butterscotch, fused with cinnamon, peppermint and honeycomb.", finish: "Rich, warming and lingering with sweet spice." }, notes_zh: { nose: "層層石楠蜂蜜、奶油太妃糖與肉桂香氣，隨後綻放生薑、烤杏仁與摩卡氣息。", palate: "豐富黑糖蜜、葡萄乾與奶油太妃糖，融合肉桂、薄荷與蜂巢甜香。", finish: "濃郁溫暖且悠長，伴隨甜美辛香料尾韻。" } },
-           { code: "SMGLENAL13QT", region: "Scotch", isPromo: true, img: "images/SMGLENAL13QT.jpg", name_en: "Glenallachie 13 YO Year of the Horse Limited Edition Whisky", name_zh: "艾樂奇13年馬年限定版威士忌", glass: "MOP10", bottle: "MOP810", promoBottle: "MOP580", style_en: "Limited zodiac release expertly matured by Billy Walker in Sherry & Virgin Oak casks.", style_zh: "由 Billy Walker 團隊精心選桶熟成的生肖限定版，融合深色果乾、烘焙香料與濃郁雪莉層次。", tags_en: ["Dark Sherry", "Roasted Chestnut", "Spiced Fig", "Dark Chocolate"], tags_zh: ["深邃雪莉", "烤栗子", "香料無花果", "黑巧克力"], notes_en: { nose: "Rich heather honey, spiced fig, roasted chestnuts and dark orchard fruits.", palate: "Full-bodied layers of dark chocolate, treacle, candied orange peel and warm baking spices.", finish: "Long, opulent finish with lingering cocoa and toasted oak." }, notes_zh: { nose: "濃郁石楠蜂蜜、香料無花果、烤栗子與深色果園水果香氣。", palate: "酒體飽滿，呈現黑巧克力、黑糖蜜、糖漬橙皮與溫暖烘焙香料層次。", finish: "悠長華麗，伴隨持久可可與烘烤橡木餘韻。" } },
-           { code: "SWBUSHMIORIGQT", region: "Irish", isPromo: true, img: "images/SWBUSHMIORIGQT.png", name_en: "Bushmills Original Irish Whiskey", name_zh: "布什米爾愛爾蘭威士忌", glass: "MOP10", bottle: "MOP170", promoBottle: "MOP125", style_en: "Triple distilled Irish blend combining single malt with lighter grain whiskey.", style_zh: "愛爾蘭三次蒸餾經典調和威士忌，結合單一麥芽與輕盈穀物威士忌，柔順溫潤。", tags_en: ["Fresh Fruit", "Vanilla", "Honey", "Toasted Wood"], tags_zh: ["清新果香", "香草", "蜂蜜", "烘烤木香"], notes_en: { nose: "Light fruity and spicy aromas with notes of fresh orchard fruit and vanilla.", palate: "Smooth, warming and approachable with gentle honey, vanilla sweetness and toasted oak.", finish: "Crisp, clean and subtly sweet." }, notes_zh: { nose: "輕盈果香與柔和辛香，帶有新鮮果園水果與香草氣息。", palate: "順口溫潤且易於親近，展現淡雅蜂蜜、香草甜味與烘烤橡木風味。", finish: "清爽乾淨，帶有一絲甘甜尾韻。" } },
-           { code: "SMTHEPSMIWQT", region: "Irish", isPromo: true, img: "images/SMTHEPSMIWQT.jpg", name_en: "The Pogues Single Malt Irish Whiskey", name_zh: "桶客樂團愛爾蘭單一麥芽威士忌", glass: "MOP10", bottle: "MOP270", promoBottle: "MOP140", style_en: "Triple distilled Irish single malt aged in bourbon oak casks, vibrant & malty.", style_zh: "三次蒸餾愛爾蘭單一麥芽威士忌，於波本橡木桶熟成，兼具麥芽甜香與烤堅果層次。", tags_en: ["Toasted Malt", "Roasted Nuts", "Dark Chocolate", "Sweet Spice"], tags_zh: ["烘烤麥芽", "烤堅果", "黑巧克力", "甜美辛香"], notes_en: { nose: "Malty aromas with cracked nuts, dark chocolate and subtle floral hints.", palate: "Rich toasted barley, roasted almonds, sweet caramel and warm spice.", finish: "Smooth, balanced and lingering with sweet malt." }, notes_zh: { nose: "濃郁麥芽香氣，伴隨碎堅果、黑巧克力與細緻花香。", palate: "醇厚烘烤大麥、烤杏仁、甜焦糖與溫暖辛香料風味。", finish: "滑順平衡，甜美麥芽餘韻綿延。" } },
-           { code: "SWTHEPIWQT", region: "Irish", isPromo: true, img: "images/SWTHEPIWQT.jpg", name_en: "The Pogues Irish Whiskey", name_zh: "桶客樂團愛爾蘭威士忌", glass: "MOP10", bottle: "MOP240", promoBottle: "MOP140", style_en: "Spirited Irish blend of single malt and grain whiskeys matured in bourbon casks.", style_zh: "融合愛爾蘭單一麥芽與穀物威士忌的經典調和款，展現麥芽、堅果、香料與深色水果氣息。", tags_en: ["Malt", "Toasted Nuts", "Dark Fruit", "Vanilla Spice"], tags_zh: ["麥芽", "烤堅果", "深色水果", "香草辛香"], notes_en: { nose: "Aromas of malt, cracked nuts, sweet spice and dark dried fruits.", palate: "Smooth and lively with toasted cereal, vanilla, caramel and gentle peppery spice.", finish: "Clean, warming and approachable." }, notes_zh: { nose: "麥芽、碎堅果、甜美辛香料與深色果乾香氣。", palate: "順口而富活力，帶有烘烤穀物、香草、焦糖與柔和胡椒辛香。", finish: "乾淨溫潤，平易近人。" } },
-           { code: "SWSTARWATFDQT", region: "Australian", isPromo: true, img: "images/SWSTARWATFDQT.jpg", name_en: "Starward Two Fold Double Grain Whisky", name_zh: "星世Two Fold雙穀物威士忌", glass: "MOP10", bottle: "MOP430", promoBottle: "MOP240", style_en: "Wheat & malt double grain aged in Australian red wine casks.", style_zh: "小麥與麥芽雙穀物，全數於澳洲在地紅酒桶熟成，極具果香。", tags_en: ["Red Berries", "Vanilla", "Banana Bread", "Red Wine"], tags_zh: ["紅莓果", "香草", "香蕉麵包", "紅酒單寧"], notes_en: { nose: "Bright tropical fruits, mixed red berries, vanilla, cereal.", palate: "Balanced red fruit and vanilla with a nice cereal backbone.", finish: "Delicate and long with mild wine tannins." }, notes_zh: { nose: "鮮豔紅莓、香草、香蕉麵包與烘烤橡木。", palate: "紅果實與香草平衡，帶有烤穀物骨架。", finish: "乾爽平衡，帶有柔和紅酒單寧感與辛香。" } }
+           { code: "SMCRAYSMSWQT", region: "Scotch", isPromo: true, img: "images/SMCRAYSMSWQT.png", name_en: "Crabbie's Yardhead Single Malt Scotch Whisky", name_zh: "克拉比雅德蘇格蘭單一麥芽威士忌", glass: "MOP10", bottle: "MOP160", promoBottle: "MOP130", style_en: "Highland single malt matured exclusively in ex-bourbon casks—crisp, sweet, and effortlessly versatile.", style_zh: "於蘇格蘭高地蒸餾並全程以美國波本桶熟成，風格明亮親切，展現香草餅乾、甜蘋果與焦糖氣息。", tags_en: ["Sweet Biscuit", "Vanilla", "Green Apple", "Caramel"], tags_zh: ["牛油餅乾", "香草", "甜蘋果", "焦糖"], notes_en: { nose: "Fresh and inviting with sweet biscuit, creamy vanilla, bright citrus, and crisp green apple.", palate: "Light and lively, layering soft caramel, poached pear, vanilla pod, and gentle warming spice.", finish: "Clean, crisp, and smooth with lingering sweet malted barley." }, notes_zh: { nose: "清新迷人，散發牛油餅乾、柔滑香草、明亮柑橘與清脆青蘋果香氣。", palate: "輕盈活潑，展現柔和焦糖、糖煮洋梨、香草莢與細緻辛香。", finish: "乾淨俐落且柔順易飲，伴隨持久的甜美麥芽餘韻。" } },
+           { code: "SWGLEN12YOQT", region: "Scotch", isPromo: true, img: "images/SWGLEN12YOQT.jpg", name_en: "Glenglassaugh 12YO Highland Single Malt Scotch Whisky", name_zh: "格蘭格拉索12年高地單一麥芽威士忌", glass: "MOP10", bottle: "MOP440", promoBottle: "MOP330", style_en: "Coastal Highland single malt matured in Bourbon, Sherry, and Red Wine casks—lush, tropical, and maritime.", style_zh: "於波本桶、雪莉桶與紅酒桶熟成，融合海岸清新海風與豐潤杏桃、無花果及熱帶果香。", tags_en: ["Sweet Apricot", "Ripe Fig", "Toasted Vanilla", "Sea Breeze"], tags_zh: ["甜杏桃", "熟無花果", "烘烤香草", "清新海風"], notes_en: { nose: "Sweet coastal waves of ripe apricot and fig mingling with toasted vanilla and tropical fruit.", palate: "Lush and creamy with candied pistachio, date, sweet fig, morello cherry, and whipped cream.", finish: "Rich, warming, and gently maritime with lingering ripe fruit sweetness." }, notes_zh: { nose: "熟杏桃與無花果的甜美海岸氣息，融合烘烤香草與熱帶果香。", palate: "豐潤細滑，展現糖漬開心果、椰棗、甜無花果、酸櫻桃與鮮忌廉口感。", finish: "醇厚溫潤且透出淡雅海風氣息，熟果甜韻綿延不散。" } },
+           { code: "SWGLENPHQT", region: "Scotch", isPromo: true, img: "images/SWGLENPHQT.png", name_en: "Glenglassaugh Portsoy Highland Single Malt Whisky", name_zh: "格蘭格拉索波特索高地單一麥芽威士忌", glass: "MOP10", bottle: "MOP530", promoBottle: "MOP380", style_en: "Richly peated coastal Highland single malt matured in Sherry, Bourbon, and Port casks—deep, smoky, and maritime.", style_zh: "重泥煤海岸高地單一麥芽，於雪莉桶、波本桶與波特酒桶熟成，展現濃郁海岸泥煤、黑朱古力與海鹽層次。", tags_en: ["Maritime Peat", "Dark Treacle", "Dark Chocolate", "Sea Salt"], tags_zh: ["海岸泥煤", "黑糖蜜", "黑朱古力", "海鹽"], notes_en: { nose: "Rich maritime waves infused with tropical fruit, sherried dark fruit, liquorice, and sea kelp.", palate: "Full-bodied and savory-sweet with dark chocolate, charred mango, black treacle, and crisp sea salt.", finish: "Long, warming, and evocative with lingering coastal peat smoke and sweet spice." }, notes_zh: { nose: "濃郁海浪與海藻氣息融入熱帶水果、深色雪莉果乾與甘草芬芳。", palate: "酒體飽滿深邃，呈現黑朱古力、炙烤芒果與黑糖蜜風味，並以微鹹海鹽巧妙平衡。", finish: "悠長溫暖，海岸泥煤煙燻與甜美辛香在口中久久縈繞。" } },
+           { code: "SMGLENAL8QT", region: "Scotch", isPromo: true, img: "images/SMGLENAL8QT.jpg", name_en: "Glenallachie 8 year old Single Malt Whisky", name_zh: "艾樂奇8年單一麥芽威士忌", glass: "MOP10", bottle: "MOP620", promoBottle: "MOP320", style_en: "Crafted by Billy Walker in PX & Oloroso sherry, Virgin Oak, and Red Wine casks—rich, honeyed, and deeply spiced.", style_zh: "由大師 Billy Walker 嚴選 PX 與 Oloroso 雪莉桶、全新橡木桶及紅酒桶熟成，蜂蜜、奶油太妃糖與辛香層次出眾。", tags_en: ["Heather Honey", "Butterscotch", "Cinnamon", "Dried Sultanas"], tags_zh: ["石楠花蜜", "奶油太妃糖", "肉桂", "葡萄乾"], notes_en: { nose: "Waves of heather honey, butterscotch, and cinnamon followed by ginger, toasted almonds, and mocha.", palate: "Generous layers of treacle, dried sultanas, and butterscotch fused with cinnamon, peppermint, and honeycomb.", finish: "Rich, warming, and lingering with sweet oak spice and dark honey." }, notes_zh: { nose: "層層石楠花蜜、奶油太妃糖與肉桂香氣撲鼻，隨後綻放生薑、烤杏仁與摩卡氣息。", palate: "豐厚黑糖蜜、葡萄乾與奶油太妃糖，融合肉桂、薄荷與蜂巢甜香，飽滿迷人。", finish: "醇厚溫暖且悠長，伴隨甜美辛香料與深色蜂蜜餘韻。" } },
+           { code: "SMGLENAL13QT", region: "Scotch", isPromo: true, img: "images/SMGLENAL13QT.jpg", name_en: "Glenallachie 13 YO Year of the Horse Limited Edition Whisky", name_zh: "艾樂奇13年馬年限定版威士忌", glass: "MOP10", bottle: "MOP810", promoBottle: "MOP580", style_en: "Limited zodiac edition expertly matured by Billy Walker in Sherry and Virgin Oak casks—opulent, dark, and collectible.", style_zh: "由 Billy Walker 團隊精心選桶熟成的生肖限量版，融合深邃雪莉果乾、烤栗子與黑朱古力華麗層次。", tags_en: ["Dark Sherry", "Roasted Chestnut", "Spiced Fig", "Dark Chocolate"], tags_zh: ["深邃雪莉", "烤栗子", "香料無花果", "黑朱古力"], notes_en: { nose: "Opulent heather honey, spiced fig, roasted chestnuts, and dark stewed orchard fruits.", palate: "Full-bodied and velvety with dark chocolate, rich treacle, candied orange peel, and warm baking spices.", finish: "Long, decadent, and warming with lingering cocoa and toasted oak." }, notes_zh: { nose: "濃郁石楠花蜜、香料無花果、烤栗子與深色熟果香氣交織。", palate: "酒體飽滿如絲，展現黑朱古力、黑糖蜜、糖漬橙皮與溫暖烘焙香料層次。", finish: "悠長華麗，收尾伴隨持久可可與烘烤橡木餘韻。" } },
+           { code: "SWBUSHMIORIGQT", region: "Irish", isPromo: true, img: "images/SWBUSHMIORIGQT.png", name_en: "Bushmills Original Irish Whiskey", name_zh: "布什米爾愛爾蘭威士忌", glass: "MOP10", bottle: "MOP170", promoBottle: "MOP125", style_en: "Triple-distilled Irish blend marrying single malt with lighter grain whiskey—silky, gentle, and timeless.", style_zh: "源自全球最古老持牌酒廠，結合三次蒸餾單一麥芽與輕盈穀物威士忌，口感柔順溫潤、平易近人。", tags_en: ["Fresh Fruit", "Vanilla", "Honey", "Toasted Oak"], tags_zh: ["清新果香", "香草", "蜂蜜", "烘烤橡木"], notes_en: { nose: "Light, bright, and inviting with fresh orchard fruit, creamy vanilla, and a touch of gentle spice.", palate: "Exceptionally smooth and warming with honeyed sweetness, vanilla fudge, and soft toasted oak.", finish: "Crisp, clean, and delicately sweet." }, notes_zh: { nose: "輕盈明亮，散發新鮮果園水果、柔滑香草與淡雅辛香氣息。", palate: "極致順口溫潤，呈現蜂蜜甜韻、香草軟糖與柔和烘烤橡木風味。", finish: "清爽乾淨，尾韻透出一絲細緻甘甜。" } },
+           { code: "SMTHEPSMIWQT", region: "Irish", isPromo: true, img: "images/SMTHEPSMIWQT.jpg", name_en: "The Pogues Single Malt Irish Whiskey", name_zh: "桶客樂團愛爾蘭單一麥芽威士忌", glass: "MOP10", bottle: "MOP270", promoBottle: "MOP140", style_en: "Triple-distilled Irish single malt aged in bourbon oak casks—vibrant, malty, and richly nutty.", style_zh: "於愛爾蘭西科克三次蒸餾並經波本橡木桶熟成，兼具濃郁麥芽甜香、烤堅果與黑朱古力個性。", tags_en: ["Toasted Malt", "Roasted Nuts", "Dark Chocolate", "Warm Spice"], tags_zh: ["烘烤麥芽", "烤堅果", "黑朱古力", "溫潤辛香"], notes_en: { nose: "Inviting aromas of toasted malted barley, cracked nuts, dark chocolate, and delicate floral hints.", palate: "Smooth and expressive with roasted almonds, sweet caramel, rich malt, and gentle warming spice.", finish: "Balanced, smooth, and lingering with sweet toasted malt." }, notes_zh: { nose: "散發誘人烘烤大麥、碎堅果、黑朱古力與細緻花香。", palate: "滑順而富層次，呈現烤杏仁、香甜焦糖、濃郁麥芽與溫潤辛香。", finish: "平衡順口，甜美烘烤麥芽餘韻綿延。" } },
+           { code: "SWTHEPIWQT", region: "Irish", isPromo: true, img: "images/SWTHEPIWQT.jpg", name_en: "The Pogues Irish Whiskey", name_zh: "桶客樂團愛爾蘭威士忌", glass: "MOP10", bottle: "MOP240", promoBottle: "MOP140", style_en: "Spirited Irish blend of 50% single malt and 50% grain whiskey aged in bourbon casks—lively, smooth, and malty.", style_zh: "以高比例 50% 單一麥芽與 50% 穀物威士忌於波本桶熟成調和，酒體活潑順口，麥芽與深色果乾交織。", tags_en: ["Sweet Malt", "Cracked Nuts", "Dark Fruit", "Vanilla Spice"], tags_zh: ["甜美麥芽", "碎堅果", "深色果乾", "香草辛香"], notes_en: { nose: "Aromatic notes of sweet malt, cracked nuts, gentle spice, and dark dried fruits.", palate: "Smooth and lively with toasted cereal, creamy vanilla, caramel, and a subtle peppery lift.", finish: "Clean, warming, and effortlessly approachable." }, notes_zh: { nose: "交織甜美麥芽、碎堅果、柔和辛香料與深色果乾芬芳。", palate: "順口而富活力，展現烘烤穀物、柔滑香草、焦糖與一抹輕盈胡椒辛香。", finish: "乾淨溫潤，圓潤易飲。" } },
+           { code: "SWSTARWATFDQT", region: "Australian", isPromo: true, img: "images/SWSTARWATFDQT.jpg", name_en: "Starward Two Fold Double Grain Whisky", name_zh: "星世Two Fold雙穀物威士忌", glass: "MOP10", bottle: "MOP430", promoBottle: "MOP240", style_en: "Melbourne double-grain whisky marrying wheat and single malt, matured exclusively in Australian red wine barrels.", style_zh: "墨爾本小麥與大麥芽雙穀物威士忌，全數於新鮮澳洲紅酒桶熟成，綻放明亮紅莓與香草果韻。", tags_en: ["Red Berries", "Creamy Vanilla", "Banana Bread", "Red Wine Oak"], tags_zh: ["新鮮紅莓", "柔滑香草", "香蕉麵包", "紅酒木韻"], notes_en: { nose: "Bright red berries, ripe tropical fruit, creamy vanilla, and warm toasted oak.", palate: "Smooth and balanced, layering juicy red fruit and vanilla over a soft, spiced wheat-and-malt backbone.", finish: "Crisp, delicate, and lingering with gentle Australian red wine tannins." }, notes_zh: { nose: "綻放鮮明紅莓、熱帶水果、柔滑香草與溫暖烘烤橡木氣息。", palate: "口感順滑平衡，多汁紅果與香草層次包裹著柔和微辛的小麥與麥芽骨架。", finish: "乾爽細膩而悠長，伴隨柔和的澳洲紅酒單寧與淡雅辛香尾韻。" } }
         ];
 
         const tastingRegions = {
@@ -1033,14 +1802,158 @@
         let currentLang = "en";
         let currentRegion = "All";
         let currentPromoRegion = "All";
+        let currentBrandRegion = "All";
+        let activeModalItem = null;
+        let favorites = loadFavorites();
+
+        function loadFavorites() {
+            try {
+                const raw = localStorage.getItem("whiskyShine2026Favs");
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem("whiskyShine2026Favs", JSON.stringify(favorites));
+            } catch (e) {}
+        }
+
+        function parsePrice(str) {
+            if (!str || str === "-") return Number.POSITIVE_INFINITY;
+            const num = parseFloat(String(str).replace(/[^0-9.]/g, ""));
+            return isNaN(num) ? Number.POSITIVE_INFINITY : num;
+        }
+
+        function getDiscountPercent(item) {
+            if (!item.isPromo || !item.promoBottle) return 0;
+            const orig = parsePrice(item.bottle);
+            const promo = parsePrice(item.promoBottle);
+            if (!isFinite(orig) || !isFinite(promo) || orig <= promo) return 0;
+            return Math.round(((orig - promo) / orig) * 100);
+        }
+
+        function isFavorite(code) {
+            return favorites.includes(code);
+        }
+
+        function toggleFavorite(code, event) {
+            if (event) event.stopPropagation();
+            if (isFavorite(code)) {
+                favorites = favorites.filter(c => c !== code);
+            } else {
+                favorites.push(code);
+            }
+            saveFavorites();
+            updateFavHeaderUI();
+            renderGrid();
+            renderPromoGrid();
+            if (activeModalItem && activeModalItem.code === code) {
+                updateModalFavButton(code);
+            }
+            if (document.getElementById("favModal").style.display === "flex") {
+                renderFavList();
+            }
+        }
+
+        function toggleCurrentModalFav() {
+            if (activeModalItem) {
+                toggleFavorite(activeModalItem.code);
+            }
+        }
+
+        function updateFavHeaderUI() {
+            const countPill = document.getElementById("favCountPill");
+            const headerBtn = document.getElementById("favHeaderBtn");
+            countPill.innerText = favorites.length;
+            headerBtn.classList.toggle("has-items", favorites.length > 0);
+        }
+
+        function updateModalFavButton(code) {
+            const btn = document.getElementById("modalFavBtn");
+            const text = document.getElementById("modalFavText");
+            const active = isFavorite(code);
+            btn.classList.toggle("active", active);
+            text.innerText = active
+                ? (currentLang === "en" ? "Saved" : "已收藏")
+                : (currentLang === "en" ? "Save" : "加入清單");
+        }
+
+        function updateSortOptions() {
+            const productSort = document.getElementById("productSort");
+            const pVal = productSort.value;
+            productSort.innerHTML = currentLang === "en"
+                ? `
+                    <option value="default">Sort: Featured</option>
+                    <option value="glass-asc">Glass Price: Low → High</option>
+                    <option value="glass-desc">Glass Price: High → Low</option>
+                    <option value="bottle-asc">Bottle Value: Low → High</option>
+                    <option value="bottle-desc">Bottle Value: High → Low</option>
+                  `
+                : `
+                    <option value="default">排序：精選推薦</option>
+                    <option value="glass-asc">單杯價格：由低至高</option>
+                    <option value="glass-desc">單杯價格：由高至低</option>
+                    <option value="bottle-asc">整支價值：由低至高</option>
+                    <option value="bottle-desc">整支價值：由高至低</option>
+                  `;
+            productSort.value = pVal;
+
+            const promoSort = document.getElementById("promoSort");
+            const prVal = promoSort.value;
+            promoSort.innerHTML = currentLang === "en"
+                ? `
+                    <option value="default">Sort: Featured</option>
+                    <option value="promo-asc">Promo Price: Low → High</option>
+                    <option value="promo-desc">Promo Price: High → Low</option>
+                    <option value="discount-desc">Biggest Discount</option>
+                  `
+                : `
+                    <option value="default">排序：精選推薦</option>
+                    <option value="promo-asc">優惠價：由低至高</option>
+                    <option value="promo-desc">優惠價：由高至低</option>
+                    <option value="discount-desc">折扣幅度最高</option>
+                  `;
+            promoSort.value = prVal;
+        }
 
         window.onload = () => {
+            const regularCount = whiskies.filter(w => !w.isPromo).length;
+            const promoCount = whiskies.filter(w => w.isPromo).length;
+            document.getElementById("navCountProducts").innerText = regularCount;
+            document.getElementById("navCountPromo").innerText = promoCount;
+            document.getElementById("navCountBrands").innerText = brandsData.length;
+            document.getElementById("statRegularCount").innerText = regularCount;
+            document.getElementById("statPromoCount").innerText = promoCount;
+            document.getElementById("statBrandCount").innerText = brandsData.length;
+
+            updateFavHeaderUI();
+            updateSortOptions();
             renderTabs();
             renderPromoTabs();
+            renderBrandTabs();
             renderGrid();
             renderPromoGrid();
             renderBrands();
         };
+
+        window.addEventListener("scroll", () => {
+            const btn = document.getElementById("backToTopBtn");
+            if (window.scrollY > 360) {
+                btn.classList.add("visible");
+            } else {
+                btn.classList.remove("visible");
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeModal();
+                closeFavModal();
+            }
+        });
 
         function switchView(viewName) {
             const productsView = document.getElementById("productsView");
@@ -1076,25 +1989,51 @@
             currentLang = currentLang === "en" ? "zh" : "en";
             document.documentElement.lang = currentLang === "en" ? "en" : "zh-Hant";
             document.getElementById("langToggle").innerText = currentLang === "en" ? "繁體中文" : "English";
+            document.getElementById("favHeaderLabel").innerText = currentLang === "en" ? "Tasting List" : "品鑑清單";
             
             // Search placeholders
             document.getElementById("searchInput").placeholder = currentLang === "en" ? "Search whisky name, code, flavor tags..." : "搜尋威士忌名稱、編號、風味標籤...";
             document.getElementById("promoSearchInput").placeholder = currentLang === "en" ? "Search special offer whiskies..." : "搜尋活動優惠推介威士忌...";
+            document.getElementById("brandSearchInput").placeholder = currentLang === "en" ? "Search distillery or brand name..." : "搜尋酒廠或品牌名稱...";
 
-            // Top View Nav Titles based on language
-            document.getElementById("btnViewProducts").innerText = currentLang === "en" ? "Tasting Selection" : "精選品鑑區";
-            document.getElementById("btnViewPromo").innerText = currentLang === "en" ? "Special Offers" : "活動優惠推介區";
-            document.getElementById("btnViewBrands").innerText = currentLang === "en" ? "Brand Introductions" : "品牌介紹";
+            // Top View Nav Titles
+            document.getElementById("navTextProducts").innerText = currentLang === "en" ? "Tasting Selection" : "精選品鑑區";
+            document.getElementById("navTextPromo").innerText = currentLang === "en" ? "Special Offers" : "活動優惠推介區";
+            document.getElementById("navTextBrands").innerText = currentLang === "en" ? "Brand Introductions" : "品牌介紹";
 
+            // Hero copy
+            document.getElementById("productsEyebrow").innerText = currentLang === "en" ? "SEAPOWER CURATED SHOWCASE" : "凱權精選威士忌展區";
+            document.getElementById("productsSubtitle").innerText = currentLang === "en"
+                ? "Explore rare single malts and iconic blends from Scotland, Japan, and Taiwan. Tap any bottle for full tasting notes."
+                : "細味來自蘇格蘭、日本及台灣的珍稀單一麥芽與經典調和威士忌。點擊任何酒款查看完整品飲筆記。";
+            document.getElementById("statRegularLabel").innerText = currentLang === "en" ? "Expressions" : "精選酒款";
+            document.getElementById("statPourLabel").innerText = currentLang === "en" ? "Tasting Pour" : "單杯容量";
+
+            document.getElementById("promoEyebrow").innerText = currentLang === "en" ? "★ EVENT EXCLUSIVE OFFERS" : "★ 現場限定整支優惠";
             document.getElementById("promoTitle").innerText = currentLang === "en" ? "Special Offers" : "活動優惠推介區";
+            document.getElementById("promoBannerNote").innerText = currentLang === "en"
+                ? "Enjoy special event-only full bottle prices alongside MOP10 tasting pours!"
+                : "精選佳釀單杯品鑑僅需 MOP10，現場購買整支更享超值活動限定優惠價！";
+            document.getElementById("statPromoGlassLabel").innerText = currentLang === "en" ? "Per 15ml Glass" : "每杯 15ml";
+            document.getElementById("statPromoLabel").innerText = currentLang === "en" ? "Promo Bottles" : "優惠酒款";
+
+            document.getElementById("brandsEyebrow").innerText = currentLang === "en" ? "DISTILLERIES & HERITAGE" : "酒廠故事與工藝傳承";
             document.getElementById("brandsTitle").innerText = currentLang === "en" ? "Brand Introductions" : "品牌介紹";
+            document.getElementById("brandsSubtitle").innerText = currentLang === "en"
+                ? "Discover the stories, craftsmanship, and origins behind every distillery featured at Whisky Shine 2026."
+                : "深入了解 Whisky Shine 2026 各大參展酒廠的歷史淵源、蒸餾工藝與風味特色。";
+            document.getElementById("statBrandLabel").innerText = currentLang === "en" ? "Brands" : "參展品牌";
+            document.getElementById("statRegionLabel").innerText = currentLang === "en" ? "Regions" : "威士忌產區";
 
-            document.getElementById("promoBannerNote").innerHTML = currentLang === "en"
-                ? `<span>★</span><span>Event Exclusive Bottle Offers — Enjoy special by-the-bottle prices alongside MOP10 tasting pours!</span>`
-                : `<span>★</span><span>活動限定整支優惠 — 精選佳釀單杯僅需 MOP10，現場購買整支更享超值活動優惠價！</span>`;
+            document.getElementById("favModalTitle").innerText = currentLang === "en" ? "My Tasting List" : "我的品鑑清單";
+            document.getElementById("favModalSub").innerText = currentLang === "en"
+                ? "Bookmark whiskies you want to taste or purchase at the event."
+                : "收藏您想在現場品鑑或選購的心水威士忌。";
 
+            updateSortOptions();
             renderTabs();
             renderPromoTabs();
+            renderBrandTabs();
             renderGrid();
             renderPromoGrid();
             renderBrands();
@@ -1103,38 +2042,20 @@
         function renderTabs() {
             const tabsContainer = document.getElementById("categoryTabs");
             tabsContainer.innerHTML = "";
-            
-            const brandTabsContainer = document.getElementById("brandCategoryTabs");
-            brandTabsContainer.innerHTML = "";
 
-            if (!tastingRegions[currentLang][currentRegion]) {
-                currentRegion = "All";
-            }
+            const regularWhiskies = whiskies.filter(w => !w.isPromo && w.region !== "Irish" && w.region !== "Australian");
 
             Object.keys(tastingRegions[currentLang]).forEach(key => {
+                const count = key === "All" ? regularWhiskies.length : regularWhiskies.filter(w => w.region === key).length;
                 const btn = document.createElement("button");
                 btn.className = `tab-btn ${currentRegion === key ? 'active' : ''}`;
-                btn.innerText = tastingRegions[currentLang][key];
+                btn.innerHTML = `<span>${tastingRegions[currentLang][key]}</span><span class="tab-count">${count}</span>`;
                 btn.onclick = () => {
                     currentRegion = key;
                     renderTabs();
                     renderGrid();
-                    renderBrands();
                 };
                 tabsContainer.appendChild(btn);
-            });
-
-            Object.keys(allRegions[currentLang]).forEach(key => {
-                const brandBtn = document.createElement("button");
-                brandBtn.className = `tab-btn ${currentRegion === key ? 'active' : ''}`;
-                brandBtn.innerText = allRegions[currentLang][key];
-                brandBtn.onclick = () => {
-                    currentRegion = key;
-                    renderTabs();
-                    renderGrid();
-                    renderBrands();
-                };
-                brandTabsContainer.appendChild(brandBtn);
             });
         }
 
@@ -1142,11 +2063,14 @@
             const promoTabsContainer = document.getElementById("promoCategoryTabs");
             promoTabsContainer.innerHTML = "";
 
+            const promoWhiskies = whiskies.filter(w => w.isPromo);
             const promoRegions = ["All", "Scotch", "Irish", "Australian"];
+
             promoRegions.forEach(key => {
+                const count = key === "All" ? promoWhiskies.length : promoWhiskies.filter(w => w.region === key).length;
                 const btn = document.createElement("button");
                 btn.className = `tab-btn ${currentPromoRegion === key ? 'active' : ''}`;
-                btn.innerText = allRegions[currentLang][key];
+                btn.innerHTML = `<span>${allRegions[currentLang][key]}</span><span class="tab-count">${count}</span>`;
                 btn.onclick = () => {
                     currentPromoRegion = key;
                     renderPromoTabs();
@@ -1156,9 +2080,35 @@
             });
         }
 
+        function renderBrandTabs() {
+            const brandTabsContainer = document.getElementById("brandCategoryTabs");
+            brandTabsContainer.innerHTML = "";
+
+            Object.keys(allRegions[currentLang]).forEach(key => {
+                const count = key === "All" ? brandsData.length : brandsData.filter(b => b.region === key).length;
+                const brandBtn = document.createElement("button");
+                brandBtn.className = `tab-btn ${currentBrandRegion === key ? 'active' : ''}`;
+                brandBtn.innerHTML = `<span>${allRegions[currentLang][key]}</span><span class="tab-count">${count}</span>`;
+                brandBtn.onclick = () => {
+                    currentBrandRegion = key;
+                    renderBrandTabs();
+                    renderBrands();
+                };
+                brandTabsContainer.appendChild(brandBtn);
+            });
+        }
+
         function buildCardHTML(item) {
             const tagsHTML = (currentLang === "en" ? item.tags_en : item.tags_zh)
                 .map(tag => `<span class="tag">${tag}</span>`).join("");
+
+            const regionLabel = allRegions[currentLang][item.region] || item.region;
+            const discountPct = getDiscountPercent(item);
+            const saveBadgeHTML = discountPct > 0
+                ? `<span class="card-save-badge">${currentLang === "en" ? `SAVE ${discountPct}%` : `立省 ${discountPct}%`}</span>`
+                : "";
+
+            const favActive = isFavorite(item.code) ? "active" : "";
 
             const promoBadgeHTML = item.isPromo
                 ? `<div class="promo-ribbon">${currentLang === "en" ? "SPECIAL OFFER" : "活動優惠推介"}</div>`
@@ -1198,42 +2148,91 @@
                 `;
 
             return `
-                <div>
-                    ${promoBadgeHTML}
-                    <div class="card-header">
-                        <h3 class="card-title">${currentLang === "en" ? item.name_en : item.name_zh}</h3>
-                        <p class="card-subtitle">${currentLang === "en" ? item.name_zh : item.name_en}</p>
-                    </div>
-                    ${priceHTML}
+                <div class="card-media">
+                    <span class="card-region-pill">${regionLabel}</span>
+                    ${saveBadgeHTML}
+                    <button class="fav-btn ${favActive}" onclick="toggleFavorite('${item.code}', event)" aria-label="Toggle favorite">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </button>
+                    <img src="${item.img}" alt="${item.name_en}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${defaultBottleSVG}';">
                 </div>
-                <div class="tags">${tagsHTML}</div>
+                <div class="card-body">
+                    <div>
+                        ${promoBadgeHTML}
+                        <div class="card-header">
+                            <h3 class="card-title">${currentLang === "en" ? item.name_en : item.name_zh}</h3>
+                            <p class="card-subtitle">${currentLang === "en" ? item.name_zh : item.name_en}</p>
+                        </div>
+                        ${priceHTML}
+                    </div>
+                    <div class="tags">${tagsHTML}</div>
+                </div>
+            `;
+        }
+
+        function renderEmptyState(container, resetFnName) {
+            const title = currentLang === "en" ? "No matching whiskies found" : "找不到符合條件的項目";
+            const desc = currentLang === "en" ? "Try another keyword or clear your active filters." : "請嘗試其他關鍵字，或重設目前的篩選條件。";
+            const btnLabel = currentLang === "en" ? "Reset Filters" : "重設篩選";
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">🥃</div>
+                    <h3 class="empty-state-title">${title}</h3>
+                    <p class="empty-state-desc">${desc}</p>
+                    <button class="reset-btn" onclick="${resetFnName}()">${btnLabel}</button>
+                </div>
             `;
         }
 
         function renderGrid() {
             const grid = document.getElementById("whiskyGrid");
             const searchInput = document.getElementById("searchInput");
-            const searchKeyword = searchInput.value.toLowerCase();
+            const searchKeyword = searchInput.value.trim().toLowerCase();
+            const sortVal = document.getElementById("productSort").value;
             
             document.getElementById("clearProductSearch").style.display = searchKeyword ? "flex" : "none";
-
             grid.innerHTML = "";
 
-            const filtered = whiskies.filter(item => {
+            let filtered = whiskies.filter(item => {
                 if (item.isPromo) return false;
                 if (item.region === "Irish" || item.region === "Australian") return false;
                 const matchRegion = currentRegion === "All" || item.region === currentRegion;
                 const nameEn = item.name_en.toLowerCase();
                 const nameZh = item.name_zh.toLowerCase();
                 const code = item.code.toLowerCase();
-                const tags = (currentLang === "en" ? item.tags_en : item.tags_zh).join(" ").toLowerCase();
+                const tags = item.tags_en.concat(item.tags_zh).join(" ").toLowerCase();
                 
-                return matchRegion && (nameEn.includes(searchKeyword) || nameZh.includes(searchKeyword) || code.includes(searchKeyword) || tags.includes(searchKeyword));
+                return matchRegion && (!searchKeyword || nameEn.includes(searchKeyword) || nameZh.includes(searchKeyword) || code.includes(searchKeyword) || tags.includes(searchKeyword));
             });
+
+            if (sortVal === "glass-asc") {
+                filtered.sort((a, b) => parsePrice(a.glass) - parsePrice(b.glass));
+            } else if (sortVal === "glass-desc") {
+                filtered.sort((a, b) => {
+                    const pa = parsePrice(a.glass), pb = parsePrice(b.glass);
+                    if (!isFinite(pa) && !isFinite(pb)) return 0;
+                    if (!isFinite(pa)) return 1;
+                    if (!isFinite(pb)) return -1;
+                    return pb - pa;
+                });
+            } else if (sortVal === "bottle-asc") {
+                filtered.sort((a, b) => parsePrice(a.bottle) - parsePrice(b.bottle));
+            } else if (sortVal === "bottle-desc") {
+                filtered.sort((a, b) => parsePrice(b.bottle) - parsePrice(a.bottle));
+            }
+
+            document.getElementById("productsMeta").innerText = currentLang === "en"
+                ? `Showing ${filtered.length} expression${filtered.length === 1 ? '' : 's'}`
+                : `顯示 ${filtered.length} 款精選威士忌`;
+
+            if (filtered.length === 0) {
+                renderEmptyState(grid, "clearInput");
+                return;
+            }
 
             filtered.forEach(item => {
                 const card = document.createElement("div");
-                card.className = `card ${item.isPromo ? 'promo-card' : ''}`;
+                card.className = "card";
                 card.onclick = () => openModal(item);
                 card.innerHTML = buildCardHTML(item);
                 grid.appendChild(card);
@@ -1243,22 +2242,39 @@
         function renderPromoGrid() {
             const grid = document.getElementById("promoGrid");
             const searchInput = document.getElementById("promoSearchInput");
-            const searchKeyword = searchInput.value.toLowerCase();
+            const searchKeyword = searchInput.value.trim().toLowerCase();
+            const sortVal = document.getElementById("promoSort").value;
 
             document.getElementById("clearPromoSearch").style.display = searchKeyword ? "flex" : "none";
-
             grid.innerHTML = "";
 
-            const filtered = whiskies.filter(item => {
+            let filtered = whiskies.filter(item => {
                 if (!item.isPromo) return false;
                 const matchRegion = currentPromoRegion === "All" || item.region === currentPromoRegion;
                 const nameEn = item.name_en.toLowerCase();
                 const nameZh = item.name_zh.toLowerCase();
                 const code = item.code.toLowerCase();
-                const tags = (currentLang === "en" ? item.tags_en : item.tags_zh).join(" ").toLowerCase();
+                const tags = item.tags_en.concat(item.tags_zh).join(" ").toLowerCase();
 
-                return matchRegion && (nameEn.includes(searchKeyword) || nameZh.includes(searchKeyword) || code.includes(searchKeyword) || tags.includes(searchKeyword));
+                return matchRegion && (!searchKeyword || nameEn.includes(searchKeyword) || nameZh.includes(searchKeyword) || code.includes(searchKeyword) || tags.includes(searchKeyword));
             });
+
+            if (sortVal === "promo-asc") {
+                filtered.sort((a, b) => parsePrice(a.promoBottle) - parsePrice(b.promoBottle));
+            } else if (sortVal === "promo-desc") {
+                filtered.sort((a, b) => parsePrice(b.promoBottle) - parsePrice(a.promoBottle));
+            } else if (sortVal === "discount-desc") {
+                filtered.sort((a, b) => getDiscountPercent(b) - getDiscountPercent(a));
+            }
+
+            document.getElementById("promoMeta").innerText = currentLang === "en"
+                ? `Showing ${filtered.length} special offer${filtered.length === 1 ? '' : 's'}`
+                : `顯示 ${filtered.length} 款活動優惠酒款`;
+
+            if (filtered.length === 0) {
+                renderEmptyState(grid, "clearPromoInput");
+                return;
+            }
 
             filtered.forEach(item => {
                 const card = document.createElement("div");
@@ -1269,13 +2285,41 @@
             });
         }
 
+        function countBrandWhiskies(brandId) {
+            const kw = brandId.toLowerCase();
+            return whiskies.filter(item =>
+                item.name_en.toLowerCase().includes(kw) ||
+                item.name_zh.toLowerCase().includes(kw) ||
+                item.code.toLowerCase().includes(kw)
+            ).length;
+        }
+
         function renderBrands() {
             const brandGrid = document.getElementById("brandGrid");
+            const searchInput = document.getElementById("brandSearchInput");
+            const searchKeyword = searchInput ? searchInput.value.trim().toLowerCase() : "";
+
+            document.getElementById("clearBrandSearch").style.display = searchKeyword ? "flex" : "none";
             brandGrid.innerHTML = "";
 
             const filteredBrands = brandsData.filter(b => {
-                return currentRegion === "All" || b.region === currentRegion;
+                const matchRegion = currentBrandRegion === "All" || b.region === currentBrandRegion;
+                const matchText = !searchKeyword ||
+                    b.name_en.toLowerCase().includes(searchKeyword) ||
+                    b.name_zh.toLowerCase().includes(searchKeyword) ||
+                    b.region_en.toLowerCase().includes(searchKeyword) ||
+                    b.region_zh.toLowerCase().includes(searchKeyword);
+                return matchRegion && matchText;
             });
+
+            document.getElementById("brandsMeta").innerText = currentLang === "en"
+                ? `Showing ${filteredBrands.length} brand${filteredBrands.length === 1 ? '' : 's'}`
+                : `顯示 ${filteredBrands.length} 個參展品牌`;
+
+            if (filteredBrands.length === 0) {
+                renderEmptyState(brandGrid, "clearBrandInput");
+                return;
+            }
 
             filteredBrands.forEach(b => {
                 const brandCard = document.createElement("div");
@@ -1284,24 +2328,29 @@
                 const desc = currentLang === "en" ? b.desc_en : b.desc_zh;
                 const name = currentLang === "en" ? b.name_en : b.name_zh;
                 const region = currentLang === "en" ? b.region_en : b.region_zh;
+                const count = countBrandWhiskies(b.id);
+                const countLabel = currentLang === "en" ? `${count} Expression${count === 1 ? '' : 's'}` : `${count} 款佳釀`;
                 const btnText = currentLang === "en" ? `View ${b.name_en} Whiskies` : `查看 ${b.name_zh.split(' ')[0]} 旗下產品`;
 
                 brandCard.innerHTML = `
                     <div>
                         <div class="brand-card-header">
                             <div class="brand-card-logo-wrap">
-                                <img src="${b.logo}" alt="${b.name_en} Logo" class="brand-card-logo" onerror="this.onerror=null; this.src='${defaultLogoSVG}';">
+                                <img src="${b.logo}" alt="${b.name_en} Logo" class="brand-card-logo" loading="lazy" onerror="this.onerror=null; this.src='${defaultLogoSVG}';">
                             </div>
                             <div class="brand-card-title-group">
                                 <h3 class="brand-card-name">${name}</h3>
-                                <div class="brand-card-region">${region}</div>
+                                <div class="brand-card-meta">
+                                    <span class="brand-card-region">${region}</span>
+                                    <span class="brand-count-pill">${countLabel}</span>
+                                </div>
                             </div>
                         </div>
                         <div class="brand-card-desc">${desc}</div>
                     </div>
                     <button class="filter-products-btn" onclick="filterByBrand('${b.id}')">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                        ${btnText}
+                        <span>${btnText}</span>
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                     </button>
                 `;
                 brandGrid.appendChild(brandCard);
@@ -1318,17 +2367,25 @@
 
         function clearInput() {
             document.getElementById("searchInput").value = "";
+            document.getElementById("productSort").value = "default";
             currentRegion = "All";
             renderTabs();
             renderGrid();
-            renderBrands();
         }
 
         function clearPromoInput() {
             document.getElementById("promoSearchInput").value = "";
+            document.getElementById("promoSort").value = "default";
             currentPromoRegion = "All";
             renderPromoTabs();
             renderPromoGrid();
+        }
+
+        function clearBrandInput() {
+            document.getElementById("brandSearchInput").value = "";
+            currentBrandRegion = "All";
+            renderBrandTabs();
+            renderBrands();
         }
 
         function filterByBrand(brandKeyword) {
@@ -1355,19 +2412,28 @@
         }
 
         function openModal(item) {
+            activeModalItem = item;
             const modalImg = document.getElementById("modalImg");
             modalImg.src = item.img;
             modalImg.onerror = function() {
                 this.src = defaultBottleSVG;
             };
 
-            const modalPromoBadge = document.getElementById("modalPromoBadge");
-            modalPromoBadge.innerHTML = item.isPromo
-                ? `<div class="promo-ribbon" style="margin-bottom:8px;">${currentLang === "en" ? "SPECIAL OFFER" : "活動優惠推介"}</div>`
-                : "";
+            const regionLabel = allRegions[currentLang][item.region] || item.region;
+            const discountPct = getDiscountPercent(item);
+            let metaHTML = `<span class="brand-card-region">${regionLabel}</span><span class="modal-code-pill">${item.code}</span>`;
+            if (item.isPromo) {
+                metaHTML = `<span class="promo-ribbon" style="margin:0;">${currentLang === "en" ? "SPECIAL OFFER" : "活動優惠推介"}</span>` + metaHTML;
+            }
+            if (discountPct > 0) {
+                metaHTML += `<span class="promo-ribbon" style="margin:0;background:var(--promo-gold);color:#ffffff;border-color:var(--promo-gold);">${currentLang === "en" ? `SAVE ${discountPct}%` : `立省 ${discountPct}%`}</span>`;
+            }
+            document.getElementById("modalMetaRow").innerHTML = metaHTML;
             
             document.getElementById("modalTitle").innerText = currentLang === "en" ? item.name_en : item.name_zh;
             document.getElementById("modalSubtitle").innerText = currentLang === "en" ? item.name_zh : item.name_en;
+
+            updateModalFavButton(item.code);
 
             const modalPricesEl = document.getElementById("modalPrices");
             if (item.isPromo) {
@@ -1393,7 +2459,7 @@
                 modalPricesEl.className = "price-badge-container";
                 modalPricesEl.innerHTML = `
                     <div class="price-item">
-                        <span class="price-label">${currentLang === "en" ? "Glass Tasting (15ml)" : "單杯提供容量 (15ml)"}</span>
+                        <span class="price-label">${currentLang === "en" ? "Glass Tasting (15ml)" : "單杯品鑑 (15ml)"}</span>
                         <span class="price-value">${item.glass}</span>
                     </div>
                     <div class="price-item">
@@ -1403,13 +2469,16 @@
                 `;
             }
 
+            const tags = currentLang === "en" ? item.tags_en : item.tags_zh;
+            document.getElementById("modalTags").innerHTML = tags.map(t => `<span class="tag">${t}</span>`).join("");
+
             const notes = currentLang === "en" ? item.notes_en : item.notes_zh;
             const style = currentLang === "en" ? item.style_en : item.style_zh;
             
-            let notesHTML = `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Style:" : "風格:"}</strong> ${style}</div>`;
-            if(notes.nose) notesHTML += `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Nose:" : "香氣:"}</strong> ${notes.nose}</div>`;
-            if(notes.palate) notesHTML += `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Palate:" : "口感:"}</strong> ${notes.palate}</div>`;
-            if(notes.finish) notesHTML += `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Finish:" : "尾韻:"}</strong> ${notes.finish}</div>`;
+            let notesHTML = `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Style" : "風格"}</strong><span>${style}</span></div>`;
+            if (notes.nose) notesHTML += `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Nose" : "香氣"}</strong><span>${notes.nose}</span></div>`;
+            if (notes.palate) notesHTML += `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Palate" : "口感"}</strong><span>${notes.palate}</span></div>`;
+            if (notes.finish) notesHTML += `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Finish" : "尾韻"}</strong><span>${notes.finish}</span></div>`;
 
             document.getElementById("modalNotes").innerHTML = notesHTML;
             document.getElementById("detailModal").style.display = "flex";
@@ -1418,13 +2487,75 @@
 
         function closeModal() {
             document.getElementById("detailModal").style.display = "none";
-            document.body.style.overflow = "auto";
+            if (document.getElementById("favModal").style.display !== "flex") {
+                document.body.style.overflow = "auto";
+            }
         }
 
         function closeModalOnOverlay(e) {
             if (e.target.id === "detailModal") {
                 closeModal();
             }
+        }
+
+        function openFavModal() {
+            renderFavList();
+            document.getElementById("favModal").style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeFavModal() {
+            document.getElementById("favModal").style.display = "none";
+            if (document.getElementById("detailModal").style.display !== "flex") {
+                document.body.style.overflow = "auto";
+            }
+        }
+
+        function closeFavModalOnOverlay(e) {
+            if (e.target.id === "favModal") {
+                closeFavModal();
+            }
+        }
+
+        function renderFavList() {
+            const container = document.getElementById("favListContainer");
+            const savedItems = whiskies.filter(w => favorites.includes(w.code));
+
+            if (savedItems.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 28px 16px;">
+                        <div class="empty-state-icon">🤍</div>
+                        <h3 class="empty-state-title">${currentLang === "en" ? "Your tasting list is empty" : "您的品鑑清單目前為空"}</h3>
+                        <p class="empty-state-desc" style="margin-bottom:0;">${currentLang === "en" ? "Tap the heart icon on any whisky card to save it here." : "點擊任何威士忌卡片右上角的愛心圖示，即可收藏到這裡。"}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = "";
+            savedItems.forEach(item => {
+                const row = document.createElement("div");
+                row.className = "fav-item-row";
+                row.onclick = () => {
+                    closeFavModal();
+                    openModal(item);
+                };
+                const priceLine = item.isPromo
+                    ? `${currentLang === "en" ? "Glass" : "單杯"} ${item.glass} · ${currentLang === "en" ? "Promo" : "優惠價"} ${item.promoBottle}`
+                    : `${currentLang === "en" ? "Glass" : "單杯"} ${item.glass} · ${currentLang === "en" ? "Bottle" : "整支"} ${item.bottle}`;
+
+                row.innerHTML = `
+                    <div class="fav-item-thumb">
+                        <img src="${item.img}" alt="${item.name_en}" onerror="this.onerror=null; this.src='${defaultBottleSVG}';">
+                    </div>
+                    <div class="fav-item-info">
+                        <div class="fav-item-title">${currentLang === "en" ? item.name_en : item.name_zh}</div>
+                        <div class="fav-item-price">${priceLine}</div>
+                    </div>
+                    <button class="fav-remove-btn" onclick="toggleFavorite('${item.code}', event)" aria-label="Remove">&times;</button>
+                `;
+                container.appendChild(row);
+            });
         }
     </script>
 </body>
