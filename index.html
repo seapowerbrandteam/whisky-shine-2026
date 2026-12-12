@@ -703,6 +703,23 @@
             line-height: 1.3;
         }
 
+        .card-cask-line {
+            margin-top: 7px;
+            padding: 5px 8px;
+            background: var(--bg-color);
+            border-left: 2.5px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .card-cask-line strong {
+            color: var(--text-primary);
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
         .price-badge-container {
             background: var(--bg-color);
             border: 1px solid var(--border-color);
@@ -1812,9 +1829,12 @@
                     <span class="search-icon">
                         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </span>
-                    <input type="text" id="searchInput" class="search-bar" placeholder="Search whisky name, code, flavor tags..." oninput="handleSearchInput()">
+                    <input type="text" id="searchInput" class="search-bar" placeholder="Search whisky name, cask, flavor tags..." oninput="handleSearchInput()">
                     <button class="clear-btn" id="clearProductSearch" onclick="clearInput()" aria-label="Clear search">&times;</button>
                 </div>
+                <select id="productCaskFilter" class="sort-select" onchange="renderGrid()" aria-label="Filter by cask type">
+                    <option value="All">All Casks</option>
+                </select>
                 <select id="productSort" class="sort-select" onchange="renderGrid()" aria-label="Sort whiskies">
                     <option value="default">Sort: Featured</option>
                     <option value="glass-asc">Glass Price: Low → High</option>
@@ -1864,9 +1884,12 @@
                     <span class="search-icon">
                         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </span>
-                    <input type="text" id="promoSearchInput" class="search-bar" placeholder="Search special offer whiskies..." oninput="handlePromoSearchInput()">
+                    <input type="text" id="promoSearchInput" class="search-bar" placeholder="Search special offers, cask, flavor..." oninput="handlePromoSearchInput()">
                     <button class="clear-btn" id="clearPromoSearch" onclick="clearPromoInput()" aria-label="Clear search">&times;</button>
                 </div>
+                <select id="promoCaskFilter" class="sort-select" onchange="renderPromoGrid()" aria-label="Filter special offers by cask type">
+                    <option value="All">All Casks</option>
+                </select>
                 <select id="promoSort" class="sort-select" onchange="renderPromoGrid()" aria-label="Sort promo whiskies">
                     <option value="default">Sort: Featured</option>
                     <option value="promo-asc">Promo Price: Low → High</option>
@@ -2234,6 +2257,43 @@
            { code: "SWSTARWATFDQT", region: "Australian", isPromo: true, img: "images_web/SWSTARWATFDQT.webp", name_en: "Starward Two Fold Double Grain Whisky", name_zh: "星世Two Fold雙穀物威士忌", glass: "MOP10", bottle: "MOP430", promoBottle: "MOP240", style_en: "Melbourne double-grain whisky marrying wheat and single malt, matured exclusively in Australian red wine barrels.", style_zh: "墨爾本小麥與大麥芽雙穀物威士忌，全數於新鮮澳洲紅酒桶熟成，綻放明亮紅莓與香草果韻。", tags_en: ["Red Berries", "Creamy Vanilla", "Banana Bread", "Red Wine Oak"], tags_zh: ["新鮮紅莓", "柔滑香草", "香蕉麵包", "紅酒木韻"], notes_en: { nose: "Bright red berries, ripe tropical fruit, creamy vanilla, and warm toasted oak.", palate: "Smooth and balanced, layering juicy red fruit and vanilla over a soft, spiced wheat-and-malt backbone.", finish: "Crisp, delicate, and lingering with gentle Australian red wine tannins." }, notes_zh: { nose: "綻放鮮明紅莓、熱帶水果、柔滑香草與溫暖烘烤橡木氣息。", palate: "口感順滑平衡，多汁紅果與香草層次包裹著柔和微辛的小麥與麥芽骨架。", finish: "乾爽細膩而悠長，伴隨柔和的澳洲紅酒單寧與淡雅辛香尾韻。" } }
         ];
 
+        const whiskyCasks = {
+            SMTHEABER12QT: { zh: "傳統美國橡木桶（波本桶）＋ Oloroso 雪莉桶", en: "Traditional American Oak (Ex-Bourbon) & Oloroso Sherry Casks", types: ["bourbon", "sherry"] },
+            SMTHEABER16QT: { zh: "美國橡木桶（波本桶）＋ 西班牙 Oloroso 雪莉桶", en: "American Oak (Ex-Bourbon) & Spanish Oloroso Sherry Butts", types: ["bourbon", "sherry"] },
+            SMTHEABER18QT: { zh: "Oloroso 雪莉桶 ＋ PX 雪莉桶（雙雪莉桶過桶）", en: "Oloroso & Pedro Ximénez (PX) Sherry Butts", types: ["sherry"] },
+            SMTHEABERABQT: { zh: "100% 初次裝填西班牙 Oloroso 雪莉桶", en: "100% First-Fill Spanish Oloroso Sherry Butts", types: ["sherry"] },
+            SWCPDN18QT: { zh: "美國橡木桶", en: "American Oak Barrels", types: ["bourbon"] },
+            SWCPDN21QT: { zh: "美國橡木桶", en: "American Oak Barrels", types: ["bourbon"] },
+            SMGLENGR18QT: { zh: "波本桶 ＋ 重組豬頭桶（Hogshead）", en: "Ex-Bourbon Barrels & Remade Hogsheads", types: ["bourbon"] },
+            SMGLENGR21QT: { zh: "波本桶 ＋ Oloroso 雪莉桶", en: "Ex-Bourbon Barrels & Oloroso Sherry Casks", types: ["bourbon", "sherry"] },
+            "SMGLENGR801602QT-06": { zh: "初次裝填波本桶（單桶原酒）", en: "First-Fill Ex-Bourbon Barrel (Single Cask)", types: ["bourbon"] },
+            SWNIKFBHL: { zh: "波本桶 ＋ 雪莉桶 ＋ 全新／重組橡木桶（再入桶融合）", en: "Ex-Bourbon, Sherry & New/Remade Oak Casks", types: ["bourbon", "sherry", "virgin"] },
+            SMTAKPMQT: { zh: "雪莉桶 ＋ 重組／二次橡木桶", en: "Sherry Casks & Remade/Refill Oak Casks", types: ["sherry", "bourbon"] },
+            SMYOISMQT: { zh: "波本桶 ＋ 雪莉桶 ＋ 全新橡木桶", en: "Ex-Bourbon, Sherry & Virgin Oak Casks", types: ["bourbon", "sherry", "virgin"] },
+            SMYOI10QT: { zh: "波本桶 ＋ 雪莉桶 ＋ 多元橡木桶調和熟成", en: "Mixed Oak Casks (Ex-Bourbon, Sherry & New/Refill Oak)", types: ["bourbon", "sherry", "virgin"] },
+            SMMIYSMQT: { zh: "雪莉桶為主 ＋ 波本桶", en: "Predominantly Ex-Sherry & Ex-Bourbon Casks", types: ["sherry", "bourbon"] },
+            SWHIBABW100QT: { zh: "多元橡木桶（核心採用珍稀高年份日本水楢桶）", en: "Multiple Oak Casks featuring Aged Japanese Mizunara Oak", types: ["mizunara", "bourbon", "sherry"] },
+            SWHIBIJHQT: { zh: "美國白橡木桶 ＋ 雪莉桶 ＋ 日本水楢桶（五種橡木桶）", en: "American White Oak, Sherry & Japanese Mizunara Oak", types: ["bourbon", "sherry", "mizunara"] },
+            SWHAKDRQT: { zh: "美國白橡木桶", en: "American White Oak Casks", types: ["bourbon"] },
+            SMKAVSOSCSQT: { zh: "100% 西班牙 Oloroso 雪莉桶（單桶原酒）", en: "100% Spanish Oloroso Sherry Cask (Single Cask)", types: ["sherry"] },
+            SMKAVSVBSCSQT: { zh: "美國橡木 STR 重烘烤葡萄酒桶（單桶原酒）", en: "STR Toasted & Re-charred American Oak Wine Barrique", types: ["wine"] },
+            SMKAV15YOQT: { zh: "波本桶 ＋ Oloroso 雪莉桶 ＋ 紅寶石波特桶 ＋ 邦穹桶", en: "Ex-Bourbon, Oloroso Sherry, Ruby Port & Puncheon Casks", types: ["bourbon", "sherry", "wine", "port"] },
+            SWBTOTS10YOQT: { zh: "波本桶 ＋ 雪莉桶 ＋ 全新橡木桶（三桶熟成）", en: "Ex-Bourbon, Sherry & Virgin Oak Casks", types: ["bourbon", "sherry", "virgin"] },
+            SWBTSTSQT: { zh: "波本桶 ＋ 牙買加朗姆酒桶 ＋ 烘烤全新橡木桶（三桶熟成）", en: "Ex-Bourbon, Jamaican Rum & Toasted Virgin Oak Casks", types: ["bourbon", "rum", "virgin"] },
+            SWBTTS12YOQT: { zh: "雪莉桶 ＋ 波本桶 ＋ 波特酒桶（三桶熟成）", en: "Sherry, Ex-Bourbon & Port Casks", types: ["sherry", "bourbon", "port", "wine"] },
+            SWBTST12YOQT: { zh: "波本桶 ＋ 雪莉桶 ＋ 瑪莎拉葡萄酒桶（三桶熟成）", en: "Ex-Bourbon, Sherry & Marsala Wine Casks", types: ["bourbon", "sherry", "wine"] },
+            SWCHIJJQT: { zh: "波本桶 ＋ 雪莉橡木桶", en: "Ex-Bourbon & Sherry Oak Casks", types: ["bourbon", "sherry"] },
+            SMCRAYSMSWQT: { zh: "100% 初次裝填美國波本桶", en: "100% First-Fill Ex-Bourbon Casks", types: ["bourbon"] },
+            SWGLEN12YOQT: { zh: "波本桶 ＋ 雪莉桶 ＋ 紅酒桶", en: "Ex-Bourbon, Sherry & Red Wine Casks", types: ["bourbon", "sherry", "wine"] },
+            SWGLENPHQT: { zh: "雪莉桶 ＋ 波本桶 ＋ 波特酒桶", en: "Sherry, Ex-Bourbon & Port Casks", types: ["sherry", "bourbon", "port", "wine"] },
+            SMGLENAL8QT: { zh: "PX 雪莉桶 ＋ Oloroso 雪莉桶 ＋ 全新橡木桶 ＋ 紅酒桶", en: "PX & Oloroso Sherry, Virgin Oak & Red Wine Barriques", types: ["sherry", "virgin", "wine"] },
+            SMGLENAL13QT: { zh: "PX 雪莉桶 ＋ Oloroso 雪莉桶 ＋ 重烘烤全新橡木桶", en: "PX & Oloroso Sherry & High-Charred Virgin Oak Casks", types: ["sherry", "virgin"] },
+            SWBUSHMIORIGQT: { zh: "波本桶 ＋ Oloroso 雪莉桶", en: "Ex-Bourbon Barrels & Oloroso Sherry Casks", types: ["bourbon", "sherry"] },
+            SMTHEPSMIWQT: { zh: "100% 美國波本橡木桶", en: "100% Ex-Bourbon Oak Casks", types: ["bourbon"] },
+            SWTHEPIWQT: { zh: "雪莉桶過桶單一麥芽 ＋ 波本桶穀物威士忌", en: "Sherry-Finished Single Malt & Ex-Bourbon Grain Whiskey", types: ["sherry", "bourbon"] },
+            SWSTARWATFDQT: { zh: "100% 新鮮澳洲紅酒桶（設拉子、赤霞珠、黑皮諾）", en: "100% Australian Red Wine Barrels (Shiraz, Cabernet & Pinot Noir)", types: ["wine"] }
+        };
+
         const tastingRegions = {
             en: { All: "All Regions", Scotch: "Scotch", Japanese: "Japanese", Taiwanese: "Taiwanese" },
             zh: { All: "全部產區", Scotch: "蘇格蘭", Japanese: "日本", Taiwanese: "台灣" }
@@ -2326,6 +2386,52 @@
                 : (currentLang === "en" ? "Save" : "加入清單");
         }
 
+        function updateCaskFilterOptions() {
+            const pCask = document.getElementById("productCaskFilter");
+            const pVal = pCask.value || "All";
+            pCask.innerHTML = currentLang === "en"
+                ? `
+                    <option value="All">Cask: All Types</option>
+                    <option value="sherry">Sherry Cask (Oloroso / PX)</option>
+                    <option value="bourbon">Bourbon / American Oak</option>
+                    <option value="wine">Wine &amp; Port Cask</option>
+                    <option value="mizunara">Japanese Mizunara Oak</option>
+                    <option value="virgin">Virgin / New Oak</option>
+                  `
+                : `
+                    <option value="All">橡木桶：全部桶型</option>
+                    <option value="sherry">雪莉桶（Oloroso / PX）</option>
+                    <option value="bourbon">波本桶／美國橡木桶</option>
+                    <option value="wine">葡萄酒桶／波特桶</option>
+                    <option value="mizunara">日本水楢桶</option>
+                    <option value="virgin">全新橡木桶</option>
+                  `;
+            pCask.value = pVal;
+
+            const prCask = document.getElementById("promoCaskFilter");
+            const prVal = prCask.value || "All";
+            prCask.innerHTML = currentLang === "en"
+                ? `
+                    <option value="All">Cask: All Types</option>
+                    <option value="sherry">Sherry Cask (Oloroso / PX)</option>
+                    <option value="bourbon">Bourbon Cask</option>
+                    <option value="wine">Red Wine / Marsala Cask</option>
+                    <option value="port">Port Cask</option>
+                    <option value="virgin">Virgin Oak</option>
+                    <option value="rum">Rum Cask</option>
+                  `
+                : `
+                    <option value="All">橡木桶：全部桶型</option>
+                    <option value="sherry">雪莉桶（Oloroso / PX）</option>
+                    <option value="bourbon">波本桶</option>
+                    <option value="wine">紅酒桶／瑪莎拉酒桶</option>
+                    <option value="port">波特酒桶</option>
+                    <option value="virgin">全新橡木桶</option>
+                    <option value="rum">朗姆酒桶</option>
+                  `;
+            prCask.value = prVal;
+        }
+
         function updateSortOptions() {
             const productSort = document.getElementById("productSort");
             const pVal = productSort.value;
@@ -2413,6 +2519,7 @@
             document.getElementById("statBrandCount").innerText = brandsData.length;
 
             updateFavHeaderUI();
+            updateCaskFilterOptions();
             updateSortOptions();
             renderTabs();
             renderPromoTabs();
@@ -2476,8 +2583,8 @@
             document.getElementById("favHeaderLabel").innerText = currentLang === "en" ? "Tasting List" : "品鑑清單";
             
             // Search placeholders
-            document.getElementById("searchInput").placeholder = currentLang === "en" ? "Search whisky name, code, flavor tags..." : "搜尋威士忌名稱、編號、風味標籤...";
-            document.getElementById("promoSearchInput").placeholder = currentLang === "en" ? "Search special offer whiskies..." : "搜尋活動優惠推介威士忌...";
+            document.getElementById("searchInput").placeholder = currentLang === "en" ? "Search whisky name, cask, flavor tags..." : "搜尋威士忌名稱、橡木桶、風味標籤...";
+            document.getElementById("promoSearchInput").placeholder = currentLang === "en" ? "Search special offers, cask, flavor..." : "搜尋優惠威士忌、橡木桶、風味...";
             document.getElementById("brandSearchInput").placeholder = currentLang === "en" ? "Search distillery or brand name..." : "搜尋酒廠或品牌名稱...";
 
             // Top View Nav Titles
@@ -2521,6 +2628,7 @@
                 renderQuizStep();
             }
 
+            updateCaskFilterOptions();
             updateSortOptions();
             renderTabs();
             renderPromoTabs();
@@ -2638,6 +2746,11 @@
                     </div>
                 `;
 
+            const caskInfo = whiskyCasks[item.code];
+            const caskHTML = caskInfo
+                ? `<div class="card-cask-line"><strong>${currentLang === "en" ? "Cask:" : "橡木桶："}</strong>${currentLang === "en" ? caskInfo.en : caskInfo.zh}</div>`
+                : "";
+
             return `
                 <div class="card-media">
                     <span class="card-region-pill">${regionLabel}</span>
@@ -2653,6 +2766,7 @@
                         <div class="card-header">
                             <h3 class="card-title">${currentLang === "en" ? item.name_en : item.name_zh}</h3>
                             <p class="card-subtitle">${currentLang === "en" ? item.name_zh : item.name_en}</p>
+                            ${caskHTML}
                         </div>
                         ${priceHTML}
                     </div>
@@ -2680,6 +2794,7 @@
             const searchInput = document.getElementById("searchInput");
             const searchKeyword = searchInput.value.trim().toLowerCase();
             const sortVal = document.getElementById("productSort").value;
+            const caskVal = document.getElementById("productCaskFilter").value;
             
             document.getElementById("clearProductSearch").style.display = searchKeyword ? "flex" : "none";
             grid.innerHTML = "";
@@ -2688,12 +2803,15 @@
                 if (item.isPromo) return false;
                 if (item.region === "Irish" || item.region === "Australian") return false;
                 const matchRegion = currentRegion === "All" || item.region === currentRegion;
+                const cask = whiskyCasks[item.code];
+                const matchCask = caskVal === "All" || (cask && cask.types.includes(caskVal));
                 const nameEn = item.name_en.toLowerCase();
                 const nameZh = item.name_zh.toLowerCase();
                 const code = item.code.toLowerCase();
                 const tags = item.tags_en.concat(item.tags_zh).join(" ").toLowerCase();
+                const caskText = cask ? (cask.en + " " + cask.zh).toLowerCase() : "";
                 
-                return matchRegion && (!searchKeyword || nameEn.includes(searchKeyword) || nameZh.includes(searchKeyword) || code.includes(searchKeyword) || tags.includes(searchKeyword));
+                return matchRegion && matchCask && (!searchKeyword || nameEn.includes(searchKeyword) || nameZh.includes(searchKeyword) || code.includes(searchKeyword) || tags.includes(searchKeyword) || caskText.includes(searchKeyword));
             });
 
             if (sortVal === "glass-asc") {
@@ -2735,6 +2853,7 @@
             const searchInput = document.getElementById("promoSearchInput");
             const searchKeyword = searchInput.value.trim().toLowerCase();
             const sortVal = document.getElementById("promoSort").value;
+            const caskVal = document.getElementById("promoCaskFilter").value;
 
             document.getElementById("clearPromoSearch").style.display = searchKeyword ? "flex" : "none";
             grid.innerHTML = "";
@@ -2742,12 +2861,15 @@
             let filtered = whiskies.filter(item => {
                 if (!item.isPromo) return false;
                 const matchRegion = currentPromoRegion === "All" || item.region === currentPromoRegion;
+                const cask = whiskyCasks[item.code];
+                const matchCask = caskVal === "All" || (cask && cask.types.includes(caskVal));
                 const nameEn = item.name_en.toLowerCase();
                 const nameZh = item.name_zh.toLowerCase();
                 const code = item.code.toLowerCase();
                 const tags = item.tags_en.concat(item.tags_zh).join(" ").toLowerCase();
+                const caskText = cask ? (cask.en + " " + cask.zh).toLowerCase() : "";
 
-                return matchRegion && (!searchKeyword || nameEn.includes(searchKeyword) || nameZh.includes(searchKeyword) || code.includes(searchKeyword) || tags.includes(searchKeyword));
+                return matchRegion && matchCask && (!searchKeyword || nameEn.includes(searchKeyword) || nameZh.includes(searchKeyword) || code.includes(searchKeyword) || tags.includes(searchKeyword) || caskText.includes(searchKeyword));
             });
 
             if (sortVal === "promo-asc") {
@@ -2859,6 +2981,7 @@
         function clearInput() {
             document.getElementById("searchInput").value = "";
             document.getElementById("productSort").value = "default";
+            document.getElementById("productCaskFilter").value = "All";
             currentRegion = "All";
             renderTabs();
             renderGrid();
@@ -2867,6 +2990,7 @@
         function clearPromoInput() {
             document.getElementById("promoSearchInput").value = "";
             document.getElementById("promoSort").value = "default";
+            document.getElementById("promoCaskFilter").value = "All";
             currentPromoRegion = "All";
             renderPromoTabs();
             renderPromoGrid();
@@ -2965,8 +3089,11 @@
 
             const notes = currentLang === "en" ? item.notes_en : item.notes_zh;
             const style = currentLang === "en" ? item.style_en : item.style_zh;
+            const cask = whiskyCasks[item.code];
             
-            let notesHTML = `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Style" : "風格"}</strong><span>${style}</span></div>`;
+            let notesHTML = "";
+            if (cask) notesHTML += `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Cask" : "橡木桶"}</strong><span>${currentLang === "en" ? cask.en : cask.zh}</span></div>`;
+            notesHTML += `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Style" : "風格"}</strong><span>${style}</span></div>`;
             if (notes.nose) notesHTML += `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Nose" : "香氣"}</strong><span>${notes.nose}</span></div>`;
             if (notes.palate) notesHTML += `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Palate" : "口感"}</strong><span>${notes.palate}</span></div>`;
             if (notes.finish) notesHTML += `<div class="tasting-note-item"><strong>${currentLang === "en" ? "Finish" : "尾韻"}</strong><span>${notes.finish}</span></div>`;
